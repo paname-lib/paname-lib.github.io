@@ -1,0 +1,19 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.utils.device
+===================
+
+.. automodule:: paname.utils.device
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      get_default_device
+      map_model_to_user_specified_device
+      resolve_user_specified_device
+   

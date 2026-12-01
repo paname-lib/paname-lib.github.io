@@ -1,0 +1,19 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.extraction\_techniques.discoverable\_extraction.evaluation
+=================================================================
+
+.. automodule:: paname.extraction_techniques.discoverable_extraction.evaluation
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      DiscoverableExtraction
+      DiscoverableExtractionResult
+      ExampleExtraction
+   

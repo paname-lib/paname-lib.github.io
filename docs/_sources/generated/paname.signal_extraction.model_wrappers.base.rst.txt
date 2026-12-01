@@ -1,0 +1,38 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.signal\_extraction.model\_wrappers.base
+==============================================
+
+.. automodule:: paname.signal_extraction.model_wrappers.base
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ActualCausalLogProbsAndLossModelWrapper
+      ActualCausalLogProbsWrapper
+      AllParametersGradientModelWrapper
+      AllParametersGradientReconstructionErrorModelWrapper
+      CausalLogitsModelWrapper
+      EmbeddingsModelWrapper
+      FinishReasons
+      ImageGenerationWrapper
+      InformedAdversaryModelWrapper
+      InputShapeModelWrapper
+      LogitsAndTrueLabelModelWrapper
+      LogitsModelWrapper
+      LossGradientModelWrapper
+      LossModelWrapper
+      MaskedLMEnergyModelWrapper
+      ParameterModelWrapper
+      PredictedLabelModelWrapper
+      TextGenerationWrapper
+      TopKCausalLogProbsWrapper
+      TrueAndPredictedLabelModelWrapper
+      TrueLabelModelWrapper
+      WhiteBoxPredictionModelWrapper
+   

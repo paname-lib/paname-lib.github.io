@@ -1,0 +1,18 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.use\_case
+================
+
+.. automodule:: paname.use_case
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      PanameUseCase
+      ShadowModelPoolFactory
+   

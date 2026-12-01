@@ -1,0 +1,17 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.signal\_extraction.model\_wrappers.torch\_classifier
+===========================================================
+
+.. automodule:: paname.signal_extraction.model_wrappers.torch_classifier
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      TorchClassifierWrapper
+   

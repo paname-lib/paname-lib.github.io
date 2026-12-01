@@ -1,0 +1,20 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.extraction\_techniques.mia.shadow\_model\_pool
+=====================================================
+
+.. automodule:: paname.extraction_techniques.mia.shadow_model_pool
+   :no-members:
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   base
+   local_model

@@ -1,0 +1,19 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.extraction\_techniques.reconstruction.utils
+==================================================
+
+.. automodule:: paname.extraction_techniques.reconstruction.utils
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      cosine_similarity
+      normalized_l2_distance
+      patched_l2_distance
+   

@@ -1,0 +1,19 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.io.sklearn
+=================
+
+.. automodule:: paname.io.sklearn
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      make_dataloader_builder_sklearn
+      make_mia_dataset_sklearn
+      make_sklearn_mia_inputs
+   

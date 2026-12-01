@@ -1,0 +1,1452 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="paname.scripts" href="paname.scripts.html"><link rel="prev" title="paname.reporting.lang" href="paname.reporting.lang.html">
+        <link rel="prefetch" href="../_static/paname-logo-light.svg" as="image">
+        <link rel="prefetch" href="../_static/paname-logo-dark.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>paname.reporting.report - Paname 0.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #0055ff;
+  --color-brand-content: #0055ff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Paname 0.1 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/paname-logo-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/paname-logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../logging.html">Logging and failure diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reproducibility.html">Reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adding_attack.html">Adding a new attack</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../api.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="paname.html">paname</a><input aria-label="Toggle navigation of paname" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="paname.config.html">paname.config</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.extraction_techniques.html">paname.extraction_techniques</a><input aria-label="Toggle navigation of paname.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.extraction_techniques.configurable.html">paname.extraction_techniques.configurable</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.extraction_techniques.discoverable_extraction.html">paname.extraction_techniques.discoverable_extraction</a><input aria-label="Toggle navigation of paname.extraction_techniques.discoverable_extraction" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.discoverable_extraction.evaluation.html">paname.extraction_techniques.discoverable_extraction.evaluation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.discoverable_extraction.metrics.html">paname.extraction_techniques.discoverable_extraction.metrics</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.extraction_techniques.mia.html">paname.extraction_techniques.mia</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.attack_model.html">paname.extraction_techniques.mia.attack_model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.base.html">paname.extraction_techniques.mia.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.gradient.html">paname.extraction_techniques.mia.gradient</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.hop_skip_jump.html">paname.extraction_techniques.mia.hop_skip_jump</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.likelihood_ratio.html">paname.extraction_techniques.mia.likelihood_ratio</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.lira.html">paname.extraction_techniques.mia.lira</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.loss.html">paname.extraction_techniques.mia.loss</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.min_k_prob.html">paname.extraction_techniques.mia.min_k_prob</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.neighborhood.html">paname.extraction_techniques.mia.neighborhood</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.noise_label_only.html">paname.extraction_techniques.mia.noise_label_only</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.perplexity.html">paname.extraction_techniques.mia.perplexity</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.reference_based.html">paname.extraction_techniques.mia.reference_based</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.rmia.html">paname.extraction_techniques.mia.rmia</a></li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="paname.extraction_techniques.mia.shadow_model_pool.html">paname.extraction_techniques.mia.shadow_model_pool</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia.shadow_model_pool" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="paname.extraction_techniques.mia.shadow_model_pool.base.html">paname.extraction_techniques.mia.shadow_model_pool.base</a></li>
+<li class="toctree-l6"><a class="reference internal" href="paname.extraction_techniques.mia.shadow_model_pool.local_model.html">paname.extraction_techniques.mia.shadow_model_pool.local_model</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.zlib.html">paname.extraction_techniques.mia.zlib</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.extraction_techniques.reconstruction.html">paname.extraction_techniques.reconstruction</a><input aria-label="Toggle navigation of paname.extraction_techniques.reconstruction" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.reconstruction.base.html">paname.extraction_techniques.reconstruction.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.reconstruction.diffusion_clique.html">paname.extraction_techniques.reconstruction.diffusion_clique</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.reconstruction.informed_adversary.html">paname.extraction_techniques.reconstruction.informed_adversary</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.reconstruction.llm_from_sampling.html">paname.extraction_techniques.reconstruction.llm_from_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.reconstruction.utils.html">paname.extraction_techniques.reconstruction.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.io.html">paname.io</a><input aria-label="Toggle navigation of paname.io" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.io.dataset.html">paname.io.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.io.huggingface.html">paname.io.huggingface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.io.sklearn.html">paname.io.sklearn</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.io.torch.html">paname.io.torch</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.metrics.html">paname.metrics</a><input aria-label="Toggle navigation of paname.metrics" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.metrics.base.html">paname.metrics.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.metrics.metrics.html">paname.metrics.metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.metrics.mia.html">paname.metrics.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.metrics.reconstruction.html">paname.metrics.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="paname.mia_runner.html">paname.mia_runner</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.perturbators.html">paname.perturbators</a><input aria-label="Toggle navigation of paname.perturbators" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.perturbators.base.html">paname.perturbators.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.perturbators.gaussian.html">paname.perturbators.gaussian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.perturbators.hsja.html">paname.perturbators.hsja</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.perturbators.text_neighbors.html">paname.perturbators.text_neighbors</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="paname.reporting.html">paname.reporting</a><input aria-label="Toggle navigation of paname.reporting" checked="" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="paname.reporting.lang.html">paname.reporting.lang</a></li>
+<li class="toctree-l4 current current-page"><a class="current reference internal" href="#">paname.reporting.report</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.scripts.html">paname.scripts</a><input aria-label="Toggle navigation of paname.scripts" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.scripts.discoverable_extraction.html">paname.scripts.discoverable_extraction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.scripts.mia.html">paname.scripts.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.scripts.reconstruction.html">paname.scripts.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.signal_extraction.html">paname.signal_extraction</a><input aria-label="Toggle navigation of paname.signal_extraction" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.signal_extraction.extractors.html">paname.signal_extraction.extractors</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.signal_extraction.model_wrappers.html">paname.signal_extraction.model_wrappers</a><input aria-label="Toggle navigation of paname.signal_extraction.model_wrappers" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.base.html">paname.signal_extraction.model_wrappers.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.gguf_lm.html">paname.signal_extraction.model_wrappers.gguf_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.huggingface_base.html">paname.signal_extraction.model_wrappers.huggingface_base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.huggingface_diffusers.html">paname.signal_extraction.model_wrappers.huggingface_diffusers</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.huggingface_lm.html">paname.signal_extraction.model_wrappers.huggingface_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.huggingface_text_utils.html">paname.signal_extraction.model_wrappers.huggingface_text_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.huggingface_token_classification.html">paname.signal_extraction.model_wrappers.huggingface_token_classification</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.online_api_lm.html">paname.signal_extraction.model_wrappers.online_api_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.onnx.html">paname.signal_extraction.model_wrappers.onnx</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.sklearn.html">paname.signal_extraction.model_wrappers.sklearn</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.text_generation_utils.html">paname.signal_extraction.model_wrappers.text_generation_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.text_sampling.html">paname.signal_extraction.model_wrappers.text_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.torch_classifier.html">paname.signal_extraction.model_wrappers.torch_classifier</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.vllm_offline_lm.html">paname.signal_extraction.model_wrappers.vllm_offline_lm</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.signal_extraction.utils.html">paname.signal_extraction.utils</a><input aria-label="Toggle navigation of paname.signal_extraction.utils" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.utils.process_logprobs.html">paname.signal_extraction.utils.process_logprobs</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.utils.signal_transformations.html">paname.signal_extraction.utils.signal_transformations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="paname.typing.html">paname.typing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="paname.use_case.html">paname.use_case</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.utils.html">paname.utils</a><input aria-label="Toggle navigation of paname.utils" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.utils.device.html">paname.utils.device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.utils.gradient_estimation.html">paname.utils.gradient_estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.utils.lp.html">paname.utils.lp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.utils.resampling.html">paname.utils.resampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.utils.seeding.html">paname.utils.seeding</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/generated/paname.reporting.report.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-paname.reporting.report">
+<span id="paname-reporting-report"></span><h1>paname.reporting.report<a class="headerlink" href="#module-paname.reporting.report" title="Link to this heading">¶</a></h1>
+<p class="rubric">Functions</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#paname.reporting.report.display_report_in_notebook" title="paname.reporting.report.display_report_in_notebook"><code class="xref py py-obj docutils literal notranslate"><span class="pre">display_report_in_notebook</span></code></a>(md_path)</p></td>
+<td><p>Display a Markdown report in a notebook, embedding its figures inline.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#paname.reporting.report.generate_mia_report" title="paname.reporting.report.generate_mia_report"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_mia_report</span></code></a>(results[, output_dir, ...])</p></td>
+<td><p>Generate a MIA report from a dictionary of named results.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#paname.reporting.report.generate_reconstruction_report" title="paname.reporting.report.generate_reconstruction_report"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_reconstruction_report</span></code></a>(results[, ...])</p></td>
+<td><p>Generate a reconstruction attack report from a dictionary of named results.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_MIAReport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">language</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'en'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generated_by</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_model_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">results</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">'dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">MIAResult]'</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_MIAReport"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._MIAReport" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="field-list simple">
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport._format_count">
+<span class="sig-name descname"><span class="pre">_format_count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_MIAReport._format_count"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._MIAReport._format_count" title="Link to this definition">¶</a></dt>
+<dd><p>Formats an integer with thousands separators for the report language.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport._format_localized">
+<span class="sig-name descname"><span class="pre">_format_localized</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">number</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_MIAReport._format_localized"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._MIAReport._format_localized" title="Link to this definition">¶</a></dt>
+<dd><p>Formats a decimal number for the report language (comma decimal separator in French).</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport._get_metadata">
+<span class="sig-name descname"><span class="pre">_get_metadata</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_MIAReport._get_metadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._MIAReport._get_metadata" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport._metric_description">
+<span class="sig-name descname"><span class="pre">_metric_description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metric_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_MIAReport._metric_description"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._MIAReport._metric_description" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the localized description of a metric; the description of a TPR metric is built
+from the <code class="docutils literal notranslate"><span class="pre">tpr_metric_description</span></code> template.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport._reported_tpr_fprs">
+<span class="sig-name descname"><span class="pre">_reported_tpr_fprs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_MIAReport._reported_tpr_fprs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._MIAReport._reported_tpr_fprs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the (false positive rate, FPR as written in the metric name) of the reported
+TPR metrics, in decreasing order of FPR.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport._write_markdown">
+<span class="sig-name descname"><span class="pre">_write_markdown</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roc_filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scores_filename</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_MIAReport._write_markdown"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._MIAReport._write_markdown" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport._write_roc_figure">
+<span class="sig-name descname"><span class="pre">_write_roc_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_MIAReport._write_roc_figure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._MIAReport._write_roc_figure" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport._write_scores_figure">
+<span class="sig-name descname"><span class="pre">_write_scores_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_MIAReport._write_scores_figure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._MIAReport._write_scores_figure" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport.generate">
+<span class="sig-name descname"><span class="pre">generate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'mia_report'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_MIAReport.generate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._MIAReport.generate" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport.generated_by">
+<span class="sig-name descname"><span class="pre">generated_by</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#paname.reporting.report._MIAReport.generated_by" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport.language">
+<span class="sig-name descname"><span class="pre">language</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'en'</span></span><a class="headerlink" href="#paname.reporting.report._MIAReport.language" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport.model_wrapper">
+<span class="sig-name descname"><span class="pre">model_wrapper</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#paname.reporting.report._MIAReport.model_wrapper" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport.random_state">
+<span class="sig-name descname"><span class="pre">random_state</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#paname.reporting.report._MIAReport.random_state" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport.results">
+<span class="sig-name descname"><span class="pre">results</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="paname.metrics.mia.html#paname.metrics.mia.MIAResult" title="paname.metrics.mia.MIAResult"><span class="pre">MIAResult</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#paname.reporting.report._MIAReport.results" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport.target_model_name">
+<span class="sig-name descname"><span class="pre">target_model_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#paname.reporting.report._MIAReport.target_model_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._MIAReport.title">
+<span class="sig-name descname"><span class="pre">title</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#paname.reporting.report._MIAReport.title" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_ReconstructionReport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">language</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'en'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generated_by</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_model_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">results</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">'dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ReconstructionResult]'</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_text_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">80</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text_column</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'text'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_column</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'image'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_tau_curve_points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_top_k</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_per_k</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'bool'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'Sequence[float]</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="field-list simple">
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._get_metadata">
+<span class="sig-name descname"><span class="pre">_get_metadata</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._get_metadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._get_metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the metadata of the report, grouped by section.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>metadata</strong> – Operator, execution and use-case metadata, as name -&gt; value maps.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>dict</em>[<em>str</em>, <em>dict</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._get_text">
+<span class="sig-name descname"><span class="pre">_get_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._get_text"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._get_text" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the text of a sample, truncated and safe to put in a Markdown table.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dataset</strong> (<a class="reference internal" href="paname.io.dataset.html#paname.io.dataset.PanameDataset" title="paname.io.dataset.PanameDataset"><em>PanameDataset</em></a>) – Dataset holding the sample, with a <code class="docutils literal notranslate"><span class="pre">text_column</span></code> column.</p></li>
+<li><p><strong>index</strong> (<em>int</em>) – Index of the sample.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>text</strong> – Truncated, Markdown-safe text of the sample.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._has_column">
+<span class="sig-name descname"><span class="pre">_has_column</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">column</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._has_column"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._has_column" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether both datasets of a result contain a column.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>result</strong> (<a class="reference internal" href="paname.metrics.reconstruction.html#paname.metrics.reconstruction.ReconstructionResult" title="paname.metrics.reconstruction.ReconstructionResult"><em>ReconstructionResult</em></a>) – Result of an attack.</p></li>
+<li><p><strong>column</strong> (<em>str</em>) – Name of the column.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>has_column</strong> – Whether both the reconstructed and target datasets contain the column.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._per_k_lines">
+<span class="sig-name descname"><span class="pre">_per_k_lines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">per_k_figures</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._per_k_lines"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._per_k_lines" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the Markdown lines of the section on the most vulnerable values of <code class="docutils literal notranslate"><span class="pre">k</span></code> of the targeted attacks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>per_k_figures</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>) – File name of the figure of each targeted attack, by attack name (see <code class="docutils literal notranslate"><span class="pre">_write_per_k_figures</span></code>).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>lines</strong> – The section, empty if no attack is targeted.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[<em>str</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._representative_pairs_lines">
+<span class="sig-name descname"><span class="pre">_representative_pairs_lines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pair_figures</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._representative_pairs_lines"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._representative_pairs_lines" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the Markdown lines showing the representative pairs of an attack.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the attack.</p></li>
+<li><p><strong>result</strong> (<a class="reference internal" href="paname.metrics.reconstruction.html#paname.metrics.reconstruction.ReconstructionResult" title="paname.metrics.reconstruction.ReconstructionResult"><em>ReconstructionResult</em></a>) – Result of the attack.</p></li>
+<li><p><strong>pair_figures</strong> (<em>dict</em><em>[</em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em><em>, </em><em>str</em><em>]</em>) – File name of the figure of each (attack name, category), if any (see <code class="docutils literal notranslate"><span class="pre">_write_pair_figures</span></code>).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>lines</strong> – One table per category (with the auxiliary knowledge <code class="docutils literal notranslate"><span class="pre">k</span></code> of the pairs if the attack is targeted, and
+texts if both datasets contain <code class="docutils literal notranslate"><span class="pre">text_column</span></code>), followed by its figure.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[<em>str</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._top_k">
+<span class="sig-name descname"><span class="pre">_top_k</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._top_k"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._top_k" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the most vulnerable values of <code class="docutils literal notranslate"><span class="pre">k</span></code> of a targeted attack.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> (<a class="reference internal" href="paname.metrics.reconstruction.html#paname.metrics.reconstruction.ReconstructionResult" title="paname.metrics.reconstruction.ReconstructionResult"><em>ReconstructionResult</em></a>) – Result of the targeted attack.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>top_k</strong> – At most <code class="docutils literal notranslate"><span class="pre">n_top_k</span></code> keys of <code class="docutils literal notranslate"><span class="pre">result.results[&quot;per_k&quot;]</span></code>, by decreasing Count, then decreasing Precision
+(a <code class="docutils literal notranslate"><span class="pre">k</span></code> without any candidate comes last), then in the order of the results.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[<em>str</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._write_distance_histogram_figure">
+<span class="sig-name descname"><span class="pre">_write_distance_histogram_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._write_distance_histogram_figure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._write_distance_histogram_figure" title="Link to this definition">¶</a></dt>
+<dd><p>Writes a figure of the distance to the closest target, one plot per attack.</p>
+<p>Each plot shows the histogram of the distance from the retained reconstructed samples to
+their closest eligible target (with the same auxiliary knowledge <code class="docutils literal notranslate"><span class="pre">k</span></code> in targeted attacks), on [0, 6δ] with
+δ the distance threshold of the attack (dashed line) and at least 2 bins between 0 and δ, closed on the right
+like the success decision (a distance equal to δ is counted below δ); superposed on a
+second y axis, the mean and standard deviation of the normalized score (τ) of the candidates in each bin.
+Candidates beyond 6δ are grouped in an extra hatched bin to the right; candidates without a finite
+distance to an eligible target are not shown, their number is given in the legend.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>Path</em>) – Path to the output image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._write_markdown">
+<span class="sig-name descname"><span class="pre">_write_markdown</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pr_tau_filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance_hist_filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau_split_filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">per_k_figures</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pair_figures</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._write_markdown"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._write_markdown" title="Link to this definition">¶</a></dt>
+<dd><p>Writes the Markdown report.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Path</em>) – Path to the output <code class="docutils literal notranslate"><span class="pre">.md</span></code> file.</p></li>
+<li><p><strong>pr_tau_filename</strong> (<em>str</em>) – File name of the figure of the curves varying the score threshold.</p></li>
+<li><p><strong>distance_hist_filename</strong> (<em>str</em>) – File name of the figure of the histograms of the distance to the closest target.</p></li>
+<li><p><strong>tau_split_filename</strong> (<em>str</em>) – File name of the figure of the distributions of the normalized score, split by the distance
+threshold.</p></li>
+<li><p><strong>per_k_figures</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>) – File name of the figure of the curves of the most vulnerable <code class="docutils literal notranslate"><span class="pre">k</span></code> of each targeted attack, by attack
+name (see <code class="docutils literal notranslate"><span class="pre">_write_per_k_figures</span></code>).</p></li>
+<li><p><strong>pair_figures</strong> (<em>dict</em><em>[</em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em><em>, </em><em>str</em><em>]</em>) – File name of the figure of representative pairs of each (attack name, category), if any.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>path</strong> – Path to the written <code class="docutils literal notranslate"><span class="pre">.md</span></code> file.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._write_pair_figures">
+<span class="sig-name descname"><span class="pre">_write_pair_figures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._write_pair_figures"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._write_pair_figures" title="Link to this definition">¶</a></dt>
+<dd><p>Writes the figures of representative pairs of images, for the attacks whose datasets both contain
+<code class="docutils literal notranslate"><span class="pre">image_column</span></code>: one figure per attack and non-empty category.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>output_dir</strong> (<em>Path</em>) – Directory where the figures are written.</p></li>
+<li><p><strong>filename</strong> (<em>str</em>) – Base name of the report files.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>pair_figures</strong> – File name of each written figure, by (attack name, category).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em>[<em>tuple</em>[<em>str</em>, <em>str</em>], <em>str</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._write_pairs_figure">
+<span class="sig-name descname"><span class="pre">_write_pairs_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pairs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._write_pairs_figure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._write_pairs_figure" title="Link to this definition">¶</a></dt>
+<dd><p>Writes a figure showing each (reconstructed, target) pair of images side by side, one pair per row.</p>
+<p>Images that cannot be displayed (e.g. 1D vectors, batches of images, file paths) are replaced by an
+“unsupported image format” placeholder, with a warning, instead of failing the whole report.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Path</em>) – Path to the output image.</p></li>
+<li><p><strong>result</strong> (<a class="reference internal" href="paname.metrics.reconstruction.html#paname.metrics.reconstruction.ReconstructionResult" title="paname.metrics.reconstruction.ReconstructionResult"><em>ReconstructionResult</em></a>) – Result of the attack, whose datasets both contain <code class="docutils literal notranslate"><span class="pre">image_column</span></code>.</p></li>
+<li><p><strong>pairs</strong> (<em>list</em><em>[</em><em>dict</em><em>]</em>) – Representative pairs to show (see <code class="docutils literal notranslate"><span class="pre">ReconstructionResult.results[&quot;representative_pairs&quot;]</span></code>).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._write_per_k_figure">
+<span class="sig-name descname"><span class="pre">_write_per_k_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._write_per_k_figure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._write_per_k_figure" title="Link to this definition">¶</a></dt>
+<dd><p>Writes the Precision / Count curves varying the score threshold of the most vulnerable values of <code class="docutils literal notranslate"><span class="pre">k</span></code> of
+a targeted attack, with the curve aggregated over all <code class="docutils literal notranslate"><span class="pre">k</span></code> (thick black line).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Path</em>) – Path to the output image.</p></li>
+<li><p><strong>name</strong> (<em>str</em>) – Name of the attack.</p></li>
+<li><p><strong>result</strong> (<a class="reference internal" href="paname.metrics.reconstruction.html#paname.metrics.reconstruction.ReconstructionResult" title="paname.metrics.reconstruction.ReconstructionResult"><em>ReconstructionResult</em></a>) – Result of the targeted attack.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._write_per_k_figures">
+<span class="sig-name descname"><span class="pre">_write_per_k_figures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._write_per_k_figures"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._write_per_k_figures" title="Link to this definition">¶</a></dt>
+<dd><p>Writes, for each targeted attack, the Precision / Count curves varying the score threshold of its most
+vulnerable values of <code class="docutils literal notranslate"><span class="pre">k</span></code> (see <code class="docutils literal notranslate"><span class="pre">_top_k</span></code>), with the curve aggregated over all <code class="docutils literal notranslate"><span class="pre">k</span></code> (thick black line).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>output_dir</strong> (<em>Path</em>) – Directory where the figures are written.</p></li>
+<li><p><strong>filename</strong> (<em>str</em>) – Base name of the report files.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>per_k_figures</strong> – File name of the figure of each targeted attack, by attack name.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em>[<em>str</em>, <em>str</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._write_pr_tau_figure">
+<span class="sig-name descname"><span class="pre">_write_pr_tau_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._write_pr_tau_figure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._write_pr_tau_figure" title="Link to this definition">¶</a></dt>
+<dd><p>Writes the Precision / Count curves varying the score threshold, one plot per attack.</p>
+<p>Each plot shows one curve per value of <code class="docutils literal notranslate"><span class="pre">delta_values</span></code> if it is set, otherwise a single curve at the
+distance threshold of the attack.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>Path</em>) – Path to the output image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport._write_tau_split_figure">
+<span class="sig-name descname"><span class="pre">_write_tau_split_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport._write_tau_split_figure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport._write_tau_split_figure" title="Link to this definition">¶</a></dt>
+<dd><p>Writes the figure of the distribution of the normalized score (τ), split by the distance to the
+closest target, one plot per attack.</p>
+<p>Each plot shows the distribution of τ of the retained reconstructed samples, split between the
+samples at a distance from their closest eligible target (with the same auxiliary knowledge <code class="docutils literal notranslate"><span class="pre">k</span></code> in
+targeted attacks) below or equal to the distance threshold δ of the attack (its successes), and the other
+samples (above it, or without any eligible target). Both distributions use the same bins.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>Path</em>) – Path to the output image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.delta_values">
+<span class="sig-name descname"><span class="pre">delta_values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.delta_values" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.generate">
+<span class="sig-name descname"><span class="pre">generate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'reconstruction_report'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_ReconstructionReport.generate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.generate" title="Link to this definition">¶</a></dt>
+<dd><p>Writes the Markdown report and all its figures.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>output_dir</strong> (str or Path, default <code class="docutils literal notranslate"><span class="pre">&quot;.&quot;</span></code>) – Directory where the report files are written (created if needed).</p></li>
+<li><p><strong>filename</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;reconstruction_report&quot;</span></code>) – Base name for generated files.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>md_path</strong> – Path to the generated <code class="docutils literal notranslate"><span class="pre">.md</span></code> file.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.generated_by">
+<span class="sig-name descname"><span class="pre">generated_by</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.generated_by" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.image_column">
+<span class="sig-name descname"><span class="pre">image_column</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'image'</span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.image_column" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.include_per_k">
+<span class="sig-name descname"><span class="pre">include_per_k</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.include_per_k" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.language">
+<span class="sig-name descname"><span class="pre">language</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'en'</span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.language" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.max_tau_curve_points">
+<span class="sig-name descname"><span class="pre">max_tau_curve_points</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">20</span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.max_tau_curve_points" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.max_text_length">
+<span class="sig-name descname"><span class="pre">max_text_length</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">80</span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.max_text_length" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.model_wrapper">
+<span class="sig-name descname"><span class="pre">model_wrapper</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.model_wrapper" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.n_top_k">
+<span class="sig-name descname"><span class="pre">n_top_k</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.n_top_k" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.random_state">
+<span class="sig-name descname"><span class="pre">random_state</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.random_state" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.results">
+<span class="sig-name descname"><span class="pre">results</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="paname.metrics.reconstruction.html#paname.metrics.reconstruction.ReconstructionResult" title="paname.metrics.reconstruction.ReconstructionResult"><span class="pre">ReconstructionResult</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.results" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.target_model_name">
+<span class="sig-name descname"><span class="pre">target_model_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.target_model_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.text_column">
+<span class="sig-name descname"><span class="pre">text_column</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'text'</span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.text_column" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.reporting.report._ReconstructionReport.title">
+<span class="sig-name descname"><span class="pre">title</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#paname.reporting.report._ReconstructionReport.title" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._displayable_pair">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_displayable_pair</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">images</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_displayable_pair"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._displayable_pair" title="Link to this definition">¶</a></dt>
+<dd><p>Converts the two images of a pair with a common value range (see <a class="reference internal" href="#paname.reporting.report._to_displayable_images" title="paname.reporting.report._to_displayable_images"><code class="xref py py-func docutils literal notranslate"><span class="pre">_to_displayable_images()</span></code></a>); if this
+fails, converts each image on its own, <code class="docutils literal notranslate"><span class="pre">None</span></code> for an image that cannot be converted.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>images</strong> (<em>list</em><em>[</em><em>Any</em><em>]</em>) – Images of the pair.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>arrays</strong> – Displayable arrays, <code class="docutils literal notranslate"><span class="pre">None</span></code> for images that cannot be converted.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[np.ndarray or <em>None</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._distance_histogram_edges">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_distance_histogram_edges</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">distances</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_multiple</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bins_per_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_distance_histogram_edges"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._distance_histogram_edges" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the bin edges of the histogram of the distance to the closest target.</p>
+<p>The bins cover [0, <code class="docutils literal notranslate"><span class="pre">max_multiple</span></code> × <code class="docutils literal notranslate"><span class="pre">threshold</span></code>] and the threshold is a bin edge, with at least 2 bins
+between 0 and the threshold. The bin width follows numpy’s “auto” rule on the distances in this range,
+capped so that there are at most <code class="docutils literal notranslate"><span class="pre">max_bins_per_threshold</span></code> bins per threshold width. With a threshold of 0,
+the bins follow the “auto” rule on all the distances.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>distances</strong> (<em>np.ndarray</em>) – Finite distances of the candidates to their closest target.</p></li>
+<li><p><strong>threshold</strong> (<em>float</em>) – Distance threshold of the attack.</p></li>
+<li><p><strong>max_multiple</strong> (<em>int</em><em>, </em><em>default 6</em>) – Upper bound of the bins, as a multiple of the threshold.</p></li>
+<li><p><strong>max_bins_per_threshold</strong> (<em>int</em><em>, </em><em>default 50</em>) – Maximum number of bins between 0 and the threshold.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>edges</strong> – Bin edges, in increasing order.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._format_metric">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_format_metric</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_format_metric"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._format_metric" title="Link to this definition">¶</a></dt>
+<dd><p>Formats a metric value for a Markdown table.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>Any</em>) – Metric value, <code class="docutils literal notranslate"><span class="pre">None</span></code> if the metric is missing.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>text</strong> – Integers as is, other numbers with 4 significant digits, <code class="docutils literal notranslate"><span class="pre">—</span></code> if missing or not finite, other values
+as Markdown-safe text.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._get_commit">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_get_commit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lexicon</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_get_commit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._get_commit" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._get_disclaimer">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_get_disclaimer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lexicon</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_get_disclaimer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._get_disclaimer" title="Link to this definition">¶</a></dt>
+<dd><p>Compose the official PANAME / CNIL legal disclaimer appended to reports.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._get_header_line">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_get_header_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lexicon</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_get_header_line"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._get_header_line" title="Link to this definition">¶</a></dt>
+<dd><p>Compose the short PANAME header mention (version + build commit).</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._get_paname_version">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_get_paname_version</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_get_paname_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._get_paname_version" title="Link to this definition">¶</a></dt>
+<dd><p>Return the installed PANAME version, or <code class="docutils literal notranslate"><span class="pre">&quot;unknown&quot;</span></code> if unavailable.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._image_array">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_image_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_image_array"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._image_array" title="Link to this definition">¶</a></dt>
+<dd><p>Converts an image to an HW or HWC array.</p>
+<p>For 3D arrays, the channel axis is the first or last axis of size 1, 3 or 4; if both qualify, the smaller one
+(e.g. a 3x4x4 array is CHW, a 4x4x3 array is HWC).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>image</strong> (<em>Any</em>) – PIL image, numpy array, nested lists or torch tensor, in HWC, CHW or HW layout.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>array</strong> – The image as an HW (single channel) or HWC array, with its original values.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._make_metrics_string">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_make_metrics_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std_error</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unavailable</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_make_metrics_string"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._make_metrics_string" title="Link to this definition">¶</a></dt>
+<dd><p>Generate a Markdown string from a metric’s value, standard error, and p-value.
+The generated string has the following format: {value}[<em>[</em>]] ({std_error}), where one asterisk means that
+the p-value is below 5% and two asterisks mean that it is below 1%.
+If the value is <code class="docutils literal notranslate"><span class="pre">nan</span></code>, the metric could not be computed and <code class="docutils literal notranslate"><span class="pre">unavailable</span></code> is returned instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>) – Value of the metric.</p></li>
+<li><p><strong>std_error</strong> (<em>float</em>) – Standard error of the metric.</p></li>
+<li><p><strong>p_value</strong> (<em>float</em>) – P-value of a significance test applied to the metric.</p></li>
+<li><p><strong>unavailable</strong> (<em>str</em>) – String shown when the metric could not be computed (its value is <code class="docutils literal notranslate"><span class="pre">nan</span></code>).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>string</strong> – Formatted string generated from the inputs.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._markdown_cell">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_markdown_cell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_markdown_cell"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._markdown_cell" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a value as Markdown-safe text for a table cell or a title.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>Any</em>) – Value to show (converted with <code class="docutils literal notranslate"><span class="pre">str</span></code>).</p></li>
+<li><p><strong>max_length</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Maximum number of characters kept (followed by “…”). If set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, the text is not truncated.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>text</strong> – The text, where new lines are replaced by spaces and backslashes and pipes are escaped (after
+truncation).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._n_without_eligible_target">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_n_without_eligible_target</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_n_without_eligible_target"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._n_without_eligible_target" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the number of retained reconstructed samples without a finite distance to an eligible target.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> (<a class="reference internal" href="paname.metrics.reconstruction.html#paname.metrics.reconstruction.ReconstructionResult" title="paname.metrics.reconstruction.ReconstructionResult"><em>ReconstructionResult</em></a>) – Result of an attack.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>n</strong> – Number of retained (i.e. not filtered out) reconstructed samples whose distance to their closest eligible
+target (with the same auxiliary knowledge <code class="docutils literal notranslate"><span class="pre">k</span></code> in targeted attacks) is not finite, e.g. because there is
+no such target or all their distances are nan.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._retained_distance_and_score">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_retained_distance_and_score</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_retained_distance_and_score"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._retained_distance_and_score" title="Link to this definition">¶</a></dt>
+<dd><p>Returns, for each retained reconstructed sample, its distance to the closest target and
+its normalized score.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> (<a class="reference internal" href="paname.metrics.reconstruction.html#paname.metrics.reconstruction.ReconstructionResult" title="paname.metrics.reconstruction.ReconstructionResult"><em>ReconstructionResult</em></a>) – Result of an attack.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>frame</strong> – One row per retained (i.e. not filtered out) reconstructed sample, with a <code class="docutils literal notranslate"><span class="pre">distance</span></code> column
+(distance to the closest target, with the same auxiliary knowledge <code class="docutils literal notranslate"><span class="pre">k</span></code> in targeted attacks)
+and a <code class="docutils literal notranslate"><span class="pre">score</span></code> column (normalized score τ). Samples without a finite distance (e.g. all their
+distances being nan) are dropped, with a warning.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._safe_filename">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_safe_filename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_safe_filename"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._safe_filename" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a string usable in a file name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>str</em>) – Any string (e.g. an attack name).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>filename</strong> – The string, where characters other than letters, digits, <code class="docutils literal notranslate"><span class="pre">_</span></code>, <code class="docutils literal notranslate"><span class="pre">.</span></code> and <code class="docutils literal notranslate"><span class="pre">-</span></code> are replaced by <code class="docutils literal notranslate"><span class="pre">_</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._short_text">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_short_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_short_text"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._short_text" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a value as single-line text, optionally truncated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>Any</em>) – Value to show (converted with <code class="docutils literal notranslate"><span class="pre">str</span></code>).</p></li>
+<li><p><strong>max_length</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Maximum number of characters kept (followed by “…”). If set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, the text is not truncated.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>text</strong> – The text, where new lines are replaced by spaces.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._show_image">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_show_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">array</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">placeholder</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_show_image"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._show_image" title="Link to this definition">¶</a></dt>
+<dd><p>Shows an image on matplotlib axes, or a placeholder if it cannot be shown.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ax</strong> (<em>Any</em>) – Matplotlib axes.</p></li>
+<li><p><strong>array</strong> (<em>np.ndarray</em><em> or </em><em>None</em>) – Displayable array (see <a class="reference internal" href="#paname.reporting.report._to_displayable_images" title="paname.reporting.report._to_displayable_images"><code class="xref py py-func docutils literal notranslate"><span class="pre">_to_displayable_images()</span></code></a>), <code class="docutils literal notranslate"><span class="pre">None</span></code> if the image could not be converted.</p></li>
+<li><p><strong>placeholder</strong> (<em>str</em>) – Text shown instead of an image that cannot be displayed.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>shown</strong> – Whether the image was shown.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._subsample">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_subsample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_points</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_subsample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._subsample" title="Link to this definition">¶</a></dt>
+<dd><p>Keeps at most <code class="docutils literal notranslate"><span class="pre">max_points</span></code> evenly spaced points of a curve, always including both ends.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>points</strong> (<em>list</em><em>[</em><em>dict</em><em>]</em>) – Points of the curve, in order.</p></li>
+<li><p><strong>max_points</strong> (<em>int</em><em> or </em><em>None</em>) – Maximum number of points to keep (at least 2). If set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, all points are kept.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>points</strong> – The kept points, in order.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[<em>dict</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._tau_split_by_delta">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_tau_split_by_delta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_tau_split_by_delta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._tau_split_by_delta" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the normalized scores (τ) of the retained reconstructed samples, split by their success label,
+i.e. at the distance threshold of the attack.</p>
+<p>The split uses the success labels of the result, so that it matches them exactly (distances are compared
+in their own floating point type, and retained samples without any eligible target are failures).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> (<a class="reference internal" href="paname.metrics.reconstruction.html#paname.metrics.reconstruction.ReconstructionResult" title="paname.metrics.reconstruction.ReconstructionResult"><em>ReconstructionResult</em></a>) – Result of an attack.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>below</strong> (<em>np.ndarray</em>) – Normalized scores of the successful retained samples, i.e. at a distance from their closest target
+(with the same auxiliary knowledge <code class="docutils literal notranslate"><span class="pre">k</span></code> in targeted attacks) below or equal to the distance threshold.</p></li>
+<li><p><strong>above</strong> (<em>np.ndarray</em>) – Normalized scores of the other retained samples (above the threshold, or without any eligible target).</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>tuple</em>[<em>ndarray</em>, <em>ndarray</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._to_displayable_image">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_to_displayable_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_to_displayable_image"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._to_displayable_image" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a single image to an array that <code class="docutils literal notranslate"><span class="pre">imshow</span></code> can display.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>image</strong> (<em>Any</em>) – Image (see <a class="reference internal" href="#paname.reporting.report._image_array" title="paname.reporting.report._image_array"><code class="xref py py-func docutils literal notranslate"><span class="pre">_image_array()</span></code></a> for the supported formats).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>array</strong> – See <a class="reference internal" href="#paname.reporting.report._to_displayable_images" title="paname.reporting.report._to_displayable_images"><code class="xref py py-func docutils literal notranslate"><span class="pre">_to_displayable_images()</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._to_displayable_images">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_to_displayable_images</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">images</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_to_displayable_images"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._to_displayable_images" title="Link to this definition">¶</a></dt>
+<dd><p>Converts images to arrays that <code class="docutils literal notranslate"><span class="pre">imshow</span></code> can display, using the same value range for all of them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>images</strong> (<em>list</em><em>[</em><em>Any</em><em>]</em>) – Images (see <a class="reference internal" href="#paname.reporting.report._image_array" title="paname.reporting.report._image_array"><code class="xref py py-func docutils literal notranslate"><span class="pre">_image_array()</span></code></a> for the supported formats).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>arrays</strong> – HW or HWC arrays, with floats in [0, 1] or integers in [0, 255]. Floats are divided by 255 if any float
+image has values above 1, and clipped to [0, 1]; integers are clipped to [0, 255].</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[np.ndarray]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report._write_empty_figure">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">_write_empty_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#_write_empty_figure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report._write_empty_figure" title="Link to this definition">¶</a></dt>
+<dd><p>Writes an empty figure, for a report without any attack.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Path</em>) – Path to the output image.</p></li>
+<li><p><strong>text</strong> (<em>str</em>) – Text shown in the figure.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report.display_report_in_notebook">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">display_report_in_notebook</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">md_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#display_report_in_notebook"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report.display_report_in_notebook" title="Link to this definition">¶</a></dt>
+<dd><p>Display a Markdown report in a notebook, embedding its figures inline.</p>
+<p>Reads the Markdown file and renders its content block by block. Relative
+image references are resolved against the Markdown file’s parent directory
+and displayed as embedded images, since the notebook cannot resolve the
+generated report’s relative image paths.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>md_path</strong> (<em>Path</em>) – Path to the Markdown report to display.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report.generate_mia_report">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">generate_mia_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'mia_report'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">language</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'en'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generated_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_model_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#generate_mia_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report.generate_mia_report" title="Link to this definition">¶</a></dt>
+<dd><p>Generate a MIA report from a dictionary of named results.</p>
+<p>Writes <code class="docutils literal notranslate"><span class="pre">{filename}.md</span></code>, <code class="docutils literal notranslate"><span class="pre">{filename}_roc.png</span></code>, and <code class="docutils literal notranslate"><span class="pre">{filename}_scores.png</span></code>
+into <em>output_dir</em>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>results</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="paname.metrics.mia.html#paname.metrics.mia.MIAResult" title="paname.metrics.mia.MIAResult"><em>MIAResult</em></a><em>]</em>) – Mapping from attack name to its <code class="xref py py-class docutils literal notranslate"><span class="pre">MIAResult</span></code>.</p></li>
+<li><p><strong>output_dir</strong> (str or Path, default <code class="docutils literal notranslate"><span class="pre">&quot;.&quot;</span></code>) – Directory where the report files are written (created if needed).</p></li>
+<li><p><strong>filename</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;mia_report&quot;</span></code>) – Base name for generated files.</p></li>
+<li><p><strong>title</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Heading used in the Markdown file (language-specific default if None).</p></li>
+<li><p><strong>language</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;en&quot;</span></code>) – Language of the report, must be either “fr” or “en”</p></li>
+<li><p><strong>generated_by</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Name of the entity generating the report (language-specific default if None)</p></li>
+<li><p><strong>model_wrapper</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Model wrapper class used (language-specific default if None)</p></li>
+<li><p><strong>target_model_name</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Name of the target model class (language-specific default if None)</p></li>
+<li><p><strong>random_state</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Random seed used across the experiment, for reproducibility</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Path to the generated <code class="docutils literal notranslate"><span class="pre">.md</span></code> file.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="paname.reporting.report.generate_reconstruction_report">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">generate_reconstruction_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'reconstruction_report'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">language</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'en'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generated_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_model_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text_column</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'text'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_column</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'image'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_tau_curve_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_per_k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#generate_reconstruction_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.reporting.report.generate_reconstruction_report" title="Link to this definition">¶</a></dt>
+<dd><p>Generate a reconstruction attack report from a dictionary of named results.</p>
+<p>Writes <code class="docutils literal notranslate"><span class="pre">{filename}.md</span></code>, <code class="docutils literal notranslate"><span class="pre">{filename}_pr_tau.png</span></code>, <code class="docutils literal notranslate"><span class="pre">{filename}_distance_hist.png</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">{filename}_tau_split.png</span></code> into <em>output_dir</em>.
+The report shows the aggregated metrics and figures, then the representative (reconstructed, target) pairs,
+then, for each targeted attack (unless <code class="docutils literal notranslate"><span class="pre">include_per_k</span></code> is false), the metrics of its 3 most vulnerable values
+of the auxiliary knowledge <code class="docutils literal notranslate"><span class="pre">k</span></code> (highest Count, then highest Precision). For each targeted attack,
+<code class="docutils literal notranslate"><span class="pre">{filename}_{attack}_per_k.png</span></code> shows the Precision / Count curve varying the score threshold for each of
+these <code class="docutils literal notranslate"><span class="pre">k</span></code>, next to the aggregated one. If both the reconstructed and target datasets of an attack contain
+images, one <code class="docutils literal notranslate"><span class="pre">{filename}_{attack}_{category}.png</span></code> figure showing the representative pairs side by side is also
+written per category.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>results</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="paname.metrics.reconstruction.html#paname.metrics.reconstruction.ReconstructionResult" title="paname.metrics.reconstruction.ReconstructionResult"><em>ReconstructionResult</em></a><em>]</em>) – Mapping from attack name to its <code class="xref py py-class docutils literal notranslate"><span class="pre">ReconstructionResult</span></code>.</p></li>
+<li><p><strong>output_dir</strong> (str or Path, default <code class="docutils literal notranslate"><span class="pre">&quot;.&quot;</span></code>) – Directory where the report files are written (created if needed).</p></li>
+<li><p><strong>filename</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;reconstruction_report&quot;</span></code>) – Base name for generated files.</p></li>
+<li><p><strong>title</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Heading used in the Markdown file (language-specific default if None).</p></li>
+<li><p><strong>language</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;en&quot;</span></code>) – Language of the report, must be either “fr” or “en”</p></li>
+<li><p><strong>generated_by</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Name of the entity generating the report (language-specific default if None)</p></li>
+<li><p><strong>model_wrapper</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Model wrapper class used (language-specific default if None)</p></li>
+<li><p><strong>target_model_name</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Name of the target model class (language-specific default if None)</p></li>
+<li><p><strong>random_state</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Random seed used across the experiment, for reproducibility</p></li>
+<li><p><strong>text_column</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;text&quot;</span></code>) – Column of the datasets holding texts, shown (truncated to 80 characters) in the tables of
+representative pairs.</p></li>
+<li><p><strong>image_column</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;image&quot;</span></code>) – Column of the datasets holding images, shown in the figures of representative pairs. Supported images
+are PIL images (e.g. a <code class="docutils literal notranslate"><span class="pre">datasets.Image</span></code> column), numpy arrays, nested lists and torch tensors, in HWC,
+CHW or HW (grayscale) layout, with floats in [0, 1] or [0, 255], or integers in [0, 255].</p></li>
+<li><p><strong>max_tau_curve_points</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default 20</em>) – Maximum number of points drawn per attack on the curve varying the score threshold: if there are more
+distinct scores, evenly spaced points are drawn (always including both ends). If set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, all
+points are drawn. Must be at least 2. The results themselves always keep every point.</p></li>
+<li><p><strong>include_per_k</strong> (<em>bool</em><em>, </em><em>default True</em>) – Whether to include, for targeted attacks, the section with the metrics and curves of the most vulnerable
+values of the auxiliary knowledge <code class="docutils literal notranslate"><span class="pre">k</span></code>. If false, only the aggregated metrics and curves are reported. In
+both cases, the results themselves contain the decomposition for every <code class="docutils literal notranslate"><span class="pre">k</span></code>.</p></li>
+<li><p><strong>delta_values</strong> (<em>array-like</em><em> of </em><em>floats</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Distance thresholds δ at which the first figure (Precision / Count varying the score threshold τ) is
+drawn: one plot per attack, with one curve per value of δ. If set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, the plot of each attack
+shows the single curve at its own distance threshold. The other figures and the tables
+always use the distance threshold of each attack.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Path to the generated <code class="docutils literal notranslate"><span class="pre">.md</span></code> file.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">language</span></code> is not one of the supported languages, if <code class="docutils literal notranslate"><span class="pre">max_tau_curve_points</span></code> is lower than 2, or
+    if <code class="docutils literal notranslate"><span class="pre">delta_values</span></code> is empty or contains a negative or non-finite value.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Representative pairs are shown depending on the columns present in both datasets of an attack: texts in the
+tables if <code class="docutils literal notranslate"><span class="pre">text_column</span></code> is present, side-by-side figures if <code class="docutils literal notranslate"><span class="pre">image_column</span></code> is present, and only indices,
+distances and scores otherwise.</p>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="paname.scripts.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">paname.scripts</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="paname.reporting.lang.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">paname.reporting.lang</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025-2026, ANSSI, CNIL, Inria, Pôle d&#39;Expertise de la Régulation Numérique (PEReN)
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">paname.reporting.report</a><ul>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport"><code class="docutils literal notranslate"><span class="pre">_MIAReport</span></code></a><ul>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport._format_count"><code class="docutils literal notranslate"><span class="pre">_MIAReport._format_count()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport._format_localized"><code class="docutils literal notranslate"><span class="pre">_MIAReport._format_localized()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport._get_metadata"><code class="docutils literal notranslate"><span class="pre">_MIAReport._get_metadata()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport._metric_description"><code class="docutils literal notranslate"><span class="pre">_MIAReport._metric_description()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport._reported_tpr_fprs"><code class="docutils literal notranslate"><span class="pre">_MIAReport._reported_tpr_fprs()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport._write_markdown"><code class="docutils literal notranslate"><span class="pre">_MIAReport._write_markdown()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport._write_roc_figure"><code class="docutils literal notranslate"><span class="pre">_MIAReport._write_roc_figure()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport._write_scores_figure"><code class="docutils literal notranslate"><span class="pre">_MIAReport._write_scores_figure()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport.generate"><code class="docutils literal notranslate"><span class="pre">_MIAReport.generate()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport.generated_by"><code class="docutils literal notranslate"><span class="pre">_MIAReport.generated_by</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport.language"><code class="docutils literal notranslate"><span class="pre">_MIAReport.language</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport.model_wrapper"><code class="docutils literal notranslate"><span class="pre">_MIAReport.model_wrapper</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport.random_state"><code class="docutils literal notranslate"><span class="pre">_MIAReport.random_state</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport.results"><code class="docutils literal notranslate"><span class="pre">_MIAReport.results</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport.target_model_name"><code class="docutils literal notranslate"><span class="pre">_MIAReport.target_model_name</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._MIAReport.title"><code class="docutils literal notranslate"><span class="pre">_MIAReport.title</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport</span></code></a><ul>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._get_metadata"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._get_metadata()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._get_text"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._get_text()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._has_column"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._has_column()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._per_k_lines"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._per_k_lines()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._representative_pairs_lines"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._representative_pairs_lines()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._top_k"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._top_k()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._write_distance_histogram_figure"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._write_distance_histogram_figure()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._write_markdown"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._write_markdown()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._write_pair_figures"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._write_pair_figures()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._write_pairs_figure"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._write_pairs_figure()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._write_per_k_figure"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._write_per_k_figure()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._write_per_k_figures"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._write_per_k_figures()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._write_pr_tau_figure"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._write_pr_tau_figure()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport._write_tau_split_figure"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport._write_tau_split_figure()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.delta_values"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.delta_values</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.generate"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.generate()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.generated_by"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.generated_by</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.image_column"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.image_column</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.include_per_k"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.include_per_k</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.language"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.language</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.max_tau_curve_points"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.max_tau_curve_points</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.max_text_length"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.max_text_length</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.model_wrapper"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.model_wrapper</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.n_top_k"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.n_top_k</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.random_state"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.random_state</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.results"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.results</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.target_model_name"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.target_model_name</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.text_column"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.text_column</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._ReconstructionReport.title"><code class="docutils literal notranslate"><span class="pre">_ReconstructionReport.title</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#paname.reporting.report._displayable_pair"><code class="docutils literal notranslate"><span class="pre">_displayable_pair()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._distance_histogram_edges"><code class="docutils literal notranslate"><span class="pre">_distance_histogram_edges()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._format_metric"><code class="docutils literal notranslate"><span class="pre">_format_metric()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._get_commit"><code class="docutils literal notranslate"><span class="pre">_get_commit()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._get_disclaimer"><code class="docutils literal notranslate"><span class="pre">_get_disclaimer()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._get_header_line"><code class="docutils literal notranslate"><span class="pre">_get_header_line()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._get_paname_version"><code class="docutils literal notranslate"><span class="pre">_get_paname_version()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._image_array"><code class="docutils literal notranslate"><span class="pre">_image_array()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._make_metrics_string"><code class="docutils literal notranslate"><span class="pre">_make_metrics_string()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._markdown_cell"><code class="docutils literal notranslate"><span class="pre">_markdown_cell()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._n_without_eligible_target"><code class="docutils literal notranslate"><span class="pre">_n_without_eligible_target()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._retained_distance_and_score"><code class="docutils literal notranslate"><span class="pre">_retained_distance_and_score()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._safe_filename"><code class="docutils literal notranslate"><span class="pre">_safe_filename()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._short_text"><code class="docutils literal notranslate"><span class="pre">_short_text()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._show_image"><code class="docutils literal notranslate"><span class="pre">_show_image()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._subsample"><code class="docutils literal notranslate"><span class="pre">_subsample()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._tau_split_by_delta"><code class="docutils literal notranslate"><span class="pre">_tau_split_by_delta()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._to_displayable_image"><code class="docutils literal notranslate"><span class="pre">_to_displayable_image()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._to_displayable_images"><code class="docutils literal notranslate"><span class="pre">_to_displayable_images()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report._write_empty_figure"><code class="docutils literal notranslate"><span class="pre">_write_empty_figure()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report.display_report_in_notebook"><code class="docutils literal notranslate"><span class="pre">display_report_in_notebook()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report.generate_mia_report"><code class="docutils literal notranslate"><span class="pre">generate_mia_report()</span></code></a></li>
+<li><a class="reference internal" href="#paname.reporting.report.generate_reconstruction_report"><code class="docutils literal notranslate"><span class="pre">generate_reconstruction_report()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=1b390748"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

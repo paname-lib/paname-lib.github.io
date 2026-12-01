@@ -1,0 +1,17 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.signal\_extraction.model\_wrappers.vllm\_offline\_lm
+===========================================================
+
+.. automodule:: paname.signal_extraction.model_wrappers.vllm_offline_lm
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      VllmModelWrapper
+   

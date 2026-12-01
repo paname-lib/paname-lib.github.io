@@ -1,0 +1,18 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.extraction\_techniques.mia.min\_k\_prob
+==============================================
+
+.. automodule:: paname.extraction_techniques.mia.min_k_prob
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      MinKProbMIA
+      MinKProbSignals
+   

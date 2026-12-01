@@ -1,0 +1,19 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.reporting.report
+=======================
+
+.. automodule:: paname.reporting.report
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      display_report_in_notebook
+      generate_mia_report
+      generate_reconstruction_report
+   

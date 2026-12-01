@@ -1,0 +1,19 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.signal\_extraction.model\_wrappers.text\_generation\_utils
+=================================================================
+
+.. automodule:: paname.signal_extraction.model_wrappers.text_generation_utils
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      is_token_id_row
+      normalize_texts
+      resolve_seed_token_id
+   

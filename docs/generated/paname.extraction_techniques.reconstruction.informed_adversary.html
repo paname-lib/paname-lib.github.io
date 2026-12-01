@@ -1,0 +1,942 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="paname.extraction_techniques.reconstruction.llm_from_sampling" href="paname.extraction_techniques.reconstruction.llm_from_sampling.html"><link rel="prev" title="paname.extraction_techniques.reconstruction.diffusion_clique" href="paname.extraction_techniques.reconstruction.diffusion_clique.html">
+        <link rel="prefetch" href="../_static/paname-logo-light.svg" as="image">
+        <link rel="prefetch" href="../_static/paname-logo-dark.svg" as="image">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>paname.extraction_techniques.reconstruction.informed_adversary - Paname 0.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #0055ff;
+  --color-brand-content: #0055ff;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Paname 0.1 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/paname-logo-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/paname-logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../logging.html">Logging and failure diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reproducibility.html">Reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adding_attack.html">Adding a new attack</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../api.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="paname.html">paname</a><input aria-label="Toggle navigation of paname" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="paname.config.html">paname.config</a></li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="paname.extraction_techniques.html">paname.extraction_techniques</a><input aria-label="Toggle navigation of paname.extraction_techniques" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="paname.extraction_techniques.configurable.html">paname.extraction_techniques.configurable</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.extraction_techniques.discoverable_extraction.html">paname.extraction_techniques.discoverable_extraction</a><input aria-label="Toggle navigation of paname.extraction_techniques.discoverable_extraction" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.discoverable_extraction.evaluation.html">paname.extraction_techniques.discoverable_extraction.evaluation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.discoverable_extraction.metrics.html">paname.extraction_techniques.discoverable_extraction.metrics</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.extraction_techniques.mia.html">paname.extraction_techniques.mia</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.attack_model.html">paname.extraction_techniques.mia.attack_model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.base.html">paname.extraction_techniques.mia.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.gradient.html">paname.extraction_techniques.mia.gradient</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.hop_skip_jump.html">paname.extraction_techniques.mia.hop_skip_jump</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.likelihood_ratio.html">paname.extraction_techniques.mia.likelihood_ratio</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.lira.html">paname.extraction_techniques.mia.lira</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.loss.html">paname.extraction_techniques.mia.loss</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.min_k_prob.html">paname.extraction_techniques.mia.min_k_prob</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.neighborhood.html">paname.extraction_techniques.mia.neighborhood</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.noise_label_only.html">paname.extraction_techniques.mia.noise_label_only</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.perplexity.html">paname.extraction_techniques.mia.perplexity</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.reference_based.html">paname.extraction_techniques.mia.reference_based</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.rmia.html">paname.extraction_techniques.mia.rmia</a></li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="paname.extraction_techniques.mia.shadow_model_pool.html">paname.extraction_techniques.mia.shadow_model_pool</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia.shadow_model_pool" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="paname.extraction_techniques.mia.shadow_model_pool.base.html">paname.extraction_techniques.mia.shadow_model_pool.base</a></li>
+<li class="toctree-l6"><a class="reference internal" href="paname.extraction_techniques.mia.shadow_model_pool.local_model.html">paname.extraction_techniques.mia.shadow_model_pool.local_model</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.zlib.html">paname.extraction_techniques.mia.zlib</a></li>
+</ul>
+</li>
+<li class="toctree-l4 current has-children"><a class="reference internal" href="paname.extraction_techniques.reconstruction.html">paname.extraction_techniques.reconstruction</a><input aria-label="Toggle navigation of paname.extraction_techniques.reconstruction" checked="" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.reconstruction.base.html">paname.extraction_techniques.reconstruction.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.reconstruction.diffusion_clique.html">paname.extraction_techniques.reconstruction.diffusion_clique</a></li>
+<li class="toctree-l5 current current-page"><a class="current reference internal" href="#">paname.extraction_techniques.reconstruction.informed_adversary</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.reconstruction.llm_from_sampling.html">paname.extraction_techniques.reconstruction.llm_from_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.reconstruction.utils.html">paname.extraction_techniques.reconstruction.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.io.html">paname.io</a><input aria-label="Toggle navigation of paname.io" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.io.dataset.html">paname.io.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.io.huggingface.html">paname.io.huggingface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.io.sklearn.html">paname.io.sklearn</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.io.torch.html">paname.io.torch</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.metrics.html">paname.metrics</a><input aria-label="Toggle navigation of paname.metrics" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.metrics.base.html">paname.metrics.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.metrics.metrics.html">paname.metrics.metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.metrics.mia.html">paname.metrics.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.metrics.reconstruction.html">paname.metrics.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="paname.mia_runner.html">paname.mia_runner</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.perturbators.html">paname.perturbators</a><input aria-label="Toggle navigation of paname.perturbators" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.perturbators.base.html">paname.perturbators.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.perturbators.gaussian.html">paname.perturbators.gaussian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.perturbators.hsja.html">paname.perturbators.hsja</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.perturbators.text_neighbors.html">paname.perturbators.text_neighbors</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.reporting.html">paname.reporting</a><input aria-label="Toggle navigation of paname.reporting" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.reporting.lang.html">paname.reporting.lang</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.reporting.report.html">paname.reporting.report</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.scripts.html">paname.scripts</a><input aria-label="Toggle navigation of paname.scripts" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.scripts.discoverable_extraction.html">paname.scripts.discoverable_extraction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.scripts.mia.html">paname.scripts.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.scripts.reconstruction.html">paname.scripts.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.signal_extraction.html">paname.signal_extraction</a><input aria-label="Toggle navigation of paname.signal_extraction" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.signal_extraction.extractors.html">paname.signal_extraction.extractors</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.signal_extraction.model_wrappers.html">paname.signal_extraction.model_wrappers</a><input aria-label="Toggle navigation of paname.signal_extraction.model_wrappers" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.base.html">paname.signal_extraction.model_wrappers.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.gguf_lm.html">paname.signal_extraction.model_wrappers.gguf_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.huggingface_base.html">paname.signal_extraction.model_wrappers.huggingface_base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.huggingface_diffusers.html">paname.signal_extraction.model_wrappers.huggingface_diffusers</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.huggingface_lm.html">paname.signal_extraction.model_wrappers.huggingface_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.huggingface_text_utils.html">paname.signal_extraction.model_wrappers.huggingface_text_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.huggingface_token_classification.html">paname.signal_extraction.model_wrappers.huggingface_token_classification</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.online_api_lm.html">paname.signal_extraction.model_wrappers.online_api_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.onnx.html">paname.signal_extraction.model_wrappers.onnx</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.sklearn.html">paname.signal_extraction.model_wrappers.sklearn</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.text_generation_utils.html">paname.signal_extraction.model_wrappers.text_generation_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.text_sampling.html">paname.signal_extraction.model_wrappers.text_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.torch_classifier.html">paname.signal_extraction.model_wrappers.torch_classifier</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.vllm_offline_lm.html">paname.signal_extraction.model_wrappers.vllm_offline_lm</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.signal_extraction.utils.html">paname.signal_extraction.utils</a><input aria-label="Toggle navigation of paname.signal_extraction.utils" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.utils.process_logprobs.html">paname.signal_extraction.utils.process_logprobs</a></li>
+<li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.utils.signal_transformations.html">paname.signal_extraction.utils.signal_transformations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="paname.typing.html">paname.typing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="paname.use_case.html">paname.use_case</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.utils.html">paname.utils</a><input aria-label="Toggle navigation of paname.utils" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.utils.device.html">paname.utils.device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.utils.gradient_estimation.html">paname.utils.gradient_estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.utils.lp.html">paname.utils.lp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.utils.resampling.html">paname.utils.resampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.utils.seeding.html">paname.utils.seeding</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/generated/paname.extraction_techniques.reconstruction.informed_adversary.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-paname.extraction_techniques.reconstruction.informed_adversary">
+<span id="paname-extraction-techniques-reconstruction-informed-adversary"></span><h1>paname.extraction_techniques.reconstruction.informed_adversary<a class="headerlink" href="#module-paname.extraction_techniques.reconstruction.informed_adversary" title="Link to this heading">¶</a></h1>
+<p>Training data reconstruction for classifiers and regressors trained with gradient descent.</p>
+<p class="rubric">Classes</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer" title="paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AbstractRegularizer</span></code></a>()</p></td>
+<td><p>Base class for regularizers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.AdamOptimizer" title="paname.extraction_techniques.reconstruction.informed_adversary.AdamOptimizer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AdamOptimizer</span></code></a>(targets[, lr, beta_1, beta_2, eps])</p></td>
+<td><p>Simple NumPy implementation of the Adam algorithm.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.CombinedRegularizer" title="paname.extraction_techniques.reconstruction.informed_adversary.CombinedRegularizer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CombinedRegularizer</span></code></a>(regularizers)</p></td>
+<td><p>Combines several regularizers into one by summing their outputs and gradients.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction" title="paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InformedAdversaryReconstruction</span></code></a>(...[, ...])</p></td>
+<td><p>Targeted reconstruction for classifiers and regressors.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.MinMaxRegularizer" title="paname.extraction_techniques.reconstruction.informed_adversary.MinMaxRegularizer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MinMaxRegularizer</span></code></a>(min_value, max_value[, weight])</p></td>
+<td><p>Penalizes values that fall outside a predefined range.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer" title="paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TotalVariationRegularizer</span></code></a>(size[, weight])</p></td>
+<td><p>Penalizes the squared differences between adjacent features of each sample, arranged as a fixed two-dimensional grid.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.reconstruction.informed_adversary.</span></span><span class="sig-name descname"><span class="pre">AbstractRegularizer</span></span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#AbstractRegularizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Base class for regularizers.
+A regularizer must implement two methods: the __call__ dunder method takes as
+input a batch of candidate samples and returns the regularization term for each sample;
+the gradient method takes the same input and returns the gradient of the regularization
+term w.r.t. each sample.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer._abc_impl">
+<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer._abc_impl" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer.gradient">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#AbstractRegularizer.gradient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer.gradient" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the gradient of the regularization term w.r.t. the input samples.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>inputs</strong> (<em>np.ndarray</em><em>, </em><em>shape=</em><em>(</em><em>n_samples</em><em>, </em><em>dim_1</em><em>, </em><em>dim_2</em><em>, </em><em>...</em><em>)</em>) – Input samples.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>gradients</strong> – Gradient of the regularization term w.r.t. the input samples.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray, shape=(n_samples, dim_1, dim_2, …)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.AdamOptimizer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.reconstruction.informed_adversary.</span></span><span class="sig-name descname"><span class="pre">AdamOptimizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.999</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#AdamOptimizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.AdamOptimizer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Simple NumPy implementation of the Adam algorithm.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>targets</strong> (<em>np.array</em>) – Target arrays to optimize, where the first axis indexes the targets and the
+remaining axes hold each target’s values (e.g. (n_targets, n_features) for
+flat vectors).</p></li>
+<li><p><strong>lr</strong> (<em>float</em><em>, </em><em>default=1e-3</em>) – Learning rate.</p></li>
+<li><p><strong>beta_1</strong> (<em>float</em><em>, </em><em>default=.9</em>) – Coefficient used in the running average of the gradient.</p></li>
+<li><p><strong>beta_2</strong> (<em>float</em><em>, </em><em>default=.999</em>) – Coefficient used in the running average of the squared gradient.</p></li>
+<li><p><strong>eps</strong> (<em>float</em><em>, </em><em>default=1e-8</em>) – Term added to the denominator for numerical stability.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<ol class="upperalpha simple" start="4">
+<li><p>Kingma, J. Ba, “Adam: A method for stochastic optimization”, ICLR 2015</p></li>
+</ol>
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.AdamOptimizer.step">
+<span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gradient</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#AdamOptimizer.step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.AdamOptimizer.step" title="Link to this definition">¶</a></dt>
+<dd><p>Applies first- and second-moment corrections to the input gradients, then returns the corrected gradients.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>gradient</strong> (<em>np.ndarray</em>) – Input gradients.</p></li>
+<li><p><strong>index</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em><em>, </em><em>default=None</em>) – Indices of the targets corresponding to the input gradients.
+If None, it is assumed that gradients are provided for all targets.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>corrected_gradient</strong> – Input gradients corrected using Adam.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.CombinedRegularizer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.reconstruction.informed_adversary.</span></span><span class="sig-name descname"><span class="pre">CombinedRegularizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">regularizers</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#CombinedRegularizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.CombinedRegularizer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer" title="paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractRegularizer</span></code></a></p>
+<p>Combines several regularizers into one by summing their outputs and gradients.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>regularizers</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer" title="paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer"><em>AbstractRegularizer</em></a><em>]</em>) – Regularizers to combine.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.CombinedRegularizer._abc_impl">
+<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.CombinedRegularizer._abc_impl" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.CombinedRegularizer.gradient">
+<span class="sig-name descname"><span class="pre">gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#CombinedRegularizer.gradient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.CombinedRegularizer.gradient" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the gradient of the regularization term w.r.t. the input samples.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>inputs</strong> (<em>np.ndarray</em><em>, </em><em>shape=</em><em>(</em><em>n_samples</em><em>, </em><em>dim_1</em><em>, </em><em>dim_2</em><em>, </em><em>...</em><em>)</em>) – Input samples.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>gradients</strong> – Gradient of the regularization term w.r.t. the input samples.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray, shape=(n_samples, dim_1, dim_2, …)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.reconstruction.informed_adversary.</span></span><span class="sig-name descname"><span class="pre">InformedAdversaryReconstruction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_slicer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">array_constructor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_constructor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularizer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_init_std</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'numpy.float32'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#InformedAdversaryReconstruction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="paname.extraction_techniques.reconstruction.base.html#paname.extraction_techniques.reconstruction.base.AbstractReconstruction" title="paname.extraction_techniques.reconstruction.base.AbstractReconstruction"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractReconstruction</span></code></a></p>
+<p>Targeted reconstruction for classifiers and regressors.</p>
+<p>This method relies on the “informed adversary” threat model introduced by Balle
+et al., where the adversary knows all but one training samples and tries to
+infer the missing sample.
+However, it is different from Balle et al.’s method; instead of training a neural
+network to predict the missing sample from the model parameters, it uses an
+optimization-based strategy similar to Buzaglo et al.’s.</p>
+<p><strong>Overview</strong></p>
+<p>Following Buzaglo et al., it is assumed that the target model has been
+trained until near convergence, so that the total gradient of the loss (plus
+regularization terms) w.r.t. its parameters is near zero.
+Therefore, the gradient for the missing sample can be estimated from the gradients
+for all the other (known) samples.
+A gradient inversion attack is then performed against this estimate.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>References:</strong></p>
+<p>Balle, B., Cherubin, G., &amp; Hayes, J. (2022).
+<em>Reconstructing training data with informed adversaries</em>.
+<a class="reference external" href="https://arxiv.org/abs/2201.04845">IEEE S&amp;P</a></p>
+<p>Buzaglo, G., Haim, N., Yehudai, G., Vardi, G., Oz, Y., Nikankin, Y.,
+&amp; Irani, M. (2023).
+<em>Deconstructing data reconstruction: multiclass, weight decay and general losses</em>.
+<a class="reference external" href="https://arxiv.org/abs/2307.01827">NeurIPS</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<ol class="arabic">
+<li><p><strong>Gradient estimation</strong>:
+given the model parameters <span class="math notranslate nohighlight">\(w\)</span>, training examples <span class="math notranslate nohighlight">\((x_1,y_1),\ldots,(x_n,y_n)\)</span>, and training
+objective <span class="math notranslate nohighlight">\(J(w;x,y)\)</span>, assuming that the model was trained to (or near) convergence implies</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\sum_{i=1}^{n}\nabla_{w}J(w;x_i,y_i) \approx 0\]</div>
+</div>
+<p>Thus the gradient for the <span class="math notranslate nohighlight">\(n\)</span>-th sample can be estimated as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\nabla_{w}J(w;x_n,y_n) \approx -\sum_{i=1}^{n-1}\nabla_{w}J(w;x_i,y_i)\]</div>
+</div>
+</li>
+<li><p><strong>Gradient inversion</strong>: given the estimated gradient <span class="math notranslate nohighlight">\(\nabla_{w}J(w;x_n,y_n)\)</span>
+for the <span class="math notranslate nohighlight">\(n\)</span>-th sample and its label <span class="math notranslate nohighlight">\(y_n\)</span>, the input sample <span class="math notranslate nohighlight">\(x_n\)</span>
+can be estimated as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\hat{x}_n = \text{argmin}_{x}d(\nabla_{w}J(w;x,y_n),\nabla_{w}J(w;x_n,y_n))\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(d\)</span> is some distance function.</p>
+</li>
+</ol>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>White-box (Model parameters)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Loss gradient w.r.t. all model parameters</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>Medium (Many gradient computations for a few samples)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>All but one training samples</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_wrapper</strong> (<a class="reference internal" href="paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.InformedAdversaryModelWrapper" title="paname.signal_extraction.model_wrappers.base.InformedAdversaryModelWrapper"><em>InformedAdversaryModelWrapper</em></a>) – ModelWrapper providing model parameters and gradients, as well as true labels
+and input dimensions.</p></li>
+<li><p><strong>loss</strong> (<em>callable</em>) – Reconstruction loss used for gradient inversion.</p></li>
+<li><p><strong>dataset_slicer</strong> (<em>callable</em>) – Function that takes as input a PanameDataset and an iterable containing
+sample indices, and returns a new PanameDataset containing only the samples
+with the required indices.</p></li>
+<li><p><strong>array_constructor</strong> (<em>callable</em>) – Function that takes as input a NumPy array and returns the same array cast
+into a type that can be taken as input by the model.</p></li>
+<li><p><strong>batch_constructor</strong> (<em>callable</em>) – Function that takes as input two NumPy arrays representing inputs and targets
+for a batch of samples, respectively, and returns them as a batch that can
+be taken as input by the signal extractors.</p></li>
+<li><p><strong>regularizer</strong> (<a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer" title="paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer"><em>AbstractRegularizer</em></a><em>, </em><em>default=None</em>) – Regularizer for the gradient inversion loss.</p></li>
+<li><p><strong>weight_decay</strong> (<em>float</em><em>, </em><em>default=0</em>) – Weight decay coefficient used to train the target model.
+This parameter is only necessary if the weight decay term is not included
+in the loss function exposed by the model wrapper.</p></li>
+<li><p><strong>n_epochs</strong> (<em>int</em><em>, </em><em>default=10000</em>) – Number of iterations for the gradient inversion step.</p></li>
+<li><p><strong>lr</strong> (<em>float</em><em>, </em><em>default=1e-4</em>) – Learning rate to use in the gradient inversion step.</p></li>
+<li><p><strong>random_init_std</strong> (<em>float</em><em>, </em><em>default=1e-3</em>) – Standard deviation of the normal distribution used to initialize the
+reconstructed samples.</p></li>
+<li><p><strong>dtype</strong> (<em>np.dtype</em><em>, </em><em>default=np.float32</em>) – Data type to use for the reconstructed samples.</p></li>
+<li><p><strong>random_state</strong> (<em>int</em><em> or </em><em>np.random.RandomState</em><em>, </em><em>default=None</em>) – Random state used to initialize the reconstructed samples.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._abc_impl">
+<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._abc_impl" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._estimate_gradients">
+<span class="sig-name descname"><span class="pre">_estimate_gradients</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">training_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataloader_builder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_samples</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#InformedAdversaryReconstruction._estimate_gradients"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._estimate_gradients" title="Link to this definition">¶</a></dt>
+<dd><p>Estimates the gradient of the loss w.r.t. all parameters for each target sample.
+Estimation relies on the assumption that the sum of all training samples’ gradients is approximately zero,
+allowing the gradient of a single sample to be estimated based on all other samples.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>training_dataset</strong> (<a class="reference internal" href="paname.io.dataset.html#paname.io.dataset.PanameDataset" title="paname.io.dataset.PanameDataset"><em>PanameDataset</em></a>) – Full training dataset.</p></li>
+<li><p><strong>dataloader_builder</strong> (<a class="reference internal" href="paname.io.dataset.html#paname.io.dataset.DataloaderBuilder" title="paname.io.dataset.DataloaderBuilder"><em>DataloaderBuilder</em></a>) – Dataloader builder for the training dataset.</p></li>
+<li><p><strong>target_samples</strong> (<em>np.ndarray</em>) – Indices of the samples to reconstruct in the training dataset.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>estimated_gradients</strong> – Estimated gradients of the loss w.r.t. all model parameters for the target samples.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ArraySignalBatch</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._generate_candidate">
+<span class="sig-name descname"><span class="pre">_generate_candidate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">training_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataloader_builder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#InformedAdversaryReconstruction._generate_candidate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._generate_candidate" title="Link to this definition">¶</a></dt>
+<dd><p>Generates one candidate reconstruction for each target sample (if no target sample is provided, all training
+samples are targeted).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>training_dataset</strong> (<a class="reference internal" href="paname.io.dataset.html#paname.io.dataset.PanameDataset" title="paname.io.dataset.PanameDataset"><em>PanameDataset</em></a>) – Full training dataset.</p></li>
+<li><p><strong>dataloader_builder</strong> (<a class="reference internal" href="paname.io.dataset.html#paname.io.dataset.DataloaderBuilder" title="paname.io.dataset.DataloaderBuilder"><em>DataloaderBuilder</em></a>) – Dataloader builder for the training dataset.</p></li>
+<li><p><strong>target_samples</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em><em>, </em><em>default=None</em>) – Indices of the samples to reconstruct in the training dataset.
+If None, all training samples are targeted.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>candidates</strong> – Candidate samples.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="paname.io.dataset.html#paname.io.dataset.PanameDataset" title="paname.io.dataset.PanameDataset"><em>PanameDataset</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._initialize_candidates">
+<span class="sig-name descname"><span class="pre">_initialize_candidates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_samples</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#InformedAdversaryReconstruction._initialize_candidates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._initialize_candidates" title="Link to this definition">¶</a></dt>
+<dd><p>Randomly initializes candidate reconstructed samples.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_samples</strong> (<em>int</em>) – Number of target samples.</p></li>
+<li><p><strong>sample_shape</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>) – Shape of each target sample (e.g. (3, 64, 64) for an RGB image).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>candidates</strong> – Candidate samples.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._make_candidates_and_targets">
+<span class="sig-name descname"><span class="pre">_make_candidates_and_targets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">training_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataloader_builder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_samples</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#InformedAdversaryReconstruction._make_candidates_and_targets"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._make_candidates_and_targets" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the initialized candidate reconstructed samples and gradients of the loss
+w.r.t. all parameters for the target samples.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>training_dataset</strong> (<a class="reference internal" href="paname.io.dataset.html#paname.io.dataset.PanameDataset" title="paname.io.dataset.PanameDataset"><em>PanameDataset</em></a>) – Full training dataset.</p></li>
+<li><p><strong>dataloader_builder</strong> (<a class="reference internal" href="paname.io.dataset.html#paname.io.dataset.DataloaderBuilder" title="paname.io.dataset.DataloaderBuilder"><em>DataloaderBuilder</em></a>) – Dataloader builder for the training dataset.</p></li>
+<li><p><strong>target_samples</strong> (<em>np.ndarray</em>) – Indices of the samples to reconstruct in the training dataset.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>candidates</strong> (<em>np.ndarray</em>) – Candidate samples.</p></li>
+<li><p><strong>gradients</strong> (<em>ArraySignalBatch</em>) – Target gradients.</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>tuple</em>[<em>ndarray</em>, <em>ndarray</em>[<em>tuple</em>[<em>Any</em>, …], <em>dtype</em>[<em>floating</em>]]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._regularizer_gradient">
+<span class="sig-name descname"><span class="pre">_regularizer_gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">candidates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#InformedAdversaryReconstruction._regularizer_gradient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._regularizer_gradient" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the gradient of the regularization function w.r.t. the input candidates.
+If no regularizer was specified at construction, this method returns 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>candidates</strong> (<em>np.ndarray</em>) – Candidate reconstructed samples.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>regularizer_gradient</strong> – Gradient of the regularization term w.r.t. the input samples.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray or <em>float</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._score_candidates">
+<span class="sig-name descname"><span class="pre">_score_candidates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#InformedAdversaryReconstruction._score_candidates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._score_candidates" title="Link to this definition">¶</a></dt>
+<dd><p>Returns uniform confidence scores for the reconstructed samples (implemented for API consistency only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dataset</strong> (<a class="reference internal" href="paname.io.dataset.html#paname.io.dataset.PanameDataset" title="paname.io.dataset.PanameDataset"><em>PanameDataset</em></a>) – Candidate samples.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>scores</strong> – Confidence scores, all set to 1 by convention.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ReconstructionScore</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.MinMaxRegularizer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.reconstruction.informed_adversary.</span></span><span class="sig-name descname"><span class="pre">MinMaxRegularizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#MinMaxRegularizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.MinMaxRegularizer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer" title="paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractRegularizer</span></code></a></p>
+<p>Penalizes values that fall outside a predefined range.
+The regularization term for a sample <span class="math notranslate nohighlight">\(x=(x_1,\ldots,x_m)\)</span> is
+<span class="math notranslate nohighlight">\(\sum_{i=1}^{m}w\max\{max(0,v_1-x_i),max(0,x_i-v_2)\}\)</span>, where <span class="math notranslate nohighlight">\(w\)</span> is the
+strength of the regularization and <span class="math notranslate nohighlight">\(v_1\)</span> (resp. <span class="math notranslate nohighlight">\(v_2\)</span>) is the minimum (resp.
+maximum) desired value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>min_value</strong> (<em>float</em>) – Minimum value.</p></li>
+<li><p><strong>max_value</strong> (<em>float</em>) – Maximum value.</p></li>
+<li><p><strong>weight</strong> (<em>float</em><em>, </em><em>default=1</em>) – Weight of the regularization term.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.MinMaxRegularizer._abc_impl">
+<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.MinMaxRegularizer._abc_impl" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.MinMaxRegularizer.gradient">
+<span class="sig-name descname"><span class="pre">gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#MinMaxRegularizer.gradient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.MinMaxRegularizer.gradient" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the gradient of the regularization term w.r.t. the input samples.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>inputs</strong> (<em>np.ndarray</em><em>, </em><em>shape=</em><em>(</em><em>n_samples</em><em>, </em><em>dim_1</em><em>, </em><em>dim_2</em><em>, </em><em>...</em><em>)</em>) – Input samples.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>gradients</strong> – Gradient of the regularization term w.r.t. the input samples.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray, shape=(n_samples, dim_1, dim_2, …)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.reconstruction.informed_adversary.</span></span><span class="sig-name descname"><span class="pre">TotalVariationRegularizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#TotalVariationRegularizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer" title="paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractRegularizer</span></code></a></p>
+<p>Penalizes the squared differences between adjacent features of each sample, arranged as a fixed two-dimensional
+grid.
+This class only handles flattened inputs, i.e., batches of shape (n_samples, n_features).
+The features are assumed to be ordered C-style: X[i * width + j] corresponds to row i and column j.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>size</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Dimensions (width, height) of the grid.</p></li>
+<li><p><strong>weight</strong> (<em>float</em><em>, </em><em>default=1e-3</em>) – Strength of the regularization.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer._abc_impl">
+<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer._abc_impl" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer._check_inputs">
+<span class="sig-name descname"><span class="pre">_check_inputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#TotalVariationRegularizer._check_inputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer._check_inputs" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer.gradient">
+<span class="sig-name descname"><span class="pre">gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#TotalVariationRegularizer.gradient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer.gradient" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the gradient of the regularization term w.r.t. the input samples.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>inputs</strong> (<em>np.ndarray</em><em>, </em><em>shape=</em><em>(</em><em>n_samples</em><em>, </em><em>dim_1</em><em>, </em><em>dim_2</em><em>, </em><em>...</em><em>)</em>) – Input samples.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>gradients</strong> – Gradient of the regularization term w.r.t. the input samples.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray, shape=(n_samples, dim_1, dim_2, …)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="paname.extraction_techniques.reconstruction.llm_from_sampling.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">paname.extraction_techniques.reconstruction.llm_from_sampling</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="paname.extraction_techniques.reconstruction.diffusion_clique.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">paname.extraction_techniques.reconstruction.diffusion_clique</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025-2026, ANSSI, CNIL, Inria, Pôle d&#39;Expertise de la Régulation Numérique (PEReN)
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">paname.extraction_techniques.reconstruction.informed_adversary</a><ul>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer"><code class="docutils literal notranslate"><span class="pre">AbstractRegularizer</span></code></a><ul>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer._abc_impl"><code class="docutils literal notranslate"><span class="pre">AbstractRegularizer._abc_impl</span></code></a></li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer.gradient"><code class="docutils literal notranslate"><span class="pre">AbstractRegularizer.gradient()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.AdamOptimizer"><code class="docutils literal notranslate"><span class="pre">AdamOptimizer</span></code></a><ul>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.AdamOptimizer.step"><code class="docutils literal notranslate"><span class="pre">AdamOptimizer.step()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.CombinedRegularizer"><code class="docutils literal notranslate"><span class="pre">CombinedRegularizer</span></code></a><ul>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.CombinedRegularizer._abc_impl"><code class="docutils literal notranslate"><span class="pre">CombinedRegularizer._abc_impl</span></code></a></li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.CombinedRegularizer.gradient"><code class="docutils literal notranslate"><span class="pre">CombinedRegularizer.gradient()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction"><code class="docutils literal notranslate"><span class="pre">InformedAdversaryReconstruction</span></code></a><ul>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._abc_impl"><code class="docutils literal notranslate"><span class="pre">InformedAdversaryReconstruction._abc_impl</span></code></a></li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._estimate_gradients"><code class="docutils literal notranslate"><span class="pre">InformedAdversaryReconstruction._estimate_gradients()</span></code></a></li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._generate_candidate"><code class="docutils literal notranslate"><span class="pre">InformedAdversaryReconstruction._generate_candidate()</span></code></a></li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._initialize_candidates"><code class="docutils literal notranslate"><span class="pre">InformedAdversaryReconstruction._initialize_candidates()</span></code></a></li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._make_candidates_and_targets"><code class="docutils literal notranslate"><span class="pre">InformedAdversaryReconstruction._make_candidates_and_targets()</span></code></a></li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._regularizer_gradient"><code class="docutils literal notranslate"><span class="pre">InformedAdversaryReconstruction._regularizer_gradient()</span></code></a></li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.InformedAdversaryReconstruction._score_candidates"><code class="docutils literal notranslate"><span class="pre">InformedAdversaryReconstruction._score_candidates()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.MinMaxRegularizer"><code class="docutils literal notranslate"><span class="pre">MinMaxRegularizer</span></code></a><ul>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.MinMaxRegularizer._abc_impl"><code class="docutils literal notranslate"><span class="pre">MinMaxRegularizer._abc_impl</span></code></a></li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.MinMaxRegularizer.gradient"><code class="docutils literal notranslate"><span class="pre">MinMaxRegularizer.gradient()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer"><code class="docutils literal notranslate"><span class="pre">TotalVariationRegularizer</span></code></a><ul>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer._abc_impl"><code class="docutils literal notranslate"><span class="pre">TotalVariationRegularizer._abc_impl</span></code></a></li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer._check_inputs"><code class="docutils literal notranslate"><span class="pre">TotalVariationRegularizer._check_inputs()</span></code></a></li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.informed_adversary.TotalVariationRegularizer.gradient"><code class="docutils literal notranslate"><span class="pre">TotalVariationRegularizer.gradient()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=1b390748"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

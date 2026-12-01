@@ -1,0 +1,20 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.scripts.discoverable\_extraction
+=======================================
+
+.. automodule:: paname.scripts.discoverable_extraction
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      build_app
+      list_techniques
+      run
+      use_cases
+   

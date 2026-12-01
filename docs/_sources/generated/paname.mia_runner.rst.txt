@@ -1,0 +1,17 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.mia\_runner
+==================
+
+.. automodule:: paname.mia_runner
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      run_mia_audit
+   
