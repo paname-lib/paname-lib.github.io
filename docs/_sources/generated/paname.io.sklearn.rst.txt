@@ -15,5 +15,5 @@ paname.io.sklearn
    
       make_dataloader_builder_sklearn
       make_mia_dataset_sklearn
-      make_sklearn_mia_inputs
+      make_mia_inputs_sklearn
    

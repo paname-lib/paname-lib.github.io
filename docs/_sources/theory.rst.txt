@@ -4,15 +4,13 @@
    SPDX-License-Identifier: MIT
    
 Theory
-============
+======
 
-==========================================================================
-Technical Introduction to Privacy Attacks on AI Models
-==========================================================================
+*Technical Introduction to Data Extraction Techniques on AI Models*
 
 This document serves as a technical reference for understanding the fundamental concepts behind the PANAME library. The objective of our tool is to standardize the assessment of privacy leakage in Machine Learning models.
 
-During their training phase, AI models can incorporate specific traces of their training data; this is referred to as **memorization**. This memorizaion is what is exploited by the attacks described below.
+During their training phase, AI models can incorporate specific traces of their training data; this is referred to as **memorization**. This memorization is what is exploited by the extraction techniques described below.
 
 ----
 
@@ -24,10 +22,10 @@ During their training phase, AI models can incorporate specific traces of their 
 The Objective
 ~~~~~~~~~~~~~~
 
-To determine whether a specific data sample :math:`x` was used to train the target model or not. This is the most fundamental technique for evaluating the memorization of AI models, as it aims to extract the most minimal information regarding an input datum. Furthermore, these techniques can serve as a prerequisite for other types of extraction (attribute inference and reconstruction).
+To determine whether a specific data sample :math:`x` was used to train the target model or not. This is the most fundamental technique for evaluating the memorization of AI models, as it aims to extract the most minimal information regarding an input datum. Furthermore, these techniques can serve as a prerequisite for other types of extraction (attribute inference, not yet implemented in the library, and reconstruction).
 
-.. image:: MIA.png
-   :alt: How an MIA works
+.. image:: mia_diagram.svg
+   :alt: How a Membership Inference Attack (MIA) works
    :align: center
 
 The Mechanism
@@ -66,8 +64,8 @@ There are two main families of implementation that the library can support:
     * A binary classifier (the attack model) is then trained; it takes the prediction vector (logits/probabilities) as input and predicts "Member" or "Non-Member".
 
 2. **Metric-based (Threshold-based):**
-    * Simpler and less expensive. A metric is calculated on the input (e.g., loss, maximum confidence).
-    * If ``score(x) < threshold``, then :math:`x` is considered a member. The threshold is calibrated statistically.
+    * Simpler and less expensive. A metric is calculated on the input (e.g., negative loss, maximum confidence).
+    * If ``score(x) >= threshold``, then :math:`x` is considered a member. The threshold is calibrated statistically.
 
 
 Threat Model
@@ -132,6 +130,9 @@ B. Case of Generative Models (Training Data Extraction)
 
 These models are designed to generate data that are statistically similar to their training data. The goal is to push them to **regurgitate** (verbatim) exact sequences from their training that they have memorized by mistake (PII, API keys, proprietary code).
 *Example: The attacker provides a prefix and the model completes it with private data.*
+
+For a practical way to measure whether a language model reproduces a known
+continuation from its prefix, see :doc:`discoverable_extraction`.
 
 **The Mechanism**
 

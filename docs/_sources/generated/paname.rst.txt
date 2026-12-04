@@ -16,14 +16,15 @@ paname
    :toctree:
    :recursive:
 
+   cli
    config
+   experimental
    extraction_techniques
    io
    metrics
    mia_runner
    perturbators
    reporting
-   scripts
    signal_extraction
    typing
    use_case

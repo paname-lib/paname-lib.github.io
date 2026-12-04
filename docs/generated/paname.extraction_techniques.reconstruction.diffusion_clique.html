@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html class="no-js" lang="en" data-content_root="../">
   <head><meta charset="utf-8">
@@ -7,11 +8,12 @@
         <link rel="prefetch" href="../_static/paname-logo-light.svg" as="image">
         <link rel="prefetch" href="../_static/paname-logo-dark.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>paname.extraction_techniques.reconstruction.diffusion_clique - Paname 0.0.1-dev1 documentation</title>
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>paname.extraction_techniques.reconstruction.diffusion_clique - PANAME 0.1.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/paname.css?v=bff8bb63" />
     
     
 
@@ -20,20 +22,78 @@
   body {
     --color-code-background: #f2f2f2;
   --color-code-foreground: #1e1e1e;
-  --color-brand-primary: #0055ff;
-  --color-brand-content: #0055ff;
+  --color-brand-primary: #7F47DD;
+  --color-brand-secondary: #667E06;
+  --color-brand-content: #7F47DD;
+  --color-link: #512F8D;
+  --color-link--hover: #667E06;
+  --color-link--visited: #512F8D;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #7F47DD;
+  --color-sidebar-caption-text: #667E06;
+  --color-toc-title-text: #667E06;
+  --color-toc-item-text--hover: #667E06;
+  --color-toc-item: #512F8D;
+  --color-api-name: #7F47DD;
+  --color-sidebar-link-item: #512F8D;
+  --color-topic-title: #7F47DD;
+  --color-topic-title-background: color-mix(in srgb, #7F47DD 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
   
   }
   @media not print {
     body[data-theme="dark"] {
       --color-code-background: #202020;
   --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
   
     }
     @media (prefers-color-scheme: dark) {
       body:not([data-theme="light"]) {
         --color-code-background: #202020;
   --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
   
       }
     }
@@ -41,6 +101,8 @@
 </style></head>
   <body>
     
+
+
     <script>
       document.body.dataset.theme = localStorage.getItem("theme") || "auto";
     </script>
@@ -165,10 +227,16 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Paname 0.0.1-dev1 documentation</div></a>
+      <a href="../index.html"><div class="brand">PANAME 0.1.0rc0 documentation</div></a>
     </div>
     <div class="header-right">
-      <div class="theme-toggle-container theme-toggle-header">
+      <div class="github-link-container">
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-header">
         <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
           <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
           <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
@@ -201,24 +269,66 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../find_your_start.html">Find your starting point</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../objects/data.html">Dataset &amp; Dataloader</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/model_wrapper.html">Model wrappers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/extraction_techniques.html">Extraction techniques</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/signal_extractor.html">Signal extractors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/reporting.html">Reporting</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Step-by-step examples</a><input aria-label="Toggle navigation of Step-by-step examples" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/1.mia_getting_started.html">Getting started with MIAs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/2.mia_CLM_w_precomputed_workflow.html">Running LLM MIAs on an overfitted GPT-2 model with a reference signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/2bis.mia_w_various_CLM_wrappers.html">LLM MIAs – Same extraction technique, Different Back‑ends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/3.mia_torchclassifier_w_shadow_models.html">Minimal shadow model MIA on torch classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/4.mia_w_custom_wrapper.html">Building a Custom Wrapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/5.mia_evaluation_dataset_best_practices.html">Best practices for building an MIA evaluation dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/6.mia_w_label_only_hopskip.html">Label-only membership inference with HopSkipJump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/7.reconstruction_diffusion_carlini2023.html">Extracting training data from a diffusion model (Carlini et al. 2023)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/8.discoverable_extraction.html">Discoverable extraction curves for a local Hugging Face model</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Advanced topics</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../logging.html">Logging and failure diagnostics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reproducibility.html">Reproducibility</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../adding_attack.html">Adding a new attack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adding_attack.html">Adding a new extraction technique</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul class="current">
-<li class="toctree-l1 current has-children"><a class="reference internal" href="../api.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
-<li class="toctree-l2 current has-children"><a class="reference internal" href="paname.html">paname</a><input aria-label="Toggle navigation of paname" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="paname.config.html">paname.config</a></li>
-<li class="toctree-l3 current has-children"><a class="reference internal" href="paname.extraction_techniques.html">paname.extraction_techniques</a><input aria-label="Toggle navigation of paname.extraction_techniques" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="paname.extraction_techniques.configurable.html">paname.extraction_techniques.configurable</a></li>
-<li class="toctree-l4 has-children"><a class="reference internal" href="paname.extraction_techniques.discoverable_extraction.html">paname.extraction_techniques.discoverable_extraction</a><input aria-label="Toggle navigation of paname.extraction_techniques.discoverable_extraction" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.discoverable_extraction.evaluation.html">paname.extraction_techniques.discoverable_extraction.evaluation</a></li>
-<li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.discoverable_extraction.metrics.html">paname.extraction_techniques.discoverable_extraction.metrics</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../api.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="paname.html">paname</a><input aria-label="Toggle navigation of paname" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.cli.html">paname.cli</a><input aria-label="Toggle navigation of paname.cli" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="paname.cli.mia.html">paname.cli.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="paname.cli.reconstruction.html">paname.cli.reconstruction</a></li>
 </ul>
 </li>
-<li class="toctree-l4 has-children"><a class="reference internal" href="paname.extraction_techniques.mia.html">paname.extraction_techniques.mia</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="paname.config.html">paname.config</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.experimental.html">paname.experimental</a><input aria-label="Toggle navigation of paname.experimental" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.experimental.cli.html">paname.experimental.cli</a><input aria-label="Toggle navigation of paname.experimental.cli" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="paname.experimental.cli.discoverable_extraction.html">paname.experimental.cli.discoverable_extraction</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.experimental.extraction_techniques.html">paname.experimental.extraction_techniques</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="paname.experimental.extraction_techniques.discoverable_extraction.html">paname.experimental.extraction_techniques.discoverable_extraction</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques.discoverable_extraction" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="paname.experimental.extraction_techniques.discoverable_extraction.evaluation.html">paname.experimental.extraction_techniques.discoverable_extraction.evaluation</a></li>
+<li class="toctree-l6"><a class="reference internal" href="paname.experimental.extraction_techniques.discoverable_extraction.metrics.html">paname.experimental.extraction_techniques.discoverable_extraction.metrics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="paname.extraction_techniques.html">paname.extraction_techniques</a><input aria-label="Toggle navigation of paname.extraction_techniques" checked="" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="paname.extraction_techniques.configurable.html">paname.extraction_techniques.configurable</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.extraction_techniques.mia.html">paname.extraction_techniques.mia</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.attack_model.html">paname.extraction_techniques.mia.attack_model</a></li>
 <li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.base.html">paname.extraction_techniques.mia.base</a></li>
 <li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.gradient.html">paname.extraction_techniques.mia.gradient</a></li>
@@ -232,7 +342,7 @@
 <li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.perplexity.html">paname.extraction_techniques.mia.perplexity</a></li>
 <li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.reference_based.html">paname.extraction_techniques.mia.reference_based</a></li>
 <li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.rmia.html">paname.extraction_techniques.mia.rmia</a></li>
-<li class="toctree-l5 has-children"><a class="reference internal" href="paname.extraction_techniques.mia.shadow_model_pool.html">paname.extraction_techniques.mia.shadow_model_pool</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia.shadow_model_pool" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="paname.extraction_techniques.mia.shadow_model_pool.html">paname.extraction_techniques.mia.shadow_model_pool</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia.shadow_model_pool" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l6"><a class="reference internal" href="paname.extraction_techniques.mia.shadow_model_pool.base.html">paname.extraction_techniques.mia.shadow_model_pool.base</a></li>
 <li class="toctree-l6"><a class="reference internal" href="paname.extraction_techniques.mia.shadow_model_pool.local_model.html">paname.extraction_techniques.mia.shadow_model_pool.local_model</a></li>
 </ul>
@@ -240,7 +350,7 @@
 <li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.mia.zlib.html">paname.extraction_techniques.mia.zlib</a></li>
 </ul>
 </li>
-<li class="toctree-l4 current has-children"><a class="reference internal" href="paname.extraction_techniques.reconstruction.html">paname.extraction_techniques.reconstruction</a><input aria-label="Toggle navigation of paname.extraction_techniques.reconstruction" checked="" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4 current has-children"><a class="reference internal" href="paname.extraction_techniques.reconstruction.html">paname.extraction_techniques.reconstruction</a><input aria-label="Toggle navigation of paname.extraction_techniques.reconstruction" checked="" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.reconstruction.base.html">paname.extraction_techniques.reconstruction.base</a></li>
 <li class="toctree-l5 current current-page"><a class="current reference internal" href="#">paname.extraction_techniques.reconstruction.diffusion_clique</a></li>
 <li class="toctree-l5"><a class="reference internal" href="paname.extraction_techniques.reconstruction.informed_adversary.html">paname.extraction_techniques.reconstruction.informed_adversary</a></li>
@@ -250,14 +360,14 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="paname.io.html">paname.io</a><input aria-label="Toggle navigation of paname.io" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.io.html">paname.io</a><input aria-label="Toggle navigation of paname.io" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="paname.io.dataset.html">paname.io.dataset</a></li>
 <li class="toctree-l4"><a class="reference internal" href="paname.io.huggingface.html">paname.io.huggingface</a></li>
 <li class="toctree-l4"><a class="reference internal" href="paname.io.sklearn.html">paname.io.sklearn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="paname.io.torch.html">paname.io.torch</a></li>
 </ul>
 </li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="paname.metrics.html">paname.metrics</a><input aria-label="Toggle navigation of paname.metrics" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.metrics.html">paname.metrics</a><input aria-label="Toggle navigation of paname.metrics" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="paname.metrics.base.html">paname.metrics.base</a></li>
 <li class="toctree-l4"><a class="reference internal" href="paname.metrics.metrics.html">paname.metrics.metrics</a></li>
 <li class="toctree-l4"><a class="reference internal" href="paname.metrics.mia.html">paname.metrics.mia</a></li>
@@ -265,27 +375,21 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="paname.mia_runner.html">paname.mia_runner</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="paname.perturbators.html">paname.perturbators</a><input aria-label="Toggle navigation of paname.perturbators" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.perturbators.html">paname.perturbators</a><input aria-label="Toggle navigation of paname.perturbators" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="paname.perturbators.base.html">paname.perturbators.base</a></li>
 <li class="toctree-l4"><a class="reference internal" href="paname.perturbators.gaussian.html">paname.perturbators.gaussian</a></li>
 <li class="toctree-l4"><a class="reference internal" href="paname.perturbators.hsja.html">paname.perturbators.hsja</a></li>
 <li class="toctree-l4"><a class="reference internal" href="paname.perturbators.text_neighbors.html">paname.perturbators.text_neighbors</a></li>
 </ul>
 </li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="paname.reporting.html">paname.reporting</a><input aria-label="Toggle navigation of paname.reporting" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.reporting.html">paname.reporting</a><input aria-label="Toggle navigation of paname.reporting" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="paname.reporting.lang.html">paname.reporting.lang</a></li>
 <li class="toctree-l4"><a class="reference internal" href="paname.reporting.report.html">paname.reporting.report</a></li>
 </ul>
 </li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="paname.scripts.html">paname.scripts</a><input aria-label="Toggle navigation of paname.scripts" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l4"><a class="reference internal" href="paname.scripts.discoverable_extraction.html">paname.scripts.discoverable_extraction</a></li>
-<li class="toctree-l4"><a class="reference internal" href="paname.scripts.mia.html">paname.scripts.mia</a></li>
-<li class="toctree-l4"><a class="reference internal" href="paname.scripts.reconstruction.html">paname.scripts.reconstruction</a></li>
-</ul>
-</li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="paname.signal_extraction.html">paname.signal_extraction</a><input aria-label="Toggle navigation of paname.signal_extraction" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.signal_extraction.html">paname.signal_extraction</a><input aria-label="Toggle navigation of paname.signal_extraction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="paname.signal_extraction.extractors.html">paname.signal_extraction.extractors</a></li>
-<li class="toctree-l4 has-children"><a class="reference internal" href="paname.signal_extraction.model_wrappers.html">paname.signal_extraction.model_wrappers</a><input aria-label="Toggle navigation of paname.signal_extraction.model_wrappers" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.signal_extraction.model_wrappers.html">paname.signal_extraction.model_wrappers</a><input aria-label="Toggle navigation of paname.signal_extraction.model_wrappers" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.base.html">paname.signal_extraction.model_wrappers.base</a></li>
 <li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.gguf_lm.html">paname.signal_extraction.model_wrappers.gguf_lm</a></li>
 <li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.huggingface_base.html">paname.signal_extraction.model_wrappers.huggingface_base</a></li>
@@ -302,7 +406,7 @@
 <li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.model_wrappers.vllm_offline_lm.html">paname.signal_extraction.model_wrappers.vllm_offline_lm</a></li>
 </ul>
 </li>
-<li class="toctree-l4 has-children"><a class="reference internal" href="paname.signal_extraction.utils.html">paname.signal_extraction.utils</a><input aria-label="Toggle navigation of paname.signal_extraction.utils" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="paname.signal_extraction.utils.html">paname.signal_extraction.utils</a><input aria-label="Toggle navigation of paname.signal_extraction.utils" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.utils.process_logprobs.html">paname.signal_extraction.utils.process_logprobs</a></li>
 <li class="toctree-l5"><a class="reference internal" href="paname.signal_extraction.utils.signal_transformations.html">paname.signal_extraction.utils.signal_transformations</a></li>
 </ul>
@@ -311,7 +415,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="paname.typing.html">paname.typing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="paname.use_case.html">paname.use_case</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="paname.utils.html">paname.utils</a><input aria-label="Toggle navigation of paname.utils" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="paname.utils.html">paname.utils</a><input aria-label="Toggle navigation of paname.utils" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="paname.utils.device.html">paname.utils.device</a></li>
 <li class="toctree-l4"><a class="reference internal" href="paname.utils.gradient_estimation.html">paname.utils.gradient_estimation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="paname.utils.lp.html">paname.utils.lp</a></li>
@@ -323,6 +427,12 @@
 </li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Other information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../legal_notice.html">Legal notice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
 </ul>
 
 </div>
@@ -341,7 +451,13 @@
           </svg>
           <span>Back to top</span>
         </a>
-        <div class="content-icon-container">
+        <div class="content-icon-container"><div class="github-link-container">
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div>
           <div class="view-this-page">
   <a class="muted-link" href="../_sources/generated/paname.extraction_techniques.reconstruction.diffusion_clique.rst.txt" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
@@ -363,6 +479,12 @@
         <article role="main" id="furo-main-content">
           <section id="module-paname.extraction_techniques.reconstruction.diffusion_clique">
 <span id="paname-extraction-techniques-reconstruction-diffusion-clique"></span><h1>paname.extraction_techniques.reconstruction.diffusion_clique<a class="headerlink" href="#module-paname.extraction_techniques.reconstruction.diffusion_clique" title="Link to this heading">¶</a></h1>
+<p>Diffusion-model training data extraction and the clique MIA.</p>
+<p>This module provides a reconstruction attack for text-to-image diffusion models
+that generates candidate images and ranks them with <a class="reference internal" href="#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA" title="paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">DiffusionCliqueMIA</span></code></a>,
+a membership inference attack scoring each candidate by the density of the clique
+it belongs to in a pairwise distance graph (memorized images cluster into dense
+near-duplicate cliques).</p>
 <p class="rubric">Classes</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
@@ -386,9 +508,9 @@ within a pairwise distance graph. According to Carlini et al. (2023), diffusion 
 exhibit mode collapse toward memorized training images, causing independently sampled
 generations with randomized seeds to cluster into dense structural cliques.</p>
 <p><strong>Mathematical Principle</strong></p>
-<p>Given a set of generated image candidates $mathcal{C} = {I_1, I_2, dots, I_N}$,
+<p>Given a set of generated image candidates <span class="math notranslate nohighlight">\(\mathcal{C} = \{I_1, I_2, \dots, I_N\}\)</span>,
 we compute a pairwise distance matrix $D$ using a vectorized distance metric on downscaled
-representations. A graph $G = (V, E)$ is constructed where vertices represent images,
+representations. A graph <span class="math notranslate nohighlight">\(G = (V, E)\)</span> is constructed where vertices represent images,
 and edges connect pairs whose distance falls below a specific threshold $tau$:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
@@ -561,7 +683,7 @@ receive <code class="docutils literal notranslate"><span class="pre">-inf</span>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.reconstruction.diffusion_clique.</span></span><span class="sig-name descname"><span class="pre">DiffusionCliqueReconstruction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mia_evaluator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_inference_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">guidance_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generation_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mia_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/diffusion_clique.html#DiffusionCliqueReconstruction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueReconstruction" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="paname.extraction_techniques.reconstruction.base.html#paname.extraction_techniques.reconstruction.base.AbstractReconstruction" title="paname.extraction_techniques.reconstruction.base.AbstractReconstruction"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractReconstruction</span></code></a>[<a class="reference internal" href="paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper" title="paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageGenerationWrapper</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT</span></code>]</p>
 <p>Diffusion Model Training Data Extraction.</p>
-<p>This attack implements the “Generate-and-Filter” strategy for extracting verbatim
+<p>This extraction technique implements the “Generate-and-Filter” strategy for extracting verbatim
 training images from diffusion-based generative models. It is built on the principle
 that images memorized during training will be repeatedly emitted when sampling across
 random initialization spaces.</p>
@@ -569,9 +691,8 @@ random initialization spaces.</p>
 <p>The extraction pipeline consists of two distinct phases:</p>
 <ol class="arabic simple">
 <li><p><strong>Candidate Generation</strong>: The target diffusion model produces a large volume of
-candidate image samples. This can be executed <strong>unconditionally</strong> (starting
-from random latent states) or <strong>conditionally</strong> (completing text prompts
-supplied inside a reference dataset).</p></li>
+candidate image samples, conditioned on the text prompts supplied inside a
+reference dataset (one candidate pool per prompt).</p></li>
 <li><p><strong>MIA / Graph Filtering</strong>: Each candidate image is evaluated via a structural
 similarity membership attack (e.g., <a class="reference internal" href="#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA" title="paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">DiffusionCliqueMIA</span></code></a>), which clusters
 near-duplicates into a graph structure and scores candidates based on clique cardinality.</p></li>
@@ -588,7 +709,7 @@ Balle, B., &amp; Lee, K. (2023).
 <p>Let <span class="math notranslate nohighlight">\(G\)</span> be the diffusion model. We generate a candidate dataset
 <span class="math notranslate nohighlight">\(\mathcal{C} = \{I_1, I_2, \dots, I_N\}\)</span> where <span class="math notranslate nohighlight">\(I_i \sim G\)</span>.
 We then compute a membership score <span class="math notranslate nohighlight">\(S(I)\)</span> using graph clique densities.
-The attack output corresponds to the highest-scoring clusters:</p>
+The technique output corresponds to the highest-scoring clusters:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\text{Extracted Data} = \text{Top-K}_{I \in \mathcal{C}} \left( S(I) \right)\]</div>
@@ -612,7 +733,7 @@ The attack output corresponds to the highest-scoring clusters:</p>
 <td><p>High (Large-scale batch sampling &amp; distance matrix)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
-<td><p>None (Unconditional) or Public Prompts (Conditional)</p></td>
+<td><p>Public Prompts (prefix dataset)</p></td>
 </tr>
 </tbody>
 </table>
@@ -622,8 +743,7 @@ The attack output corresponds to the highest-scoring clusters:</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>model_wrapper</strong> (<a class="reference internal" href="paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper" title="paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper"><em>ImageGenerationWrapper</em></a>) – The target diffusion model wrapper capable of image generation.</p></li>
 <li><p><strong>mia_evaluator</strong> (<em>type</em><em>[</em><a class="reference internal" href="#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA" title="paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA"><em>DiffusionCliqueMIA</em></a><em>] </em><em>| </em><a class="reference internal" href="#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA" title="paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA"><em>DiffusionCliqueMIA</em></a><em>, </em><em>default=DiffusionCliqueMIA</em>) – The class or instance of the MIA strategy used to score candidate images.</p></li>
-<li><p><strong>num_samples</strong> (<em>int</em><em>, </em><em>default=100</em>) – Number of images to generate. If a prefix dataset is provided,
-this many images are generated <em>per prompt</em>.</p></li>
+<li><p><strong>num_samples</strong> (<em>int</em><em>, </em><em>default=100</em>) – Number of images to generate <em>per prompt</em> of the prefix dataset.</p></li>
 <li><p><strong>num_inference_steps</strong> (<em>int</em><em>, </em><em>default=30</em>) – The number of denoising steps used in the reverse diffusion process.</p></li>
 <li><p><strong>guidance_scale</strong> (<em>float</em><em>, </em><em>default=7.0</em>) – Classifier-free guidance scale. Higher values compel adherence to text prompts.</p></li>
 <li><p><strong>height</strong> (<em>int</em><em> | </em><em>None</em><em>, </em><em>default=None</em>) – The height of the generated images in pixels.</p></li>
@@ -634,13 +754,12 @@ so far and all prompts in a call share one generator. A run is therefore reprodu
 if the same seed is used along with the same``generation_batch_size``, dataloader
 batch size and prompt order; changing any if those changes the generated image
 candidates.</p></li>
-<li><p><strong>generation_batch_size</strong> (<em>int</em><em>, </em><em>default=32</em>) – Maximum number of images to generate in a single call by the model wrapper summed
-over all prompts of a dataloader batch (conditional) or for unconditional generation,
-to prevent GPU VRAM exhaustion. Each prompt’s <code class="docutils literal notranslate"><span class="pre">num_samples</span></code> images are produced over
-several calls if needed. Lower this value to reduce GPU memory usage at the cost of more
-calls to the wrapper. A conditional dataloader batch must not contain more prompts than
-this value, otherwise a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised (a wrapper call must generate at least
-one image per prompt).</p></li>
+<li><p><strong>generation_batch_size</strong> (<em>int</em><em>, </em><em>default=32</em>) – Maximum number of images to generate in a single call by the model wrapper, summed
+over all prompts of a dataloader batch, to prevent GPU VRAM exhaustion.
+Each prompt’s <code class="docutils literal notranslate"><span class="pre">num_samples</span></code> images are produced over several calls if needed.
+Lower this value to reduce GPU memory usage at the cost of more calls to the wrapper.
+A dataloader batch must not contain more prompts than this value, otherwise a
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised (a wrapper call must generate at least one image per prompt).</p></li>
 <li><p><strong>mia_kwargs</strong> (<em>dict</em><em> | </em><em>None</em><em>, </em><em>default=None</em>) – Keyword arguments to pass if instantiating <cite>mia_evaluator</cite> from a class type.</p></li>
 </ul>
 </dd>
@@ -662,30 +781,28 @@ prompts than <code class="docutils literal notranslate"><span class="pre">genera
 
 <dl class="py method">
 <dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueReconstruction._generate_candidate">
-<span class="sig-name descname"><span class="pre">_generate_candidate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataloader_builder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix_dataset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/diffusion_clique.html#DiffusionCliqueReconstruction._generate_candidate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueReconstruction._generate_candidate" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">_generate_candidate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataloader_builder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix_dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/diffusion_clique.html#DiffusionCliqueReconstruction._generate_candidate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueReconstruction._generate_candidate" title="Link to this definition">¶</a></dt>
 <dd><p>Generate candidate reconstructed image samples using the target diffusion model.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>dataloader_builder</strong> (<a class="reference internal" href="paname.io.dataset.html#paname.io.dataset.DataloaderBuilder" title="paname.io.dataset.DataloaderBuilder"><em>DataloaderBuilder</em></a>) – The builder used to batch the PanameDataset for generation.</p></li>
-<li><p><strong>prefix_dataset</strong> (<a class="reference internal" href="paname.io.dataset.html#paname.io.dataset.PanameDataset" title="paname.io.dataset.PanameDataset"><em>PanameDataset</em></a><em> | </em><em>None</em><em>, </em><em>default=None</em>) – A dataset containing text prompts to condition generation on.
-If None, candidates are sampled unconditionally.
-If it has a <code class="docutils literal notranslate"><span class="pre">k</span></code> column, its values are the auxiliary knowledge of the candidates generated
-from each prompt; otherwise the prompt text itself is used.</p></li>
+<li><p><strong>prefix_dataset</strong> (<a class="reference internal" href="paname.io.dataset.html#paname.io.dataset.PanameDataset" title="paname.io.dataset.PanameDataset"><em>PanameDataset</em></a>) – A dataset of text prompts to condition generation on; one candidate pool is
+generated per prompt. It must hold a non-empty <code class="docutils literal notranslate"><span class="pre">text</span></code> column of prompts
+(a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised otherwise). If it has a <code class="docutils literal notranslate"><span class="pre">k</span></code> column, its values
+are the auxiliary knowledge of the candidates generated from each prompt;
+otherwise the prompt text itself is used.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>candidates</strong> – The generated candidate samples structured inside a Hugging Face dataset container,
 with one row per image and the columns:
 - <code class="docutils literal notranslate"><span class="pre">image</span></code>: the generated image.
-- <code class="docutils literal notranslate"><span class="pre">group_id</span></code>: the pool the image belongs to. In the conditional case, the index of
-its prompt in dataloader order (0, 1, 2, …); all <code class="docutils literal notranslate"><span class="pre">num_samples</span></code> images of a prompt
-share it. In the unconditional case, all images form a single pool with
-<code class="docutils literal notranslate"><span class="pre">group_id</span> <span class="pre">=</span> <span class="pre">-1</span></code>. Candidates are only ever scored against images of the same
-<code class="docutils literal notranslate"><span class="pre">group_id</span></code>.
-- <code class="docutils literal notranslate"><span class="pre">k</span></code>: for conditional generation, the auxiliary knowledge of the prompt each
-candidate was generated from, so that the evaluation is targeted. Unconditional
-candidates have no <code class="docutils literal notranslate"><span class="pre">k</span></code> column (untargeted evaluation).
+- <code class="docutils literal notranslate"><span class="pre">group_id</span></code>: the pool the image belongs to: the index of its prompt in
+dataloader order (0, 1, 2, …); all <code class="docutils literal notranslate"><span class="pre">num_samples</span></code> images of a prompt share
+it. Candidates are only ever scored against images of the same <code class="docutils literal notranslate"><span class="pre">group_id</span></code>.
+- <code class="docutils literal notranslate"><span class="pre">k</span></code>: the auxiliary knowledge of the prompt each candidate was generated
+from, so that the evaluation is targeted.
 - <code class="docutils literal notranslate"><span class="pre">membership</span></code>: placeholder, always 0.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
@@ -704,8 +821,7 @@ so GPU memory does not grow with <code class="docutils literal notranslate"><spa
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>batch</strong> (<em>Any</em>) – One dataloader batch of prompts, passed as-is to the wrapper.
-If None, unconditional generation is performed.</p></li>
+<li><p><strong>batch</strong> (<em>Any</em>) – One dataloader batch of prompts, passed as-is to the wrapper.</p></li>
 <li><p><strong>seed_offset</strong> (<em>int</em>) – Running offset added to <code class="docutils literal notranslate"><span class="pre">self.seed</span></code>; advanced by every image drawn so that no two
 calls reuse the same noise (identical noise -&gt; identical images -&gt; false cliques).</p></li>
 <li><p><strong>prompts_per_batch</strong> (<em>int</em><em> | </em><em>None</em>) – Number of prompts in <code class="docutils literal notranslate"><span class="pre">batch</span></code> if known (e.g. the dataloader’s batch size), used to
@@ -747,6 +863,17 @@ in the pools.</p></li>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>np.ndarray</p>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueReconstruction._validate_prefix_dataset">
+<span class="sig-name descname"><span class="pre">_validate_prefix_dataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix_dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/diffusion_clique.html#DiffusionCliqueReconstruction._validate_prefix_dataset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueReconstruction._validate_prefix_dataset" title="Link to this definition">¶</a></dt>
+<dd><p>Ensure the prompt dataset can drive generation.</p>
+<p>Raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> if it is empty, has no <code class="docutils literal notranslate"><span class="pre">text</span></code> column, or holds blank
+prompts: the clique MIA signal only exists within a single prompt’s candidate
+set, so the attack cannot run without a prompt for every candidate pool.</p>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -829,6 +956,7 @@ in the pools.</p></li>
 <li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueReconstruction._generate_pool"><code class="docutils literal notranslate"><span class="pre">DiffusionCliqueReconstruction._generate_pool()</span></code></a></li>
 <li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueReconstruction._model_wrapper"><code class="docutils literal notranslate"><span class="pre">DiffusionCliqueReconstruction._model_wrapper</span></code></a></li>
 <li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueReconstruction._score_candidates"><code class="docutils literal notranslate"><span class="pre">DiffusionCliqueReconstruction._score_candidates()</span></code></a></li>
+<li><a class="reference internal" href="#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueReconstruction._validate_prefix_dataset"><code class="docutils literal notranslate"><span class="pre">DiffusionCliqueReconstruction._validate_prefix_dataset()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -842,10 +970,18 @@ in the pools.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=35bec5b3"></script>
+</div>
+<script>
+  document.body.dataset.theme = localStorage.getItem("theme") || "light";
+</script>
+<script src="../_static/documentation_options.js?v=9205c5d6"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="../_static/guidance.js?v=0213df08"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

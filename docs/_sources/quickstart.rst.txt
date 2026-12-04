@@ -6,36 +6,24 @@
 Quickstart
 ==========
 
-Notebooks
----------
+The following sections serve as guides to dive into the abstractions and objects of the library :
 
-Getting started notebooks for the library are available in the ``examples/cookbook/`` directory.
+- :doc:`Dataset & dataloader <objects/data>`
+- :doc:`Model wrappers <objects/model_wrapper>`
+- :doc:`Extraction techniques <objects/extraction_techniques>`
+- :doc:`Signal extractors <objects/signal_extractor>`
+- :doc:`Reporting <objects/reporting>`
 
-The purpose of these notebooks is to give developers an initial idea of what can be done with PANAME.
-They consist of step-by-step tutorials designed to help you master the library and its abstractions.
+Examples
+--------
 
-The following notebooks explain how to build PANAME use cases and adapters, and run extractions:
+Step-by-step notebooks — loading data, training models, running an audit,
+building custom wrappers and running reconstruction — are gathered in the
+:doc:`examples <examples/index>` section of this documentation.
 
-- ``1.mia_getting_started.ipynb``: getting started with MIAs — loading data, training models and running a basic membership inference audit.
-
-- ``2.mia_CLM_w_precomputed_workflow.ipynb``: runs MIAs on an overfitted GPT-2 model using a precomputed reference signal.
-
-- ``2bis.mia_w_various_CLM_wrappers.ipynb``: applies the same MIA to an LLM served through different back-ends — a Hugging Face model, an OpenAI-compatible vLLM API, a GGUF model via llama.cpp, and in-process vLLM offline — showing that only the model wrapper changes while the rest of the pipeline stays identical.
-
-- ``3.mia_torchclassifier_w_shadow_models.ipynb``: performs a shadow-model attack on a Torch-based image classifier.
-
-- ``4.mia_w_custom_wrapper.ipynb``: shows how to build a custom wrapper to connect a model's signals to compatible attacks.
-
-- ``5.mia_evaluation_dataset_best_practices.ipynb``: best practices for building an MIA evaluation dataset (evaluation regimes, biases, …).
-
-- ``6.mia_w_label_only_hopskip.ipynb``: label-only membership inference with the HopSkipJump attack.
-
-- ``7.reconstruction_diffusion_carlini2023.ipynb``: extracts training images from a text-to-image diffusion model (Carlini et al., 2023) by generating many candidates per prompt and keeping those that form clusters of near-duplicates; the reconstructions are evaluated against the memorized images (requires ``--extra diffusion``).
-
-- ``8.discoverable_extraction.ipynb``: generates ``(n, p)``-discoverable extraction curves for a local Hugging Face model.
-
-Beyond the numbered series, a few extra, non-tutorial scripts and notebooks live in ``examples/others/``.
-
+These examples are the built notebooks present in the ``examples/cookbook/``
+directory; feel free to open and run them instead of reading them. A few extra,
+non-tutorial scripts and notebooks live in ``examples/others/``.
 
 
 Registered use-cases
@@ -45,7 +33,7 @@ The ``paname_use_cases`` directory provides examples of what needs to be impleme
 membership inference attacks on a target model and dataset pair, in the ``PanameUseCase``
 format defined in the ``src/paname/use_case.py`` script.
 
-To run the ``Loss`` MIA attack on the pre-registered use-case ``SKLEARN_CLASSIFIER_SYNTHETIC`` run:
+To run the ``Loss`` MIA on the pre-registered use-case ``SKLEARN_CLASSIFIER_SYNTHETIC`` run:
 
 .. code-block:: bash
 
@@ -64,6 +52,8 @@ To run the ``Loss`` MIA attack on the pre-registered use-case ``SKLEARN_CLASSIFI
 
 .. note::
 
-   The CLI is organized by extraction technique (``mia``, ``discoverable-extraction``,
-   ``reconstruction``), each with ``list``, ``run`` and ``use-cases`` subcommands; run
-   ``uv run paname --help`` (or e.g. ``uv run paname mia --help``) to explore them.
+   The CLI is organized by extraction technique (``mia`` and ``reconstruction``), each
+   with ``list``, ``run`` and ``use-cases`` subcommands, plus an ``experimental`` group
+   for rougher techniques (e.g. ``discoverable-extraction``) whose API is subject to
+   change; run ``uv run paname --help`` (or e.g. ``uv run paname mia --help``) to
+   explore them.

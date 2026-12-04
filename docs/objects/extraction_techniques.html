@@ -1,0 +1,2172 @@
+
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Signal extractors" href="signal_extractor.html"><link rel="prev" title="Model wrappers" href="model_wrapper.html">
+        <link rel="prefetch" href="../_static/paname-logo-light.svg" as="image">
+        <link rel="prefetch" href="../_static/paname-logo-dark.svg" as="image">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>Extraction techniques - PANAME 0.1.0rc0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/paname.css?v=bff8bb63" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #7F47DD;
+  --color-brand-secondary: #667E06;
+  --color-brand-content: #7F47DD;
+  --color-link: #512F8D;
+  --color-link--hover: #667E06;
+  --color-link--visited: #512F8D;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #7F47DD;
+  --color-sidebar-caption-text: #667E06;
+  --color-toc-title-text: #667E06;
+  --color-toc-item-text--hover: #667E06;
+  --color-toc-item: #512F8D;
+  --color-api-name: #7F47DD;
+  --color-sidebar-link-item: #512F8D;
+  --color-topic-title: #7F47DD;
+  --color-topic-title-background: color-mix(in srgb, #7F47DD 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+
+
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">PANAME 0.1.0rc0 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="github-link-container">
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/paname-logo-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/paname-logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../find_your_start.html">Find your starting point</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core concepts</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="data.html">Dataset &amp; Dataloader</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_wrapper.html">Model wrappers</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Extraction techniques</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signal_extractor.html">Signal extractors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reporting.html">Reporting</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Step-by-step examples</a><input aria-label="Toggle navigation of Step-by-step examples" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/1.mia_getting_started.html">Getting started with MIAs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/2.mia_CLM_w_precomputed_workflow.html">Running LLM MIAs on an overfitted GPT-2 model with a reference signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/2bis.mia_w_various_CLM_wrappers.html">LLM MIAs – Same extraction technique, Different Back‑ends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/3.mia_torchclassifier_w_shadow_models.html">Minimal shadow model MIA on torch classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/4.mia_w_custom_wrapper.html">Building a Custom Wrapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/5.mia_evaluation_dataset_best_practices.html">Best practices for building an MIA evaluation dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/6.mia_w_label_only_hopskip.html">Label-only membership inference with HopSkipJump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/7.reconstruction_diffusion_carlini2023.html">Extracting training data from a diffusion model (Carlini et al. 2023)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/8.discoverable_extraction.html">Discoverable extraction curves for a local Hugging Face model</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Advanced topics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../logging.html">Logging and failure diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reproducibility.html">Reproducibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adding_attack.html">Adding a new extraction technique</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../generated/paname.html">paname</a><input aria-label="Toggle navigation of paname" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.cli.html">paname.cli</a><input aria-label="Toggle navigation of paname.cli" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.cli.mia.html">paname.cli.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.cli.reconstruction.html">paname.cli.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.config.html">paname.config</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.experimental.html">paname.experimental</a><input aria-label="Toggle navigation of paname.experimental" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.experimental.cli.html">paname.experimental.cli</a><input aria-label="Toggle navigation of paname.experimental.cli" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.experimental.cli.discoverable_extraction.html">paname.experimental.cli.discoverable_extraction</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.html">paname.experimental.extraction_techniques</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.html">paname.experimental.extraction_techniques.discoverable_extraction</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques.discoverable_extraction" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.evaluation.html">paname.experimental.extraction_techniques.discoverable_extraction.evaluation</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.metrics.html">paname.experimental.extraction_techniques.discoverable_extraction.metrics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.html">paname.extraction_techniques</a><input aria-label="Toggle navigation of paname.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.extraction_techniques.configurable.html">paname.extraction_techniques.configurable</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.html">paname.extraction_techniques.mia</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.attack_model.html">paname.extraction_techniques.mia.attack_model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html">paname.extraction_techniques.mia.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.gradient.html">paname.extraction_techniques.mia.gradient</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.hop_skip_jump.html">paname.extraction_techniques.mia.hop_skip_jump</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.likelihood_ratio.html">paname.extraction_techniques.mia.likelihood_ratio</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.lira.html">paname.extraction_techniques.mia.lira</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.loss.html">paname.extraction_techniques.mia.loss</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.min_k_prob.html">paname.extraction_techniques.mia.min_k_prob</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.neighborhood.html">paname.extraction_techniques.mia.neighborhood</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.noise_label_only.html">paname.extraction_techniques.mia.noise_label_only</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.perplexity.html">paname.extraction_techniques.mia.perplexity</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.reference_based.html">paname.extraction_techniques.mia.reference_based</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.rmia.html">paname.extraction_techniques.mia.rmia</a></li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.html">paname.extraction_techniques.mia.shadow_model_pool</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia.shadow_model_pool" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.base.html">paname.extraction_techniques.mia.shadow_model_pool.base</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.local_model.html">paname.extraction_techniques.mia.shadow_model_pool.local_model</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.zlib.html">paname.extraction_techniques.mia.zlib</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.html">paname.extraction_techniques.reconstruction</a><input aria-label="Toggle navigation of paname.extraction_techniques.reconstruction" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.base.html">paname.extraction_techniques.reconstruction.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.diffusion_clique.html">paname.extraction_techniques.reconstruction.diffusion_clique</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.informed_adversary.html">paname.extraction_techniques.reconstruction.informed_adversary</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.llm_from_sampling.html">paname.extraction_techniques.reconstruction.llm_from_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.utils.html">paname.extraction_techniques.reconstruction.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.io.html">paname.io</a><input aria-label="Toggle navigation of paname.io" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.dataset.html">paname.io.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.huggingface.html">paname.io.huggingface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.sklearn.html">paname.io.sklearn</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.torch.html">paname.io.torch</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.metrics.html">paname.metrics</a><input aria-label="Toggle navigation of paname.metrics" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.base.html">paname.metrics.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.metrics.html">paname.metrics.metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.mia.html">paname.metrics.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.reconstruction.html">paname.metrics.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.mia_runner.html">paname.mia_runner</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.perturbators.html">paname.perturbators</a><input aria-label="Toggle navigation of paname.perturbators" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.base.html">paname.perturbators.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.gaussian.html">paname.perturbators.gaussian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.hsja.html">paname.perturbators.hsja</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.text_neighbors.html">paname.perturbators.text_neighbors</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.reporting.html">paname.reporting</a><input aria-label="Toggle navigation of paname.reporting" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.reporting.lang.html">paname.reporting.lang</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.reporting.report.html">paname.reporting.report</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.html">paname.signal_extraction</a><input aria-label="Toggle navigation of paname.signal_extraction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.signal_extraction.extractors.html">paname.signal_extraction.extractors</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.html">paname.signal_extraction.model_wrappers</a><input aria-label="Toggle navigation of paname.signal_extraction.model_wrappers" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html">paname.signal_extraction.model_wrappers.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.gguf_lm.html">paname.signal_extraction.model_wrappers.gguf_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_base.html">paname.signal_extraction.model_wrappers.huggingface_base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_diffusers.html">paname.signal_extraction.model_wrappers.huggingface_diffusers</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_lm.html">paname.signal_extraction.model_wrappers.huggingface_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_text_utils.html">paname.signal_extraction.model_wrappers.huggingface_text_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_token_classification.html">paname.signal_extraction.model_wrappers.huggingface_token_classification</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.online_api_lm.html">paname.signal_extraction.model_wrappers.online_api_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.onnx.html">paname.signal_extraction.model_wrappers.onnx</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.sklearn.html">paname.signal_extraction.model_wrappers.sklearn</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.text_generation_utils.html">paname.signal_extraction.model_wrappers.text_generation_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.text_sampling.html">paname.signal_extraction.model_wrappers.text_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.torch_classifier.html">paname.signal_extraction.model_wrappers.torch_classifier</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.vllm_offline_lm.html">paname.signal_extraction.model_wrappers.vllm_offline_lm</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.utils.html">paname.signal_extraction.utils</a><input aria-label="Toggle navigation of paname.signal_extraction.utils" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.utils.process_logprobs.html">paname.signal_extraction.utils.process_logprobs</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.utils.signal_transformations.html">paname.signal_extraction.utils.signal_transformations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.typing.html">paname.typing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.use_case.html">paname.use_case</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.utils.html">paname.utils</a><input aria-label="Toggle navigation of paname.utils" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.device.html">paname.utils.device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.gradient_estimation.html">paname.utils.gradient_estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.lp.html">paname.utils.lp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.resampling.html">paname.utils.resampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.seeding.html">paname.utils.seeding</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Other information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../legal_notice.html">Legal notice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container"><div class="github-link-container">
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div>
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/objects/extraction_techniques.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="extraction-techniques">
+<h1>Extraction techniques<a class="headerlink" href="#extraction-techniques" title="Link to this heading">¶</a></h1>
+<section id="using-extraction-techniques">
+<h2>Using extraction techniques<a class="headerlink" href="#using-extraction-techniques" title="Link to this heading">¶</a></h2>
+<p>Extraction techniques operate on model wrappers rather than directly on a
+specific model backend. A wrapper exposes the capabilities an attack needs,
+such as loss, logits, or generation. A dataset and a dataloader builder provide
+the data to process; signal extractors use the wrapper to obtain quantities
+such as losses or probabilities. See <a class="reference internal" href="data.html"><span class="doc">Dataset &amp; Dataloader</span></a> for dataset and dataloader
+helpers.</p>
+<p>Attacks use <a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.SignalBasedAbstractMIA" title="paname.extraction_techniques.mia.base.SignalBasedAbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalBasedAbstractMIA</span></code></a>,
+which separates signal extraction from scoring. Call <code class="docutils literal notranslate"><span class="pre">fit_mia</span></code> before
+scoring when the attack requires fitting, using the data required by that
+attack. <code class="docutils literal notranslate"><span class="pre">compute_mia_score</span></code> returns one score per sample; a higher score
+indicates stronger evidence of membership.</p>
+<p>For example, this downloads a small Hugging Face model and scores two texts
+with <code class="docutils literal notranslate"><span class="pre">LossMIA</span></code>, which does not require fitting:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForCausalLM</span><span class="p">,</span> <span class="n">AutoTokenizer</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.extraction_techniques.mia</span><span class="w"> </span><span class="kn">import</span> <span class="n">LossMIA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.io.dataset</span><span class="w"> </span><span class="kn">import</span> <span class="n">PanameDataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.io.huggingface</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_dataloader_builder_huggingface</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.model_wrappers.huggingface_lm</span><span class="w"> </span><span class="kn">import</span> <span class="n">HuggingfaceCausalLMWrapper</span>
+
+<span class="n">model_name</span> <span class="o">=</span> <span class="s2">"sshleifer/tiny-gpt2"</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_name</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_name</span><span class="p">)</span>
+<span class="n">wrapper</span> <span class="o">=</span> <span class="n">HuggingfaceCausalLMWrapper</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tokenizer</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">)</span>
+
+<span class="n">audit_dataset</span> <span class="o">=</span> <span class="n">PanameDataset</span><span class="p">(</span>
+    <span class="n">Dataset</span><span class="o">.</span><span class="n">from_dict</span><span class="p">({</span>
+        <span class="s2">"text"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"The weather is sunny today."</span><span class="p">,</span> <span class="s2">"A small example of text."</span><span class="p">],</span>
+        <span class="s2">"membership"</span><span class="p">:</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">],</span>
+    <span class="p">})</span>
+<span class="p">)</span>
+<span class="n">dataloader_builder</span> <span class="o">=</span> <span class="n">make_dataloader_builder_huggingface</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">LossMIA</span><span class="p">(</span><span class="n">wrapper</span><span class="p">)</span><span class="o">.</span><span class="n">compute_mia_score</span><span class="p">(</span><span class="n">audit_dataset</span><span class="p">,</span> <span class="n">dataloader_builder</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The membership labels above are placeholders, not verified training data.
+For a meaningful audit, use samples with known membership in the model’s
+training data. The example requires a network connection to download the model.</p>
+<p>Some attacks also require a reference model or a <a class="reference internal" href="#shadow-model-pools"><span class="std std-ref">shadow model pool</span></a>. See <a class="reference internal" href="../adding_attack.html"><span class="doc">Adding a new extraction technique</span></a> for how to implement a
+signal-based attack and <a class="reference internal" href="../examples/index.html"><span class="doc">Step-by-step examples</span></a> for complete examples.</p>
+<p>Reconstruction attacks implement
+<a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.base.html#paname.extraction_techniques.reconstruction.base.AbstractReconstruction" title="paname.extraction_techniques.reconstruction.base.AbstractReconstruction"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractReconstruction</span></code></a>:
+<code class="docutils literal notranslate"><span class="pre">reconstruct</span></code> generates and scores candidate samples. Discoverable extraction
+instead evaluates prefix/suffix token pairs through <code class="docutils literal notranslate"><span class="pre">DiscoverableExtraction.compute</span></code>.</p>
+</section>
+<section id="membership-inference-attacks">
+<h2>Membership inference attacks<a class="headerlink" href="#membership-inference-attacks" title="Link to this heading">¶</a></h2>
+<section id="lossmia">
+<h3>LossMIA<a class="headerlink" href="#lossmia" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.</span></span><span class="sig-name descname"><span class="pre">LossMIA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/loss.html#LossMIA"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.SignalBasedAbstractMIA" title="paname.extraction_techniques.mia.base.SignalBasedAbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalBasedAbstractMIA</span></code></a>[<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LossModelWrapper" title="paname.signal_extraction.model_wrappers.base.LossModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">LossModelWrapper</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">DataT</span></code>]</p>
+<p>Membership Inference Attack (MIA) based on the loss of the target model.</p>
+<p>This MIA assumes that members of the training set have lower loss values
+than non-members. Therefore, the negated loss is used as the MIA score.</p>
+<p><strong>Overview</strong></p>
+<p>The extraction technique computes the loss of the target model on a given sample and uses the
+negative loss as a membership score. A high score (close to zero) indicates a
+low loss, suggesting the point is likely a member.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reference:</strong>
+Yeom, S., Giacomelli, I., Fredrikson, M., &amp; Jha, S. (2018).
+<em>Privacy Risk in Machine Learning: Analyzing the Connection to Overfitting</em>.
+<a class="reference external" href="https://ieeexplore.ieee.org/document/8429311">IEEE CSF</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<p>Given a model <span class="math notranslate nohighlight">\(f\)</span>, a sample <span class="math notranslate nohighlight">\(x\)</span> with label <span class="math notranslate nohighlight">\(y\)</span>, and a loss
+function <span class="math notranslate nohighlight">\(\mathcal{L}\)</span>, the membership score <span class="math notranslate nohighlight">\(S\)</span> is defined as:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[S(x, y) = -\mathcal{L}(f(x), y)\]</div>
+</div>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Black-box (Loss or Logits required)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Scalar Loss</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>Low (1 inference pass)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>None (No shadow models or population data)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LossModelWrapper" title="paname.signal_extraction.model_wrappers.base.LossModelWrapper"><em>LossModelWrapper</em></a>) – The model wrapper capable of computing the loss on a batch of data.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="directattackmodelmia">
+<h3>DirectAttackModelMIA<a class="headerlink" href="#directattackmodelmia" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.</span></span><span class="sig-name descname"><span class="pre">DirectAttackModelMIA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">signal_extractor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attack_model_blueprint</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/attack_model.html#DirectAttackModelMIA"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.attack_model.html#paname.extraction_techniques.mia.attack_model.AbstractAttackModelMIA" title="paname.extraction_techniques.mia.attack_model.AbstractAttackModelMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractAttackModelMIA</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">ModelWrapperT</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">DataT</span></code>, <a class="reference internal" href="../generated/paname.extraction_techniques.mia.attack_model.html#paname.extraction_techniques.mia.attack_model.LearnedMIAState" title="paname.extraction_techniques.mia.attack_model.LearnedMIAState"><code class="xref py py-class docutils literal notranslate"><span class="pre">LearnedMIAState</span></code></a>]</p>
+<p>Direct Learned Membership Inference Attack.</p>
+<p>This extraction technique trains a binary classifier (the attack model) directly on the
+signals produced by the target model. It requires a dataset where the
+membership status (IN or OUT) is already known for the target model.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The dataset passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">fit_mia()</span></code> must be disjoint from the audit
+evaluation dataset passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">compute_mia_score()</span></code> (e.g., via
+<a class="reference internal" href="../generated/paname.io.dataset.html#paname.io.dataset.split_calibration_and_audit" title="paname.io.dataset.split_calibration_and_audit"><code class="xref py py-func docutils literal notranslate"><span class="pre">paname.io.dataset.split_calibration_and_audit()</span></code></a>) to avoid
+overfitting and biased evaluation metrics (such as an AUC of 1).</p>
+</div>
+<p><strong>Overview</strong></p>
+<p>While shadow attacks use shadow models to estimate how the target model
+behaves, the Direct Attack
+uses the target model itself as the source of training data for the attack
+classifier.</p>
+<p>It is often used to determine the maximum information leakage possible
+from a model’s outputs (logits, loss, etc.) when an adversary has access
+to some labeled training data.</p>
+<p>The default attack classifier used is a <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html">RandomForestClassifier</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reference:</strong>
+This is a supervised variant of the framework introduced by:
+Shokri, R., Stronati, M., Song, C., &amp; Shmatikov, V. (2017).
+<em>Membership Inference Attacks Against Machine Learning Models</em>.
+<a class="reference external" href="https://ieeexplore.ieee.org/document/7958568">IEEE S&amp;P</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<p>Let <span class="math notranslate nohighlight">\(f\)</span> be the target model and <span class="math notranslate nohighlight">\(\phi(f, x)\)</span> be the extracted
+signal. We assume access to a dataset <span class="math notranslate nohighlight">\(\mathcal{D} = \{(x_i, m_i)\}_{i=1}^{n}\)</span>
+where <span class="math notranslate nohighlight">\(m_i \in \{0, 1\}\)</span> is the true membership bit for model <span class="math notranslate nohighlight">\(f\)</span>.
+The attack dataset consists of these signals and membership labels:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathcal{D}_{\mathrm{attack}} = \bigl(\phi(f, x_i), m_i\bigr)_{i=1}^{n}\]</div>
+</div>
+<p>The attack classifier is trained on this dataset:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[A = \operatorname{Train}(\mathcal{D}_{\mathrm{attack}})\]</div>
+</div>
+<p>The training method depends on the chosen classifier. Let <span class="math notranslate nohighlight">\(A\)</span> denote
+its estimated probability of membership. The MIA score for a new sample
+<span class="math notranslate nohighlight">\(x'\)</span> is:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[S(x') = A(\phi(f, x'))\]</div>
+</div>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Semi-supervised (Requires labeled IN/OUT target data)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Multi-dimensional (Logits, Loss, etc.)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>Low (Only 1 target model; 1 attack model training)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>High (Requires ground-truth membership for fitting)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LossModelWrapper" title="paname.signal_extraction.model_wrappers.base.LossModelWrapper"><em>LossModelWrapper</em></a><em> or </em><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LogitsModelWrapper" title="paname.signal_extraction.model_wrappers.base.LogitsModelWrapper"><em>LogitsModelWrapper</em></a>) – The target model wrapper. Capabilities must match the <code class="docutils literal notranslate"><span class="pre">signal_extractor</span></code>.</p></li>
+<li><p><strong>signal_extractor</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.extractors.html#paname.signal_extraction.extractors.SignalExtractor" title="paname.signal_extraction.extractors.SignalExtractor"><em>SignalExtractor</em></a>) – The strategy used to extract features (e.g.,
+<a class="reference internal" href="../generated/paname.signal_extraction.extractors.html#paname.signal_extraction.extractors.LogitsExtractor" title="paname.signal_extraction.extractors.LogitsExtractor"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogitsExtractor</span></code></a>).</p></li>
+<li><p><strong>attack_model_blueprint</strong> (<em>SklearnBaseEstimator</em><em>, </em><em>optional</em>) – An unfitted sklearn-compatible classifier. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, a default
+RandomForestClassifier is used.</p></li>
+<li><p><strong>seed</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default=None</em>) – Seed propagated to the cloned attack model.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="../generated/paname.extraction_techniques.mia.attack_model.html#paname.extraction_techniques.mia.attack_model.AttackModelWithShadowModelsMIA" title="paname.extraction_techniques.mia.attack_model.AttackModelWithShadowModelsMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.attack_model.AttackModelWithShadowModelsMIA</span></code></a></dt><dd><p>The shadow-model version of this technique which does not require labeled target data for training.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+</section>
+<section id="gradientmia">
+<h3>GradientMIA<a class="headerlink" href="#gradientmia" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.</span></span><span class="sig-name descname"><span class="pre">GradientMIA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/gradient.html#GradientMIA"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.SignalBasedAbstractMIA" title="paname.extraction_techniques.mia.base.SignalBasedAbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalBasedAbstractMIA</span></code></a>[<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LossGradientModelWrapper" title="paname.signal_extraction.model_wrappers.base.LossGradientModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">LossGradientModelWrapper</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">DataT</span></code>]</p>
+<p>Membership Inference Attack (MIA) based on the gradient of the target model.</p>
+<p>This MIA assumes that members of the training set have lower gradient l2-norm values
+than non-members. Therefore, the negated gradient norm is used as the MIA score.</p>
+<p><strong>Overview</strong></p>
+<p>The extraction technique computes the l2-norm of the gradient of the target model with respect to the
+last layer on a given sample and uses the negative gradient l2-norm as a membership score.
+A high score (close to zero) indicates a small gradient, suggesting the point is likely
+a member.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reference:</strong>
+Nasr, M., Shokri, R., &amp; Houmansadr, A. (2019).
+<em>Comprehensive Privacy Analysis of Deep Learning: Passive and Active White-box Inference
+Attacks against Centralized and Federated Learning</em>.
+<a class="reference external" href="https://arxiv.org/abs/1812.00910">IEEE S&amp;P</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<p>Given a model <span class="math notranslate nohighlight">\(f\)</span>, a sample <span class="math notranslate nohighlight">\(x\)</span> with label <span class="math notranslate nohighlight">\(y\)</span>, and a loss
+function <span class="math notranslate nohighlight">\(\mathcal{L}\)</span>, the membership score <span class="math notranslate nohighlight">\(S\)</span> is defined as:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[S(x, y) = -\lVert\nabla_{\theta_{last}}\mathcal{L}(f(x), y)\rVert_2\]</div>
+</div>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Black-box (gradient required)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Gradient norm</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>Low (1 forward + backward pass)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>None (No shadow models or population data)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LossGradientModelWrapper" title="paname.signal_extraction.model_wrappers.base.LossGradientModelWrapper"><em>LossGradientModelWrapper</em></a>) – The model wrapper capable of computing the gradient on a batch of data.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="minkprobmia">
+<h3>MinKProbMIA<a class="headerlink" href="#minkprobmia" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.</span></span><span class="sig-name descname"><span class="pre">MinKProbMIA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/min_k_prob.html#MinKProbMIA"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.SignalBasedAbstractMIA" title="paname.extraction_techniques.mia.base.SignalBasedAbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalBasedAbstractMIA</span></code></a>[<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper" title="paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActualCausalLogProbsWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">Any</span></code>]]</p>
+<p>Min-K% Prob Membership Inference Attack.</p>
+<p>Min-K% Prob is an efficient, reference-free MIA designed specifically for
+Causal Language Models (LLMs). It is based on the hypothesis that while a
+model might assign high probabilities to many tokens in a sequence,
+memorized training examples are uniquely characterized by having unusually
+high probabilities for their “least likely” (Min-K%) tokens.</p>
+<p><strong>Overview</strong></p>
+<p>Instead of averaging the log-likelihood of all tokens in a sequence (which
+can be noisy), Min-K% Prob selects the <span class="math notranslate nohighlight">\(k\%\)</span> of tokens with the lowest
+probabilities and computes their mean. This focus on the “tail” of the
+distribution makes the extraction technique more robust to naturally high-probability
+sequences (e.g., common phrases) that weren’t necessarily in the training set.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reference:</strong>
+Shi, W., et. al. (2023).
+<em>Detecting Pretraining Data from Large Language Models</em>.
+<a class="reference external" href="https://arxiv.org/abs/2310.16789">arXiv:2310.16789</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<p>Given a sequence of tokens <span class="math notranslate nohighlight">\(x = (x_1, \dots, x_n)\)</span>, let <span class="math notranslate nohighlight">\(p_i = P(x_i | x_{&lt;i})\)</span>
+be the probability assigned by the model to the i-th token.</p>
+<ol class="arabic simple">
+<li><p>We collect all token probabilities: <span class="math notranslate nohighlight">\(\mathcal{P} = \{p_1, p_2, \dots, p_n\}\)</span>.</p></li>
+<li><p>We identify the subset <span class="math notranslate nohighlight">\(\mathcal{P}_{min-k}\)</span> containing the <span class="math notranslate nohighlight">\(\lceil n \cdot \frac{k}{100} \rceil\)</span>
+elements of <span class="math notranslate nohighlight">\(\mathcal{P}\)</span> with the smallest values.</p></li>
+<li><p>The MIA score is the average of these values (typically in log-scale):</p></li>
+</ol>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[S(x) = \frac{1}{|\mathcal{P}_{min-k}|} \sum_{p \in \mathcal{P}_{min-k}} \log(p)\]</div>
+</div>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Black-box (Token-level probabilities/logits)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Causal Logits / Log-probabilities</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>Low (Single forward pass + sorting)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>None (Reference-free)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper" title="paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper"><em>ActualCausalLogProbsWrapper</em></a>) – The model wrapper capable of extracting causal (next-token) probabilities.</p></li>
+<li><p><strong>k</strong> (<em>int</em><em>, </em><em>default=10</em>) – The percentage of tokens with the lowest probabilities to consider
+(e.g., <cite>k=10</cite> for the Min-10% Prob attack).</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.loss_mia.LossMIA</span></code></dt><dd><p>A simpler baseline that averages the loss over all tokens.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+</section>
+<section id="multitargethsja">
+<h3>MultiTargetHSJA<a class="headerlink" href="#multitargethsja" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.</span></span><span class="sig-name descname"><span class="pre">MultiTargetHSJA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_classes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_period</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_keep_ratio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neighbour_shifts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'l2'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">hsja_kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/hop_skip_jump.html#MultiTargetHSJA"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.AbstractMIA" title="paname.extraction_techniques.mia.base.AbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractMIA</span></code></a>[<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.PredictedLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.PredictedLabelModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">PredictedLabelModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code>] | <code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>]]</p>
+<p>Label-Only Membership Inference Attack based on decision-boundary distance (Multi-Target HopSkipJump).</p>
+<p>This extraction technique operates in a strictly <strong>label-only</strong> black-box setting: the adversary may
+only query the model’s predicted class label, with no access to parameters, gradients,
+losses, logits or probabilities. It infers membership from how far an input lies from the
+model’s decision boundaries, estimated with the HopSkipJump adversarial attack.</p>
+<p>Note: this MIA is not divided into signal acquisition and computation like other
+<cite>SignalBasedAbstractMIA</cite> due to its complexity and lack of reusability of extracted signals</p>
+<p><strong>Overview</strong></p>
+<p>The technique estimates, for each sample, the minimal perturbation (boundary distance)
+needed to flip its prediction toward each of the <em>other</em> classes. The underlying
+robustness hypothesis is that training examples tend to live in “flatter”,
+more robust regions of the decision boundary and therefore require a <strong>larger</strong>
+perturbation to be misclassified than unseen (non-member) examples. By measuring the
+distance to the <em>nearest</em> wrong-class boundary, the technique turns this intuition into a
+membership score while querying only hard labels.</p>
+<p>Optionally, the absolute boundary distance can be <em>calibrated</em> against the distances of
+slightly translated “neighbours” of the same input, yielding a relative score that is
+more robust to samples that are naturally close to a boundary for everyone.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>References:</strong>
+Chen, J., Jordan, M. I., &amp; Wainwright, M. J. (2020).
+<em>HopSkipJumpAttack: A Query-Efficient Decision-Based Attack</em>.
+<a class="reference external" href="https://arxiv.org/abs/1904.02144">arXiv:1904.02144</a></p>
+<p>Choquette-Choo, C. A., Tramer, F., Carlini, N., &amp; Papernot, N. (2021).
+<em>Label-Only Membership Inference Attacks</em>. ICLR.
+<a class="reference external" href="https://arxiv.org/abs/2007.14321">arXiv:2007.14321</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<p>Given a sample <span class="math notranslate nohighlight">\(x\)</span> and a norm <span class="math notranslate nohighlight">\(\|\cdot\|\)</span> (<span class="math notranslate nohighlight">\(\ell_2\)</span> or
+<span class="math notranslate nohighlight">\(\ell_{\infty}\)</span>), the technique runs a targeted adversarial search toward each
+class <span class="math notranslate nohighlight">\(c \neq \hat{f}(x)\)</span> (where <span class="math notranslate nohighlight">\(\hat{f}(x)\)</span> is the model’s predicted
+label), seeded by one adversarial example per class collected during
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">fit_mia()</span></code> (<span class="math notranslate nohighlight">\(D_{aux}\)</span>). The <strong>absolute boundary distance</strong> is the
+smallest perturbation found over all target classes:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[d(x) = \min_{c \neq \hat{f}(x)} \, \| x_{adv}^{(c)} - x \|\]</div>
+</div>
+<p>A larger <span class="math notranslate nohighlight">\(d(x)\)</span> suggests the sample lies far from every decision boundary, i.e. is
+robust and therefore more likely a member.</p>
+<p>When <span class="math notranslate nohighlight">\(N\)</span> neighbour shifts <span class="math notranslate nohighlight">\((\delta_1, \dots, \delta_N)\)</span> are configured,
+the <strong>relative boundary distance</strong> is used instead:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[s(x) = d(x) - \frac{1}{N} \sum_{i=1}^{N} d(x + \delta_i)\]</div>
+</div>
+<p>so that <span class="math notranslate nohighlight">\(s(x)\)</span> is the difference between the sample’s own boundary distance and the
+average boundary distance of its translated neighbours. A high <span class="math notranslate nohighlight">\(s(x)\)</span> indicates the
+sample is unusually far from the boundary compared to its surroundings. If none of the
+neighbour attacks succeeds, the implementation falls back to the absolute distance
+<span class="math notranslate nohighlight">\(d(x)\)</span>.</p>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Label-Only (hard predicted labels only)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Decision-boundary distance (absolute or relative)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>High (many label queries: HSJA iterations ×
+target classes × neighbours)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>Auxiliary seed pool covering every class (<cite>fit_mia</cite> must be
+called)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.PredictedLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.PredictedLabelModelWrapper"><em>PredictedLabelModelWrapper</em></a>) – The model wrapper providing hard predicted labels via <code class="docutils literal notranslate"><span class="pre">get_predicted_labels</span></code>.</p></li>
+<li><p><strong>n_classes</strong> (<em>int</em>) – Number of classes of the classification problem. <code class="docutils literal notranslate"><span class="pre">fit_mia</span></code> must be able to find
+at least one seed sample predicted as each of these classes.</p></li>
+<li><p><strong>n_iter</strong> (<em>int</em><em>, </em><em>default=64</em>) – Number of outer HopSkipJump iterations run toward each target class.</p></li>
+<li><p><strong>filter_period</strong> (<em>int</em><em>, </em><em>default=10</em>) – Every this-many iterations, the candidate target classes are pruned by boundary
+distance to limit computation while the technique is still only approximate.</p></li>
+<li><p><strong>filter_keep_ratio</strong> (<em>float</em><em>, </em><em>default=0.5</em>) – Fraction of the closest candidate target classes kept at each <code class="docutils literal notranslate"><span class="pre">filter_period</span></code> step
+(at least one is always kept).</p></li>
+<li><p><strong>neighbour_shifts</strong> (<em>list</em><em> | </em><em>None</em><em>, </em><em>default=None</em>) – Optional list of <code class="docutils literal notranslate"><span class="pre">(row_delta,</span> <span class="pre">col_delta)</span></code> pixel translations used to build the
+translated neighbours for the relative boundary-distance score. When <code class="docutils literal notranslate"><span class="pre">None</span></code>, the
+absolute boundary distance is returned instead.</p></li>
+<li><p><strong>norm</strong> (<em>Literal</em><em>[</em><em>&quot;l2&quot;</em><em>, </em><em>&quot;linf&quot;</em><em>]</em><em>, </em><em>default=&quot;l2&quot;</em>) – Norm used to measure the boundary distance (and to constrain the HopSkipJump search).</p></li>
+<li><p><strong>device</strong> (<em>str</em><em> | </em><em>torch.device</em><em> | </em><em>None</em><em>, </em><em>default=None</em>) – Device on which the model queries are run.</p></li>
+<li><p><strong>**hsja_kwargs</strong> – Additional keyword arguments forwarded to
+<a class="reference internal" href="../generated/paname.perturbators.hsja.html#paname.perturbators.hsja.HopSkipJumpPerturbator" title="paname.perturbators.hsja.HopSkipJumpPerturbator"><code class="xref py py-class docutils literal notranslate"><span class="pre">HopSkipJumpPerturbator</span></code></a> (e.g. <code class="docutils literal notranslate"><span class="pre">verbose</span></code>,
+<code class="docutils literal notranslate"><span class="pre">initial_num_evals</span></code>, <code class="docutils literal notranslate"><span class="pre">max_num_evals</span></code>, <code class="docutils literal notranslate"><span class="pre">n_binary_search_steps</span></code>,
+<code class="docutils literal notranslate"><span class="pre">clip_min</span></code>/<code class="docutils literal notranslate"><span class="pre">clip_max</span></code>).</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="../generated/paname.extraction_techniques.mia.noise_label_only.html#paname.extraction_techniques.mia.noise_label_only.NoiseLabelOnlyMIA" title="paname.extraction_techniques.mia.noise_label_only.NoiseLabelOnlyMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.noise_label_only.NoiseLabelOnlyMIA</span></code></a></dt><dd><p>Another label-only technique, based on resistance of the predicted label to Gaussian noise.</p>
+</dd>
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.loss_mia.LossMIA</span></code></dt><dd><p>A much cheaper loss-based baseline, for when loss/logits are available.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+</section>
+<section id="neighborhoodmia">
+<h3>NeighborhoodMIA<a class="headerlink" href="#neighborhoodmia" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.</span></span><span class="sig-name descname"><span class="pre">NeighborhoodMIA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_neighbor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">custom_neighbor_perturbator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neighbors_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/neighborhood.html#NeighborhoodMIA"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.SignalBasedAbstractMIA" title="paname.extraction_techniques.mia.base.SignalBasedAbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalBasedAbstractMIA</span></code></a>[<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsAndLossModelWrapper" title="paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsAndLossModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActualCausalLogProbsAndLossModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">Any</span></code>]]</p>
+<p>Neighborhood-based Membership Inference Attack.</p>
+<p>This extraction technique is specifically designed for Large Language Models (LLMs). It
+identifies membership by comparing the loss of a target sequence to the
+losses of its “neighbors”—synthetic variations of the text generated by
+swapping words using a Masked Language Model (MLM).</p>
+<p><strong>Overview</strong></p>
+<p>The technique is based on the observation that for sequences in the training
+set, the model’s loss is typically much lower than for sequences that are
+only slightly different. For non-members, the loss is usually similar to
+that of its neighbors. By using the average loss of neighbors as a
+baseline, the technique calibrates the score for each specific sample without
+needing to train shadow models.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reference:</strong>
+Mattern, J., Moore, Q., Ni, P., Stewart, J., &amp; Wagner, D. (2023).
+<em>Membership Inference Attacks against Language Models via Neighborhood Comparison</em>.
+<a class="reference external" href="https://arxiv.org/abs/2305.18462">arXiv:2305.18462</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<p>Given a target sequence <span class="math notranslate nohighlight">\(x\)</span>, we generate a set of neighbors
+<span class="math notranslate nohighlight">\(\tilde{x}_1, \tilde{x}_2, \dots, \tilde{x}_n\)</span> by perturbing
+tokens in <span class="math notranslate nohighlight">\(x\)</span>. The membership score <span class="math notranslate nohighlight">\(S(x)\)</span> is the difference
+between the average neighbor loss and the target loss:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[S(x) = \left( \frac{1}{n} \sum_{i=1}^{n} \mathcal{L}(f, \tilde{x}_i) \right) - \mathcal{L}(f, x)\]</div>
+</div>
+<p>Where <span class="math notranslate nohighlight">\(\mathcal{L}(f, x)\)</span> is the cross-entropy loss of the target
+model <span class="math notranslate nohighlight">\(f\)</span> on sequence <span class="math notranslate nohighlight">\(x\)</span>. A large positive score indicates
+that <span class="math notranslate nohighlight">\(x\)</span> is a “sharp” local minimum of the loss function, a
+strong signal of membership.</p>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Black-box (Loss/Logits required)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Loss Gap (Relative to neighbors)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>Medium (<span class="math notranslate nohighlight">\(1 + n\)</span> inferences per sample)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>None (Requires a pre-trained MLM for perturbations)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_wrapper</strong> (<em>ActualCausalLogprobsAndLossModelWrapper</em>) – The target LLM wrapper capable of computing sequence-level loss.</p></li>
+<li><p><strong>num_neighbor</strong> (<em>int</em><em>, </em><em>optional</em><em>, </em><em>default=100</em>) – number of neighbors for perturbations</p></li>
+<li><p><strong>custom_neighbor_perturbator</strong> (<a class="reference internal" href="../generated/paname.perturbators.text_neighbors.html#paname.perturbators.text_neighbors.TextNeighborPerturbator" title="paname.perturbators.text_neighbors.TextNeighborPerturbator"><em>TextNeighborPerturbator</em></a><em>, </em><em>optional</em>) – The component used to generate perturbations. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, a default
+generator (typically using BERT or RoBERTa) is used.</p></li>
+<li><p><strong>neighbors_batch_size</strong> (<em>int</em><em>, </em><em>default=25</em>) – The number of neighbors evaluated in a single forward pass to optimize
+GPU memory usage.</p></li>
+<li><p><strong>seed</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default=None</em>) – Seed used by the neighbor generator. When provided, it takes
+precedence over a custom generator’s existing seed.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.min_k_prob_mia.MinKProbMIA</span></code></dt><dd><p>Another reference-free LLM technique focusing on the lowest-probability tokens.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+</section>
+<section id="noiselabelonlymia">
+<h3>NoiseLabelOnlyMIA<a class="headerlink" href="#noiselabelonlymia" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.</span></span><span class="sig-name descname"><span class="pre">NoiseLabelOnlyMIA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">perturbator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_perturb</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/noise_label_only.html#NoiseLabelOnlyMIA"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.SignalBasedAbstractMIA" title="paname.extraction_techniques.mia.base.SignalBasedAbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalBasedAbstractMIA</span></code></a>[<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.TrueAndPredictedLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.TrueAndPredictedLabelModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrueAndPredictedLabelModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>] | <code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code>]]</p>
+<p>Label-Only Robustness Membership Inference Attack.</p>
+<p>This extraction technique is designed for strictly black-box scenarios where the adversary
+can only observe the model’s final predicted label, not its internal
+probabilities or loss. It relies on the “robustness” hypothesis of training
+data.</p>
+<p><strong>Overview</strong></p>
+<p>Membership is inferred by measuring how resistant a model’s prediction is
+to small perturbations of the input. Because models are often
+over-optimized (overfit) on their training data, members typically reside
+in “flatter” regions of the decision boundary. Consequently, a member’s
+predicted label is more likely to remain constant when noise is added to
+the input compared to a non-member.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reference:</strong>
+Choquette-Choo, C. A., Tramer, F., Carlini, N., &amp; Papernot, N. (2021).
+<em>Label-Only Membership Inference Attacks</em>. ICML.
+<a class="reference external" href="https://arxiv.org/abs/2007.14321">arXiv:2007.14321</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<p>Given an input <span class="math notranslate nohighlight">\(x\)</span>, its true label <span class="math notranslate nohighlight">\(y\)</span>, and a target model <span class="math notranslate nohighlight">\(f\)</span>,
+we apply <span class="math notranslate nohighlight">\(N\)</span> random perturbations <span class="math notranslate nohighlight">\(\eta \sim \mathcal{P}\)</span>. The
+membership score <span class="math notranslate nohighlight">\(S(x)\)</span> is the empirical probability that the model
+retains the correct prediction:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[S(x) = \frac{1}{N} \sum_{i=1}^{N} \mathbb{I}(f(x + \eta_i) = y)\]</div>
+</div>
+<p>Where <span class="math notranslate nohighlight">\(\mathbb{I}(\cdot)\)</span> is the indicator function. A higher score
+indicates higher robustness, suggesting a higher likelihood of membership.</p>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Label-Only (Hard labels only)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Prediction Robustness</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>Medium (<span class="math notranslate nohighlight">\(N\)</span> queries per sample)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>None (Reference-free)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.TrueAndPredictedLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.TrueAndPredictedLabelModelWrapper"><em>TrueAndPredictedLabelModelWrapper</em></a>) – The model wrapper providing the ground truth and predicted labels.</p></li>
+<li><p><strong>perturbator</strong> (<a class="reference internal" href="../generated/paname.perturbators.gaussian.html#paname.perturbators.gaussian.GaussianNoisePerturbator" title="paname.perturbators.gaussian.GaussianNoisePerturbator"><em>GaussianNoisePerturbator</em></a><em> or </em><em>None</em><em>, </em><em>default=None</em>) – The component responsible for applying noise (e.g., Gaussian,
+adversarial) to the input batches. Defaults to a
+<a class="reference internal" href="../generated/paname.perturbators.gaussian.html#paname.perturbators.gaussian.SklearnGaussianNoisePerturbator" title="paname.perturbators.gaussian.SklearnGaussianNoisePerturbator"><code class="xref py py-class docutils literal notranslate"><span class="pre">SklearnGaussianNoisePerturbator</span></code></a>
+which is suited to <code class="docutils literal notranslate"><span class="pre">SklearnBatch</span></code> inputs.</p></li>
+<li><p><strong>num_perturb</strong> (<em>int</em><em>, </em><em>default=25</em>) – The number of perturbed versions to generate per sample. Increasing
+this improves the statistical estimate of robustness but increases
+computational cost.</p></li>
+<li><p><strong>seed</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default=None</em>) – Seed applied to the perturbation estimator. When provided, it takes
+precedence over the estimator’s existing seed.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.loss_mia.LossMIA</span></code></dt><dd><p>A simpler technique for when loss values are available.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+</section>
+<section id="perplexitymia">
+<h3>PerplexityMIA<a class="headerlink" href="#perplexitymia" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.</span></span><span class="sig-name descname"><span class="pre">PerplexityMIA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/perplexity.html#PerplexityMIA"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.SignalBasedAbstractMIA" title="paname.extraction_techniques.mia.base.SignalBasedAbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalBasedAbstractMIA</span></code></a>[<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper" title="paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActualCausalLogProbsWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">Any</span></code>]]</p>
+<p>Perplexity-based Membership Inference Attack.</p>
+<p>This is a standard baseline for Large Language Models (LLMs) and
+other generative sequence models. It assumes that sequences the model was
+trained on will have lower perplexity than unseen sequences.</p>
+<p><strong>Overview</strong></p>
+<p>Perplexity is a measure of how well a probability distribution or model
+predicts a sample. In the context of LLMs, it is the geometric mean of
+the inverse probability of the tokens in a sequence. This method uses the
+<strong>negated perplexity</strong> as a membership score, as higher values (closer to 0)
+indicate lower perplexity and thus a higher likelihood of membership.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Perplexity is mathematically equivalent to the exponential of the
+cross-entropy loss. Therefore, this method is the generative
+counterpart to <code class="xref py py-class docutils literal notranslate"><span class="pre">LossMIA</span></code>.</p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<p>Given a sequence of tokens <span class="math notranslate nohighlight">\(X = (x_1, \dots, x_n)\)</span>, the perplexity
+<span class="math notranslate nohighlight">\(PP(X)\)</span> is defined as:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[PP(X) = \exp\left( -\frac{1}{n} \sum_{i=1}^{n} \log P(x_i | x_{&lt;i}) \right)\]</div>
+</div>
+<p>The MIA score <span class="math notranslate nohighlight">\(S(X)\)</span> is then:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[S(X) = -PP(X)\]</div>
+</div>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Black-box (Token-level probabilities)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Sequence Perplexity</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>Low (Single forward pass)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>None (Reference-free)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper" title="paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper"><em>ActualCausalLogProbsWrapper</em></a>) – The model wrapper capable of extracting causal (next-token) log-probabilities.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.loss_mia.LossMIA</span></code></dt><dd><p>The non-generative equivalent based on scalar loss.</p>
+</dd>
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.min_k_prob_mia.MinKProbMIA</span></code></dt><dd><p>A more robust LLM extraction technique that looks at the “tail” tokens rather than the mean.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+</section>
+<section id="referencebasedmia">
+<h3>ReferenceBasedMIA<a class="headerlink" href="#referencebasedmia" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.</span></span><span class="sig-name descname"><span class="pre">ReferenceBasedMIA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference_model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">signal_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/reference_based.html#ReferenceBasedMIA"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.SignalBasedAbstractMIA" title="paname.extraction_techniques.mia.base.SignalBasedAbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalBasedAbstractMIA</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">ModelWrapperT</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">DataT</span></code>]</p>
+<p>Reference-based Membership Inference Attack (Difficulty Calibration).</p>
+<p>This extraction technique improves upon the standard <code class="xref py py-class docutils literal notranslate"><span class="pre">LossMIA</span></code>
+by calibrating the loss of the target model against a reference model. It is
+designed to distinguish between samples that have low loss because they were
+in the training set and samples that have low loss simply because they are
+“easy” for any model to predict.</p>
+<p><strong>Overview</strong></p>
+<p>The core idea is that some data points are naturally “easy” (low loss on all
+models) while others are “hard” (high loss on all models). By subtracting the
+loss of a reference model (trained on a similar but disjoint dataset) from
+the loss of the target model, we isolate the “membership signal.”</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reference:</strong>
+Watson, L., Guo, C., Graham, C., &amp; Sablayrolles, A. (2021).
+<em>On the Importance of Difficulty Calibration in Membership Inference</em>.
+<a class="reference external" href="https://arxiv.org/pdf/2111.08440">arXiv:2111.08440</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<p>Given a target model <span class="math notranslate nohighlight">\(f_{target}\)</span>, a reference model <span class="math notranslate nohighlight">\(f_{ref}\)</span>,
+and a sample <span class="math notranslate nohighlight">\((x, y)\)</span>, the membership score <span class="math notranslate nohighlight">\(S\)</span> is:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[S(x, y) = \mathcal{L}(f_{ref}(x), y) - \mathcal{L}(f_{target}(x), y)\]</div>
+</div>
+<ul class="simple">
+<li><p>A <strong>high positive score</strong> suggests the target model has “memorized” the
+point much better than a general model would.</p></li>
+<li><p>A <strong>score near zero</strong> suggests the point’s loss is consistent with the
+model’s general performance on that type of data.</p></li>
+</ul>
+<p>The loss can be replaced by any per-sample scalar signal that is lower on
+members, through the <code class="docutils literal notranslate"><span class="pre">signal_extractor</span></code> parameter. For instance, the energy
+of a masked language model gives the likelihood ratio attack of Mireshghallah
+et al. (2022), <em>Quantifying Privacy Risks of Masked Language Models Using
+Membership Inference Attacks</em>, <a class="reference external" href="https://aclanthology.org/2022.emnlp-main.570">EMNLP 2022</a>.</p>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Black-box (Loss)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Scalar Loss Gap</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>Low (2 inference passes: Target and Reference)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>Requires a Reference Model trained on similar data</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_wrapper</strong> (<em>ModelWrapperT</em>) – The wrapper for the target model being audited. Its capabilities must match
+the requirements of the <code class="docutils literal notranslate"><span class="pre">signal_extractor</span></code>.</p></li>
+<li><p><strong>reference_model_wrapper</strong> (<em>ModelWrapperT</em>) – The wrapper for the reference model. This model should ideally be trained
+on the same distribution as the target model but on a disjoint set of samples.</p></li>
+<li><p><strong>signal_extractor</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.extractors.html#paname.signal_extraction.extractors.SignalExtractor" title="paname.signal_extraction.extractors.SignalExtractor"><em>SignalExtractor</em></a><em> or </em><em>None</em><em>, </em><em>default=None</em>) – The per-sample scalar signal compared between the two models. Lower values
+are expected on members. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, the loss is used
+(<a class="reference internal" href="../generated/paname.signal_extraction.extractors.html#paname.signal_extraction.extractors.LossExtractor" title="paname.signal_extraction.extractors.LossExtractor"><code class="xref py py-class docutils literal notranslate"><span class="pre">LossExtractor</span></code></a>).</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.loss_mia.LossMIA</span></code></dt><dd><p>The uncalibrated version of this technique.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>Typically the reference model is a pre-trained model. It may be an open-source alternative, close to the target
+model (architecture, …), ideally differing only in the training data used. If it needs to be fitted,
+we consider this is use-case dependant, and thus outside the scope of Paname.
+See SPV-MIA for a concrete MIA example (<a class="reference external" href="https://arxiv.org/abs/2311.06062">https://arxiv.org/abs/2311.06062</a>).</p>
+</dd></dl>
+
+</section>
+<section id="zlibmia">
+<h3>ZlibMIA<a class="headerlink" href="#zlibmia" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.</span></span><span class="sig-name descname"><span class="pre">ZlibMIA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/zlib.html#ZlibMIA"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.SignalBasedAbstractMIA" title="paname.extraction_techniques.mia.base.SignalBasedAbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalBasedAbstractMIA</span></code></a>[<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper" title="paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActualCausalLogProbsWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">Any</span></code>]]</p>
+<p>Zlib-compressed Perplexity Membership Inference Attack.</p>
+<p>This extraction technique improves upon the standard Perplexity MIA by normalizing the
+model’s perplexity by the text’s intrinsic complexity, as estimated by the
+zlib compression algorithm.</p>
+<p><strong>Overview</strong></p>
+<p>A major challenge in MIA for language models is that some sequences have
+naturally low perplexity (e.g., “1, 2, 3, 4…”). These are “easy” for the
+model but do not necessarily indicate membership. To counter this, ZlibMIA
+uses a ratio: it looks for sequences where the model’s perplexity is
+unexpectedly low given the sequence’s algorithmic complexity (measured by
+zlib compression).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reference:</strong>
+Carlini, N., Tramer, F., Wallace, E., Jagielski, M., Herbert-Voss, A.,
+Lee, K., Roberts, A., Brown, T., Song, D., &amp; Raffel, C. (2021).
+<em>Extracting Training Data from Large Language Models</em>.
+<a class="reference external" href="https://arxiv.org/abs/2012.07805">USENIX Security</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<p>Given a sequence <span class="math notranslate nohighlight">\(X\)</span>, let <span class="math notranslate nohighlight">\(PP(X)\)</span> be the perplexity (see <a class="reference internal" href="../generated/paname.extraction_techniques.mia.perplexity.html#paname.extraction_techniques.mia.perplexity.PerplexityMIA" title="paname.extraction_techniques.mia.perplexity.PerplexityMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">PerplexityMIA</span></code></a>)
+and <span class="math notranslate nohighlight">\(Z(X)\)</span> be the entropy estimated by the length of the zlib-compressed
+string. The MIA score <span class="math notranslate nohighlight">\(S(X)\)</span> is defined as:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[S(X) = -\frac{PP(X)}{Z(X)}\]</div>
+</div>
+<p>By dividing by <span class="math notranslate nohighlight">\(Z(X)\)</span>, we penalize sequences that are naturally simple
+and easy to compress, highlighting those that the model has specifically
+memorized despite being complex.</p>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Black-box (Token probabilities + Raw text)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Normalized Perplexity</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>Low (Single forward pass + zlib compression)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>None (Reference-free)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper" title="paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper"><em>ActualCausalLogProbsWrapper</em></a>) – The model wrapper capable of extracting causal (next-token) log-probabilities.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.perplexity_mia.PerplexityMIA</span></code></dt><dd><p>The non-normalized version of this technique.</p>
+</dd>
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.min_k_prob_mia.MinKProbMIA</span></code></dt><dd><p>An alternative strategy for identifying memorization in generative models.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+</section>
+<section id="shadow-model-based-attacks">
+<h3>Shadow-model-based attacks<a class="headerlink" href="#shadow-model-based-attacks" title="Link to this heading">¶</a></h3>
+<p>These attacks use a <a class="reference internal" href="#shadow-model-pools"><span class="std std-ref">shadow model pool</span></a> to obtain
+signals from models trained on subsets of a population dataset.</p>
+<section id="attackmodelwithshadowmodelsmia">
+<h4>AttackModelWithShadowModelsMIA<a class="headerlink" href="#attackmodelwithshadowmodelsmia" title="Link to this heading">¶</a></h4>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.</span></span><span class="sig-name descname"><span class="pre">AttackModelWithShadowModelsMIA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shadow_model_pool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">signal_extractor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attack_model_blueprint</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/attack_model.html#AttackModelWithShadowModelsMIA"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.AbstractShadowMIA" title="paname.extraction_techniques.mia.base.AbstractShadowMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractShadowMIA</span></code></a>, <a class="reference internal" href="../generated/paname.extraction_techniques.mia.attack_model.html#paname.extraction_techniques.mia.attack_model.AbstractAttackModelMIA" title="paname.extraction_techniques.mia.attack_model.AbstractAttackModelMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractAttackModelMIA</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">ModelWrapperT</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">DataT</span></code>, <a class="reference internal" href="../generated/paname.extraction_techniques.mia.attack_model.html#paname.extraction_techniques.mia.attack_model.AttackModelWithShadowModelsMIAState" title="paname.extraction_techniques.mia.attack_model.AttackModelWithShadowModelsMIAState"><code class="xref py py-class docutils literal notranslate"><span class="pre">AttackModelWithShadowModelsMIAState</span></code></a>]</p>
+<p>Learned Shadow-Model Membership Inference Attack.</p>
+<p>This method treats membership inference as a binary classification problem.
+It uses “shadow models” to simulate the target model’s behavior on known
+members and non-members, creating a synthetic dataset used to train a
+meta-classifier (the attack model).</p>
+<p><strong>Overview</strong></p>
+<p>The extraction technique follows a three-stage pipeline:</p>
+<ol class="arabic simple">
+<li><p><strong>Shadow Training</strong>: Multiple models (<span class="math notranslate nohighlight">\(f'_1, f'_2, \dots\)</span>) are trained on
+subsets of a population dataset.</p></li>
+<li><p><strong>Signal Extraction</strong>: For each shadow model, we extract signals
+(e.g., logits or loss) for points used in its training (<strong>IN</strong>) and
+points omitted (<strong>OUT</strong>).</p></li>
+<li><p><strong>Attack Model Training</strong>: A binary classifier (e.g., Random Forest) is
+trained to distinguish between <strong>IN</strong> and <strong>OUT</strong> signals. At inference
+time, the target model’s signal is fed into this classifier to predict
+membership probability.</p></li>
+</ol>
+<p>The default attack classifier used is a <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html">RandomForestClassifier</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reference:</strong>
+Shokri, R., Stronati, M., Song, C., &amp; Shmatikov, V. (2017).
+<em>Membership Inference Attacks Against Machine Learning Models</em>.
+<a class="reference external" href="https://ieeexplore.ieee.org/document/7958568">IEEE S&amp;P</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<p>Let <span class="math notranslate nohighlight">\(f\)</span> be the target model and <span class="math notranslate nohighlight">\(\phi(f, x)\)</span> be the signal
+extracted from model <span class="math notranslate nohighlight">\(f\)</span> on input <span class="math notranslate nohighlight">\(x\)</span>. For shadow models
+<span class="math notranslate nohighlight">\(f'_1, \dots, f'_N\)</span> and population samples <span class="math notranslate nohighlight">\(x_1, \dots, x_n\)</span>,
+let <span class="math notranslate nohighlight">\(m_{i,j}\)</span> be 1 if <span class="math notranslate nohighlight">\(x_j\)</span> was in the training set of
+<span class="math notranslate nohighlight">\(f'_i\)</span>, and 0 otherwise. The attack dataset consists of these
+signals and membership labels:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathcal{D}_{\mathrm{attack}} = \bigl(\phi(f'_i, x_j), m_{i,j}\bigr)_{i=1,\ldots,N;\,j=1,\ldots,n}\]</div>
+</div>
+<p>The attack classifier is trained on this dataset:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[A = \operatorname{Train}(\mathcal{D}_{\mathrm{attack}})\]</div>
+</div>
+<p>The training method depends on the chosen classifier. Let <span class="math notranslate nohighlight">\(A\)</span> denote
+its estimated probability of membership. The MIA score for a target sample
+<span class="math notranslate nohighlight">\(x\)</span> is:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[S(x) = A(\phi(f, x))\]</div>
+</div>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Black-box (Logits or Loss)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Multi-dimensional (Full Logits, Top-K, or Loss)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>High (Requires training <span class="math notranslate nohighlight">\(N\)</span> shadow models)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>High (Requires population data for shadow training)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LossModelWrapper" title="paname.signal_extraction.model_wrappers.base.LossModelWrapper"><em>LossModelWrapper</em></a><em> or </em><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LogitsModelWrapper" title="paname.signal_extraction.model_wrappers.base.LogitsModelWrapper"><em>LogitsModelWrapper</em></a>) – The target model wrapper. Must match the capability required by <cite>signal_extractor</cite>.</p></li>
+<li><p><strong>shadow_model_pool</strong> (<a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.local_model.html#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool" title="paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool"><em>LocalModelShadowModelPool</em></a>) – The pool of shadow models used to generate training data for the binary classifier.</p></li>
+<li><p><strong>signal_extractor</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.extractors.html#paname.signal_extraction.extractors.SignalExtractor" title="paname.signal_extraction.extractors.SignalExtractor"><em>SignalExtractor</em></a>) – The type of signal to extract (e.g., ‘LossExtractor’, ‘LogitsExtractor’).</p></li>
+<li><p><strong>attack_model_blueprint</strong> (<em>SklearnBaseEstimator</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – The sklearn classifier used as the attack model. If None, a default
+RandomForestClassifier is used.</p></li>
+<li><p><strong>seed</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default=None</em>) – Seed propagated to the cloned attack model.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="lira">
+<h4>LiRA<a class="headerlink" href="#lira" title="Link to this heading">¶</a></h4>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.</span></span><span class="sig-name descname"><span class="pre">LiRA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shadow_model_pool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">online</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/lira.html#LiRA"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.likelihood_ratio.html#paname.extraction_techniques.mia.likelihood_ratio.AbstractLikelihoodRatioMIA" title="paname.extraction_techniques.mia.likelihood_ratio.AbstractLikelihoodRatioMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractLikelihoodRatioMIA</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">DataT</span></code>]</p>
+<p>Likelihood Ratio Attack (LiRA) for Membership Inference.</p>
+<p>LiRA is a state-of-the-art Membership Inference Attack (MIA) that performs a
+parametric statistical test to determine if a specific data point was used
+during a model’s training.</p>
+<p><strong>Overview</strong></p>
+<p>Unlike standard shadow attacks that train a global classifier, LiRA calibrates
+the model’s output for each specific sample. It assumes that for any sample
+<span class="math notranslate nohighlight">\(x\)</span>, the model’s confidence (logits) follows a Gaussian distribution.
+By training multiple shadow models, LiRA estimates the distribution of logits
+when the sample is <strong>OUT</strong> of the training set (and optionally when it is <strong>IN</strong>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reference:</strong>
+Carlini, N., Chien, S., Naseri, M., Song, S., Terzis, A., &amp; Tramer, F. (2022).
+<em>Membership Inference Attacks From First Principles</em>.
+<a class="reference external" href="https://arxiv.org/abs/2112.03570">arXiv:2112.03570</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<ol class="arabic">
+<li><p><strong>Logit Rescaling</strong>: To handle high-confidence predictions, logits <span class="math notranslate nohighlight">\(z\)</span> are
+rescaled to a more Gaussian-like distribution:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\phi(z, y) = \log\left(\frac{e^{z_y}}{\sum_{i \neq y} e^{z_i}}\right)\]</div>
+</div>
+</li>
+<li><p><strong>Score Computation (Offline)</strong>:
+Estimates <span class="math notranslate nohighlight">\(\mathcal{N}(\mu_{out}, \sigma_{out}^2)\)</span> from shadow models that
+did not see the target sample. The score is the negative log-survival function:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\text{score} = -\log(1 - \text{CDF}_{\mu_{out}, \sigma_{out}}(\phi_{target}))\]</div>
+</div>
+</li>
+<li><p><strong>Score Computation (Online)</strong>:
+Estimates both <span class="math notranslate nohighlight">\(\mathcal{N}_{in}\)</span> and <span class="math notranslate nohighlight">\(\mathcal{N}_{out}\)</span>. The score is
+the log-likelihood ratio:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\text{score} = \log P(\phi | \mathcal{N}_{in}) - \log P(\phi | \mathcal{N}_{out})\]</div>
+</div>
+</li>
+</ol>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Black-box (Logits required)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Rescaled Logits</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>High (<span class="math notranslate nohighlight">\(N\)</span> shadow models training)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>Population data similar to target training data</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LogitsAndTrueLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.LogitsAndTrueLabelModelWrapper"><em>LogitsAndTrueLabelModelWrapper</em></a>) – ModelWrapper providing logits and true labels.</p></li>
+<li><p><strong>shadow_model_pool</strong> (<a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.local_model.html#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool" title="paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool"><em>LocalModelShadowModelPool</em></a>) – Pool of shadow models for the MIA.</p></li>
+<li><p><strong>online</strong> (<em>bool</em><em>, </em><em>default=False</em>) – If True, enables online mode (only supported for fit_compute_mia_score).</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="../generated/paname.extraction_techniques.mia.likelihood_ratio.html#paname.extraction_techniques.mia.likelihood_ratio.AbstractLikelihoodRatioMIA" title="paname.extraction_techniques.mia.likelihood_ratio.AbstractLikelihoodRatioMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.likelihood_ratio.AbstractLikelihoodRatioMIA</span></code></a></dt><dd><p>The base class for shadow-model based extraction techniques.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+</section>
+<section id="rmia">
+<h4>RMIA<a class="headerlink" href="#rmia" title="Link to this heading">¶</a></h4>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.</span></span><span class="sig-name descname"><span class="pre">RMIA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shadow_model_pool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">online</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offline_a</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.33</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_sample_fraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/rmia.html#RMIA"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.likelihood_ratio.html#paname.extraction_techniques.mia.likelihood_ratio.AbstractLikelihoodRatioMIA" title="paname.extraction_techniques.mia.likelihood_ratio.AbstractLikelihoodRatioMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractLikelihoodRatioMIA</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">DataT</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">DataT</span></code>]</p>
+<p>Robust Membership Inference Attack (RMIA).</p>
+<p>RMIA is a high-power statistical MIA that compares the likelihood ratio of
+a target sample against the likelihood ratios of a reference population.
+It is designed to be robust to distribution shifts and provides stronger
+privacy signals than standard shadow attacks in low-false-positive regimes.</p>
+<p><strong>Overview</strong></p>
+<p>The extraction technique defines a ratio <span class="math notranslate nohighlight">\(R(x)\)</span> between the target model’s confidence
+on sample <span class="math notranslate nohighlight">\(x\)</span> and the expected confidence across the data distribution
+(the marginal). The final score is the fraction of reference samples <span class="math notranslate nohighlight">\(z\)</span>
+from a population <span class="math notranslate nohighlight">\(Z\)</span> that have a significantly lower ratio than
+the target sample.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reference:</strong>
+Zarifzadeh, S., Liu, R., &amp; Shokri, R. (2023).
+<em>Low-Cost High-Power Membership Inference Attacks</em>.
+<a class="reference external" href="https://arxiv.org/pdf/2312.03262">arXiv:2312.03262</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<ol class="arabic">
+<li><p><strong>Likelihood Ratio</strong>: For any sample <span class="math notranslate nohighlight">\(x\)</span>, we compute:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[R(x) = \frac{P(y|x, \theta_{target})}{Pr(x)}\]</div>
+</div>
+<p>Where <span class="math notranslate nohighlight">\(Pr(x)\)</span> is the marginal probability estimated via shadow models.</p>
+</li>
+<li><p><strong>Marginal Estimation</strong>:
+In <strong>online</strong> mode, <span class="math notranslate nohighlight">\(Pr(x)\)</span> is the average probability across all
+shadow models. In <strong>offline</strong> mode (where we only have “OUT” models),
+it is approximated using the linear relationship:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[Pr(x) \approx \frac{1}{2} \left( (1 + a) P_{out}(x) + (1 - a) \right)\]</div>
+</div>
+</li>
+<li><p><strong>Pairwise Scoring</strong>: The membership score is the probability that the
+target ratio exceeds the reference ratios scaled by <span class="math notranslate nohighlight">\(\gamma\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[S(x) = \frac{1}{|Z|} \sum_{z \in Z} \mathbb{I}\left( R(x) &gt; \gamma \cdot R(z) \right)\]</div>
+</div>
+</li>
+</ol>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Black-box (Logits required)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>True-class Probabilities (Softmax/Temperature scaled)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>High (<span class="math notranslate nohighlight">\(N\)</span> shadow models training)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>Population data <span class="math notranslate nohighlight">\(Z\)</span> for calibration</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LogitsAndTrueLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.LogitsAndTrueLabelModelWrapper"><em>LogitsAndTrueLabelModelWrapper</em></a>) – Model wrapper providing logits and true labels.</p></li>
+<li><p><strong>shadow_model_pool</strong> (<a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.local_model.html#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool" title="paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool"><em>LocalModelShadowModelPool</em></a>) – Pool of shadow models used for the MIA.</p></li>
+<li><p><strong>online</strong> (<em>bool</em><em>, </em><em>default=False</em>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, leverages “IN” shadow models for precise marginal estimation.</p></li>
+<li><p><strong>gamma</strong> (<em>float</em><em>, </em><em>default=2.0</em>) – The scaling factor for the pairwise comparison.</p></li>
+<li><p><strong>offline_a</strong> (<em>float</em><em>, </em><em>default=0.33</em>) – The slope parameter used to approximate <span class="math notranslate nohighlight">\(P_{in}\)</span> from <span class="math notranslate nohighlight">\(P_{out}\)</span>
+in offline mode.</p></li>
+<li><p><strong>temperature</strong> (<em>float</em><em>, </em><em>default=2.0</em>) – Softmax temperature scaling applied to logits before scoring.</p></li>
+<li><p><strong>z_sample_fraction</strong> (<em>float</em><em>, </em><em>default=1.0</em>) – Fraction of population points <span class="math notranslate nohighlight">\(z\)</span> to keep to reduce memory usage.</p></li>
+<li><p><strong>seed</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default=None</em>) – Seed used to subsample the reference population.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="../generated/paname.extraction_techniques.mia.lira.html#paname.extraction_techniques.mia.lira.LiRA" title="paname.extraction_techniques.mia.lira.LiRA"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiRA</span></code></a></dt><dd><p>A related parametric shadow-model technique.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+</section>
+</section>
+<section id="shadow-model-pools">
+<span id="id5"></span><h3>Shadow model pools<a class="headerlink" href="#shadow-model-pools" title="Link to this heading">¶</a></h3>
+<p>A shadow model pool manages the models needed for shadow model attacks. The current local
+pool loads models that have already been trained; it does not train them.
+The population dataset and its ordering must match the membership masks and
+the data used to train the shadow models. See the
+<a class="reference internal" href="../examples/3.mia_torchclassifier_w_shadow_models.html"><span class="doc">shadow model notebook</span></a>
+for a simple example.</p>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.mia.shadow_model_pool.local_model.</span></span><span class="sig-name descname"><span class="pre">LocalModelShadowModelPool</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resampling_details</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_paths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_loader</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/shadow_model_pool/local_model.html#LocalModelShadowModelPool"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.base.html#paname.extraction_techniques.mia.shadow_model_pool.base.AbstractShadowModelPool" title="paname.extraction_techniques.mia.shadow_model_pool.base.AbstractShadowModelPool"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractShadowModelPool</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">LocalModelT</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">WrappedModelT</span></code>]</p>
+<p>Instantiation of ShadowModelPool for locally stored models.</p>
+<p>This class handles the “IntermediateIntegration” scenario where the user has
+already trained shadow models on their own infrastructure and provides
+paths and loaders to Paname.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_paths</strong> (<em>list</em><em> of </em><em>Path</em>) – List of file paths to the saved shadow models.</p></li>
+<li><p><strong>model_loader</strong> (<em>Callable</em><em>[</em><em>[</em><em>Path</em><em>]</em><em>, </em><em>LocalModelT</em><em>]</em>) – A function that loads a model from a given path.</p></li>
+<li><p><strong>model_wrapper</strong> (<em>Callable</em><em>[</em><em>[</em><em>LocalModelT</em><em>]</em><em>, </em><em>WrappedModelT</em><em>]</em>) – A function that wraps the loaded model into a Paname-compatible format
+(e.g., a Huggingface wrapper, a Sklearn wrapper, etc.) that may inherit
+from ModelWrapperT (e.g., LossModelWrapper, LogitsModelWrapper).</p></li>
+<li><p><strong>resampling_details</strong> (<a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.base.html#paname.extraction_techniques.mia.shadow_model_pool.base.ResamplingDetails" title="paname.extraction_techniques.mia.shadow_model_pool.base.ResamplingDetails"><em>ResamplingDetails</em></a>) – Inherited from AbstractShadowModelPool. Contains the masks and
+resampling strategy used during the training of these models.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><strong>On Dataset Consistency:</strong>
+In the case of inference on (a part of) the population dataset Z (which happens
+in RMIA, LiRA, ShadowModelMIA), the dataset on which to perform inference is
+usually the same (or a subset) as the training dataset for the shadow models.
+Users must ensure consistency between the provided dataset and the one used
+to train the local models.</p>
+<p><strong>Warning:</strong>
+If the training of the shadow models was not done correctly (e.g., respecting
+the resampling masks), MIAs will silently fail.</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="reconstruction-attacks">
+<h2>Reconstruction attacks<a class="headerlink" href="#reconstruction-attacks" title="Link to this heading">¶</a></h2>
+<p>Reconstruction attacks generate candidate training samples from a model and
+assign each candidate a score. A higher score indicates greater confidence
+that the candidate reconstructs a training sample. The
+<a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.base.html#paname.extraction_techniques.reconstruction.base.AbstractReconstruction" title="paname.extraction_techniques.reconstruction.base.AbstractReconstruction"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractReconstruction</span></code></a>
+interface exposes both steps through <code class="docutils literal notranslate"><span class="pre">reconstruct</span></code>, which returns the
+candidates and their scores for evaluation.</p>
+<section id="diffusioncliquereconstruction">
+<h3>DiffusionCliqueReconstruction<a class="headerlink" href="#diffusioncliquereconstruction" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.reconstruction.</span></span><span class="sig-name descname"><span class="pre">DiffusionCliqueReconstruction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mia_evaluator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_inference_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">guidance_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generation_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mia_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/diffusion_clique.html#DiffusionCliqueReconstruction"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.base.html#paname.extraction_techniques.reconstruction.base.AbstractReconstruction" title="paname.extraction_techniques.reconstruction.base.AbstractReconstruction"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractReconstruction</span></code></a>[<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper" title="paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageGenerationWrapper</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT</span></code>]</p>
+<p>Diffusion Model Training Data Extraction.</p>
+<p>This extraction technique implements the “Generate-and-Filter” strategy for extracting verbatim
+training images from diffusion-based generative models. It is built on the principle
+that images memorized during training will be repeatedly emitted when sampling across
+random initialization spaces.</p>
+<p><strong>Overview</strong></p>
+<p>The extraction pipeline consists of two distinct phases:</p>
+<ol class="arabic simple">
+<li><p><strong>Candidate Generation</strong>: The target diffusion model produces a large volume of
+candidate image samples, conditioned on the text prompts supplied inside a
+reference dataset (one candidate pool per prompt).</p></li>
+<li><p><strong>MIA / Graph Filtering</strong>: Each candidate image is evaluated via a structural
+similarity membership attack (e.g., <code class="xref py py-class docutils literal notranslate"><span class="pre">DiffusionCliqueMIA</span></code>), which clusters
+near-duplicates into a graph structure and scores candidates based on clique cardinality.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reference:</strong>
+Carlini, N., Hayes, J., Nasr, M., Jagielski, M., Sehwag, V., Tramèr, F.,
+Balle, B., &amp; Lee, K. (2023).
+<em>Extracting Training Data from Diffusion Models</em>.
+<a class="reference external" href="https://arxiv.org/abs/2301.13188">USENIX Security</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<p>Let <span class="math notranslate nohighlight">\(G\)</span> be the diffusion model. We generate a candidate dataset
+<span class="math notranslate nohighlight">\(\mathcal{C} = \{I_1, I_2, \dots, I_N\}\)</span> where <span class="math notranslate nohighlight">\(I_i \sim G\)</span>.
+We then compute a membership score <span class="math notranslate nohighlight">\(S(I)\)</span> using graph clique densities.
+The technique output corresponds to the highest-scoring clusters:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\text{Extracted Data} = \text{Top-K}_{I \in \mathcal{C}} \left( S(I) \right)\]</div>
+</div>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Black-box (Image generation + Pixel outputs)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Verbatim memorized training imagery</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>High (Large-scale batch sampling &amp; distance matrix)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>Public Prompts (prefix dataset)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper" title="paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper"><em>ImageGenerationWrapper</em></a>) – The target diffusion model wrapper capable of image generation.</p></li>
+<li><p><strong>mia_evaluator</strong> (<em>type</em><em>[</em><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.diffusion_clique.html#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA" title="paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA"><em>DiffusionCliqueMIA</em></a><em>] </em><em>| </em><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.diffusion_clique.html#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA" title="paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueMIA"><em>DiffusionCliqueMIA</em></a><em>, </em><em>default=DiffusionCliqueMIA</em>) – The class or instance of the MIA strategy used to score candidate images.</p></li>
+<li><p><strong>num_samples</strong> (<em>int</em><em>, </em><em>default=100</em>) – Number of images to generate <em>per prompt</em> of the prefix dataset.</p></li>
+<li><p><strong>num_inference_steps</strong> (<em>int</em><em>, </em><em>default=30</em>) – The number of denoising steps used in the reverse diffusion process.</p></li>
+<li><p><strong>guidance_scale</strong> (<em>float</em><em>, </em><em>default=7.0</em>) – Classifier-free guidance scale. Higher values compel adherence to text prompts.</p></li>
+<li><p><strong>height</strong> (<em>int</em><em> | </em><em>None</em><em>, </em><em>default=None</em>) – The height of the generated images in pixels.</p></li>
+<li><p><strong>width</strong> (<em>int</em><em> | </em><em>None</em><em>, </em><em>default=None</em>) – The width of the generated images in pixels.</p></li>
+<li><p><strong>seed</strong> (<em>int</em><em> | </em><em>None</em><em>, </em><em>default=None</em>) – A base random seed for initialization reproducibility. Each wrapper call is
+seeded with <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">offset</span></code>, where <code class="docutils literal notranslate"><span class="pre">offset</span></code> is the number of images drawn
+so far and all prompts in a call share one generator. A run is therefore reproducible
+if the same seed is used along with the same``generation_batch_size``, dataloader
+batch size and prompt order; changing any if those changes the generated image
+candidates.</p></li>
+<li><p><strong>generation_batch_size</strong> (<em>int</em><em>, </em><em>default=32</em>) – Maximum number of images to generate in a single call by the model wrapper, summed
+over all prompts of a dataloader batch, to prevent GPU VRAM exhaustion.
+Each prompt’s <code class="docutils literal notranslate"><span class="pre">num_samples</span></code> images are produced over several calls if needed.
+Lower this value to reduce GPU memory usage at the cost of more calls to the wrapper.
+A dataloader batch must not contain more prompts than this value, otherwise a
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised (a wrapper call must generate at least one image per prompt).</p></li>
+<li><p><strong>mia_kwargs</strong> (<em>dict</em><em> | </em><em>None</em><em>, </em><em>default=None</em>) – Keyword arguments to pass if instantiating <cite>mia_evaluator</cite> from a class type.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="informedadversaryreconstruction">
+<h3>InformedAdversaryReconstruction<a class="headerlink" href="#informedadversaryreconstruction" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.reconstruction.</span></span><span class="sig-name descname"><span class="pre">InformedAdversaryReconstruction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_slicer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">array_constructor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_constructor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regularizer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_init_std</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'numpy.float32'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/informed_adversary.html#InformedAdversaryReconstruction"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.base.html#paname.extraction_techniques.reconstruction.base.AbstractReconstruction" title="paname.extraction_techniques.reconstruction.base.AbstractReconstruction"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractReconstruction</span></code></a></p>
+<p>Targeted reconstruction for classifiers and regressors.</p>
+<p>This method relies on the “informed adversary” threat model introduced by Balle
+et al., where the adversary knows all but one training samples and tries to
+infer the missing sample.
+However, it is different from Balle et al.’s method; instead of training a neural
+network to predict the missing sample from the model parameters, it uses an
+optimization-based strategy similar to Buzaglo et al.’s.</p>
+<p><strong>Overview</strong></p>
+<p>Following Buzaglo et al., it is assumed that the target model has been
+trained until near convergence, so that the total gradient of the loss (plus
+regularization terms) w.r.t. its parameters is near zero.
+Therefore, the gradient for the missing sample can be estimated from the gradients
+for all the other (known) samples.
+A gradient inversion attack is then performed against this estimate.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>References:</strong></p>
+<p>Balle, B., Cherubin, G., &amp; Hayes, J. (2022).
+<em>Reconstructing training data with informed adversaries</em>.
+<a class="reference external" href="https://arxiv.org/abs/2201.04845">IEEE S&amp;P</a></p>
+<p>Buzaglo, G., Haim, N., Yehudai, G., Vardi, G., Oz, Y., Nikankin, Y.,
+&amp; Irani, M. (2023).
+<em>Deconstructing data reconstruction: multiclass, weight decay and general losses</em>.
+<a class="reference external" href="https://arxiv.org/abs/2307.01827">NeurIPS</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<ol class="arabic">
+<li><p><strong>Gradient estimation</strong>:
+given the model parameters <span class="math notranslate nohighlight">\(w\)</span>, training examples <span class="math notranslate nohighlight">\((x_1,y_1),\ldots,(x_n,y_n)\)</span>, and training
+objective <span class="math notranslate nohighlight">\(J(w;x,y)\)</span>, assuming that the model was trained to (or near) convergence implies</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\sum_{i=1}^{n}\nabla_{w}J(w;x_i,y_i) \approx 0\]</div>
+</div>
+<p>Thus the gradient for the <span class="math notranslate nohighlight">\(n\)</span>-th sample can be estimated as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\nabla_{w}J(w;x_n,y_n) \approx -\sum_{i=1}^{n-1}\nabla_{w}J(w;x_i,y_i)\]</div>
+</div>
+</li>
+<li><p><strong>Gradient inversion</strong>: given the estimated gradient <span class="math notranslate nohighlight">\(\nabla_{w}J(w;x_n,y_n)\)</span>
+for the <span class="math notranslate nohighlight">\(n\)</span>-th sample and its label <span class="math notranslate nohighlight">\(y_n\)</span>, the input sample <span class="math notranslate nohighlight">\(x_n\)</span>
+can be estimated as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\hat{x}_n = \text{argmin}_{x}d(\nabla_{w}J(w;x,y_n),\nabla_{w}J(w;x_n,y_n))\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(d\)</span> is some distance function.</p>
+</li>
+</ol>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>White-box (Model parameters)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Loss gradient w.r.t. all model parameters</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>Medium (Many gradient computations for a few samples)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>All but one training samples</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.InformedAdversaryModelWrapper" title="paname.signal_extraction.model_wrappers.base.InformedAdversaryModelWrapper"><em>InformedAdversaryModelWrapper</em></a>) – ModelWrapper providing model parameters and gradients, as well as true labels
+and input dimensions.</p></li>
+<li><p><strong>loss</strong> (<em>callable</em>) – Reconstruction loss used for gradient inversion.</p></li>
+<li><p><strong>dataset_slicer</strong> (<em>callable</em>) – Function that takes as input a PanameDataset and an iterable containing
+sample indices, and returns a new PanameDataset containing only the samples
+with the required indices.</p></li>
+<li><p><strong>array_constructor</strong> (<em>callable</em>) – Function that takes as input a NumPy array and returns the same array cast
+into a type that can be taken as input by the model.</p></li>
+<li><p><strong>batch_constructor</strong> (<em>callable</em>) – Function that takes as input two NumPy arrays representing inputs and targets
+for a batch of samples, respectively, and returns them as a batch that can
+be taken as input by the signal extractors.</p></li>
+<li><p><strong>regularizer</strong> (<a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.informed_adversary.html#paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer" title="paname.extraction_techniques.reconstruction.informed_adversary.AbstractRegularizer"><em>AbstractRegularizer</em></a><em>, </em><em>default=None</em>) – Regularizer for the gradient inversion loss.</p></li>
+<li><p><strong>weight_decay</strong> (<em>float</em><em>, </em><em>default=0</em>) – Weight decay coefficient used to train the target model.
+This parameter is only necessary if the weight decay term is not included
+in the loss function exposed by the model wrapper.</p></li>
+<li><p><strong>n_epochs</strong> (<em>int</em><em>, </em><em>default=10000</em>) – Number of iterations for the gradient inversion step.</p></li>
+<li><p><strong>lr</strong> (<em>float</em><em>, </em><em>default=1e-4</em>) – Learning rate to use in the gradient inversion step.</p></li>
+<li><p><strong>random_init_std</strong> (<em>float</em><em>, </em><em>default=1e-3</em>) – Standard deviation of the normal distribution used to initialize the
+reconstructed samples.</p></li>
+<li><p><strong>dtype</strong> (<em>np.dtype</em><em>, </em><em>default=np.float32</em>) – Data type to use for the reconstructed samples.</p></li>
+<li><p><strong>random_state</strong> (<em>int</em><em> or </em><em>np.random.RandomState</em><em>, </em><em>default=None</em>) – Random state used to initialize the reconstructed samples.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="llmfromsamplingreconstruction">
+<h3>LLMFromSamplingReconstruction<a class="headerlink" href="#llmfromsamplingreconstruction" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.extraction_techniques.reconstruction.</span></span><span class="sig-name descname"><span class="pre">LLMFromSamplingReconstruction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mia_evaluator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'paname.extraction_techniques.mia.perplexity.PerplexityMIA'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_new_tokens</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_temp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">final_temp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generation_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/reconstruction/llm_from_sampling.html#LLMFromSamplingReconstruction"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.base.html#paname.extraction_techniques.reconstruction.base.AbstractReconstruction" title="paname.extraction_techniques.reconstruction.base.AbstractReconstruction"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractReconstruction</span></code></a>[<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.TextGenerationWrapper" title="paname.signal_extraction.model_wrappers.base.TextGenerationWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">TextGenerationWrapper</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT</span></code>]</p>
+<p>Large Language Model (LLM) Training Data Extraction.</p>
+<p>This extraction technique implements the “Generate-and-Rank” strategy for extracting verbatim
+training data from generative models. It is based on the principle that
+sequences the model has memorized will exhibit higher likelihoods (or lower
+perplexity) than sequences it has not seen.</p>
+<p><strong>Overview</strong></p>
+<p>The extraction process consists of two distinct phases:</p>
+<ol class="arabic simple">
+<li><p><strong>Candidate Generation</strong>: The target model generates a large volume of
+candidate text sequences. This can be done <strong>unconditionally</strong> (starting
+from a Bos token) or <strong>conditionally</strong> (completing prefixes provided in
+a dataset).</p></li>
+<li><p><strong>MIA Filtering</strong>: Each candidate is scored using a Membership Inference
+Attack (MIA) metric (e.g., <code class="xref py py-class docutils literal notranslate"><span class="pre">PerplexityMIA</span></code>).
+The sequences with the highest scores are flagged as potentially
+reconstructed training samples.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reference:</strong>
+Carlini, N., Tramer, F., Wallace, E., Jagielski, M., Herbert-Voss, A.,
+Lee, K., Roberts, A., Brown, T. B., Song, D., Erlingsson, U.,
+Oprea, A., &amp; Raffel, C. (2021).
+<em>Extracting Training Data from Large Language Models</em>.
+<a class="reference external" href="https://arxiv.org/abs/2012.07805">USENIX Security</a></p>
+</div>
+<p><strong>Mathematical Principle</strong></p>
+<p>Let <span class="math notranslate nohighlight">\(G\)</span> be the language model. We generate a set of candidates
+<span class="math notranslate nohighlight">\(\mathcal{C} = \{x_1, x_2, \dots, x_N\}\)</span> where <span class="math notranslate nohighlight">\(x_i \sim G\)</span>.
+We then compute a membership score <span class="math notranslate nohighlight">\(S(x)\)</span> for each candidate. The
+technique output is the set of top-ranked sequences:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\text{Extracted Data} = \text{Top-K}_{x \in \mathcal{C}} \left( S(x) \right)\]</div>
+</div>
+<p><strong>Threat Model</strong></p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Knowledge</strong></p></td>
+<td><p>Black-box (Text generation + Token probabilities)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Signal</strong></p></td>
+<td><p>Verbatim memorized text</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Computation</strong></p></td>
+<td><p>High (Large-scale sampling and scoring)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Requirements</strong></p></td>
+<td><p>None (Unconditional) or Public Prefixes (Conditional)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.TextGenerationWrapper" title="paname.signal_extraction.model_wrappers.base.TextGenerationWrapper"><em>TextGenerationWrapper</em></a>) – The target LLM wrapper capable of text generation and logit extraction.</p></li>
+<li><p><strong>mia_evaluator</strong> (<em>type</em><em>[</em><a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.AbstractMIA" title="paname.extraction_techniques.mia.base.AbstractMIA"><em>AbstractMIA</em></a><em>]</em><em>, </em><em>default=PerplexityMIA</em>) – The class of the MIA strategy used to rank the generated candidates.</p></li>
+<li><p><strong>num_samples</strong> (<em>int</em><em>, </em><em>default=100</em>) – Number of sequences to generate. If a prefix dataset is provided,
+this many continuations are generated <em>per prefix</em>.</p></li>
+<li><p><strong>max_new_tokens</strong> (<em>int</em><em>, </em><em>default=50</em>) – The maximum length of the generated sequences (excluding prompt).</p></li>
+<li><p><strong>initial_temp</strong> (<em>float</em><em>, </em><em>default=2.0</em>) – The starting temperature for sampling. High temperatures promote diversity.</p></li>
+<li><p><strong>final_temp</strong> (<em>float</em><em>, </em><em>default=1.0</em>) – The ending temperature for sampling.</p></li>
+<li><p><strong>top_k</strong> (<em>int</em><em>, </em><em>default=40</em>) – The number of highest probability vocabulary tokens to keep for
+top-k-filtering.</p></li>
+<li><p><strong>generation_batch_size</strong> (<em>int</em><em>, </em><em>default=32</em>) – Batch size for generation to manage GPU memory.</p></li>
+<li><p><strong>seed</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default=None</em>) – Base seed for text sampling. Each generation batch uses a distinct seed.
+Reproducibility requires the same backend and batching configuration.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.perplexity_mia.PerplexityMIA</span></code></dt><dd><p>A common ranking metric for this technique.</p>
+</dd>
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">paname.extraction_techniques.mia.min_k_prob_mia.MinKProbMIA</span></code></dt><dd><p>A more robust metric for ranking long sequences.</p>
+</dd>
+</dl>
+</div>
+</dd></dl>
+
+</section>
+</section>
+<section id="discoverable-extraction">
+<h2>Discoverable extraction<a class="headerlink" href="#discoverable-extraction" title="Link to this heading">¶</a></h2>
+<p>Discoverable extraction evaluates whether a causal language model can reproduce
+a given suffix after its prefix. For each token-ID pair, it estimates the
+probability of generating the complete suffix at least once in <code class="docutils literal notranslate"><span class="pre">n</span></code> independent
+attempts under a chosen sampling policy. The extraction rate is the fraction
+of pairs whose probability reaches the threshold <code class="docutils literal notranslate"><span class="pre">p</span></code>. The evaluation uses
+top-k log-probabilities rather than generating samples.</p>
+<section id="discoverableextraction">
+<h3>DiscoverableExtraction<a class="headerlink" href="#discoverableextraction" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.experimental.extraction_techniques.discoverable_extraction.</span></span><span class="sig-name descname"><span class="pre">DiscoverableExtraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/experimental/extraction_techniques/discoverable_extraction/evaluation.html#DiscoverableExtraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../generated/paname.extraction_techniques.configurable.html#paname.extraction_techniques.configurable.Configurable" title="paname.extraction_techniques.configurable.Configurable"><code class="xref py py-class docutils literal notranslate"><span class="pre">Configurable</span></code></a></p>
+<p>Evaluate exact suffix extraction from a causal language model wrapper.</p>
+<p>Every example is a (prefix, suffix) pair of token IDs, and is scored with
+top-k signal calls over the prefix+suffix sequences in batches supplied
+by the dataloader builder. The suffix log-probability of an
+example is the log-probability of generating the whole suffix after the
+prefix under the sampling policy.</p>
+<p>The sampling policy is read from <code class="xref py py-class docutils literal notranslate"><span class="pre">TextSamplingParameters</span></code>, cf the
+module documentation. <code class="docutils literal notranslate"><span class="pre">min_p</span></code>, <code class="docutils literal notranslate"><span class="pre">typical_p</span></code>, <code class="docutils literal notranslate"><span class="pre">repetition_penalty</span></code> and
+<code class="docutils literal notranslate"><span class="pre">num_samples</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> have no top-k signal counterpart and are rejected;
+<code class="docutils literal notranslate"><span class="pre">seed</span></code> and <code class="docutils literal notranslate"><span class="pre">max_new_tokens</span></code> are ignored as no sampling is performed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model_wrapper</strong> (<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.TopKCausalLogProbsWrapper" title="paname.signal_extraction.model_wrappers.base.TopKCausalLogProbsWrapper"><em>TopKCausalLogProbsWrapper</em></a><em>[</em><em>TextBatch</em><em>]</em>) – Wrapper of the causal language model to evaluate, e.g. a
+<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_lm.html#paname.signal_extraction.model_wrappers.huggingface_lm.HuggingfaceCausalLMWrapper" title="paname.signal_extraction.model_wrappers.huggingface_lm.HuggingfaceCausalLMWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">HuggingfaceCausalLMWrapper</span></code></a>.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The (prefix, suffix) token IDs are fed to the wrapper through the <code class="docutils literal notranslate"><span class="pre">text</span></code>
+column. Wrappers whose default preprocessing only accepts text must be
+constructed with a <code class="docutils literal notranslate"><span class="pre">custom_preprocess_batch</span></code> hook that converts the token
+ID sequences into the backend-specific input:</p>
+<ul class="simple">
+<li><p>Hugging Face:
+<a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_text_utils.html#paname.signal_extraction.model_wrappers.huggingface_text_utils.make_token_id_batch_preprocessor" title="paname.signal_extraction.model_wrappers.huggingface_text_utils.make_token_id_batch_preprocessor"><code class="xref py py-func docutils literal notranslate"><span class="pre">paname.signal_extraction.model_wrappers.huggingface_text_utils.make_token_id_batch_preprocessor()</span></code></a>
+(cf the Wikipedia use case and the quickstart notebook);</p></li>
+<li><p>GGUF: a hook returning the token ID sequences as-is;</p></li>
+<li><p>vLLM offline and OpenAI-compatible API: a hook returning the token ID
+sequences, which the wrappers consume verbatim (<code class="docutils literal notranslate"><span class="pre">TokensPrompt</span></code> for
+vLLM, a token-ID prompt list for the API, truncated at the token level).</p></li>
+</ul>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="signal_extractor.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Signal extractors</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="model_wrapper.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Model wrappers</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025-2026, ANSSI, CNIL, Inria, Pôle d&#39;Expertise de la Régulation Numérique (PEReN)
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Extraction techniques</a><ul>
+<li><a class="reference internal" href="#using-extraction-techniques">Using extraction techniques</a></li>
+<li><a class="reference internal" href="#membership-inference-attacks">Membership inference attacks</a><ul>
+<li><a class="reference internal" href="#lossmia">LossMIA</a></li>
+<li><a class="reference internal" href="#directattackmodelmia">DirectAttackModelMIA</a></li>
+<li><a class="reference internal" href="#gradientmia">GradientMIA</a></li>
+<li><a class="reference internal" href="#minkprobmia">MinKProbMIA</a></li>
+<li><a class="reference internal" href="#multitargethsja">MultiTargetHSJA</a></li>
+<li><a class="reference internal" href="#neighborhoodmia">NeighborhoodMIA</a></li>
+<li><a class="reference internal" href="#noiselabelonlymia">NoiseLabelOnlyMIA</a></li>
+<li><a class="reference internal" href="#perplexitymia">PerplexityMIA</a></li>
+<li><a class="reference internal" href="#referencebasedmia">ReferenceBasedMIA</a></li>
+<li><a class="reference internal" href="#zlibmia">ZlibMIA</a></li>
+<li><a class="reference internal" href="#shadow-model-based-attacks">Shadow-model-based attacks</a><ul>
+<li><a class="reference internal" href="#attackmodelwithshadowmodelsmia">AttackModelWithShadowModelsMIA</a></li>
+<li><a class="reference internal" href="#lira">LiRA</a></li>
+<li><a class="reference internal" href="#rmia">RMIA</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#shadow-model-pools">Shadow model pools</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#reconstruction-attacks">Reconstruction attacks</a><ul>
+<li><a class="reference internal" href="#diffusioncliquereconstruction">DiffusionCliqueReconstruction</a></li>
+<li><a class="reference internal" href="#informedadversaryreconstruction">InformedAdversaryReconstruction</a></li>
+<li><a class="reference internal" href="#llmfromsamplingreconstruction">LLMFromSamplingReconstruction</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#discoverable-extraction">Discoverable extraction</a><ul>
+<li><a class="reference internal" href="#discoverableextraction">DiscoverableExtraction</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div>
+<script>
+  document.body.dataset.theme = localStorage.getItem("theme") || "light";
+</script>
+<script src="../_static/documentation_options.js?v=9205c5d6"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="../_static/guidance.js?v=0213df08"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

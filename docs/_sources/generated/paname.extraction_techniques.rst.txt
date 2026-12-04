@@ -17,6 +17,5 @@ paname.extraction\_techniques
    :recursive:
 
    configurable
-   discoverable_extraction
    mia
    reconstruction

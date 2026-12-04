@@ -1,17 +1,19 @@
+
 <!doctype html>
 <html class="no-js" lang="en" data-content_root="./">
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="API reference" href="api.html"><link rel="prev" title="Theory" href="theory.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="API reference" href="api.html"><link rel="prev" title="Reproducibility" href="reproducibility.html">
         <link rel="prefetch" href="_static/paname-logo-light.svg" as="image">
         <link rel="prefetch" href="_static/paname-logo-dark.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>Adding a new attack - Paname 0.0.1-dev1 documentation</title>
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>Adding a new extraction technique - PANAME 0.1.0rc0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/paname.css?v=bff8bb63" />
     
     
 
@@ -20,20 +22,78 @@
   body {
     --color-code-background: #f2f2f2;
   --color-code-foreground: #1e1e1e;
-  --color-brand-primary: #0055ff;
-  --color-brand-content: #0055ff;
+  --color-brand-primary: #7F47DD;
+  --color-brand-secondary: #667E06;
+  --color-brand-content: #7F47DD;
+  --color-link: #512F8D;
+  --color-link--hover: #667E06;
+  --color-link--visited: #512F8D;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #7F47DD;
+  --color-sidebar-caption-text: #667E06;
+  --color-toc-title-text: #667E06;
+  --color-toc-item-text--hover: #667E06;
+  --color-toc-item: #512F8D;
+  --color-api-name: #7F47DD;
+  --color-sidebar-link-item: #512F8D;
+  --color-topic-title: #7F47DD;
+  --color-topic-title-background: color-mix(in srgb, #7F47DD 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
   
   }
   @media not print {
     body[data-theme="dark"] {
       --color-code-background: #202020;
   --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
   
     }
     @media (prefers-color-scheme: dark) {
       body:not([data-theme="light"]) {
         --color-code-background: #202020;
   --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
   
       }
     }
@@ -41,6 +101,8 @@
 </style></head>
   <body>
     
+
+
     <script>
       document.body.dataset.theme = localStorage.getItem("theme") || "auto";
     </script>
@@ -165,10 +227,16 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Paname 0.0.1-dev1 documentation</div></a>
+      <a href="index.html"><div class="brand">PANAME 0.1.0rc0 documentation</div></a>
     </div>
     <div class="header-right">
-      <div class="theme-toggle-container theme-toggle-header">
+      <div class="github-link-container">
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-header">
         <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
           <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
           <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
@@ -198,27 +266,69 @@
 </form>
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
-<ul class="current">
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="find_your_start.html">Find your starting point</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="objects/data.html">Dataset &amp; Dataloader</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/model_wrapper.html">Model wrappers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/extraction_techniques.html">Extraction techniques</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/signal_extractor.html">Signal extractors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/reporting.html">Reporting</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="examples/index.html">Step-by-step examples</a><input aria-label="Toggle navigation of Step-by-step examples" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples/1.mia_getting_started.html">Getting started with MIAs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/2.mia_CLM_w_precomputed_workflow.html">Running LLM MIAs on an overfitted GPT-2 model with a reference signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/2bis.mia_w_various_CLM_wrappers.html">LLM MIAs – Same extraction technique, Different Back‑ends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/3.mia_torchclassifier_w_shadow_models.html">Minimal shadow model MIA on torch classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/4.mia_w_custom_wrapper.html">Building a Custom Wrapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/5.mia_evaluation_dataset_best_practices.html">Best practices for building an MIA evaluation dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/6.mia_w_label_only_hopskip.html">Label-only membership inference with HopSkipJump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/7.reconstruction_diffusion_carlini2023.html">Extracting training data from a diffusion model (Carlini et al. 2023)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/8.discoverable_extraction.html">Discoverable extraction curves for a local Hugging Face model</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Advanced topics</span></p>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="logging.html">Logging and failure diagnostics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reproducibility.html">Reproducibility</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Adding a new attack</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Adding a new extraction technique</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="api.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="generated/paname.html">paname</a><input aria-label="Toggle navigation of paname" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l3"><a class="reference internal" href="generated/paname.config.html">paname.config</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.extraction_techniques.html">paname.extraction_techniques</a><input aria-label="Toggle navigation of paname.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l4"><a class="reference internal" href="generated/paname.extraction_techniques.configurable.html">paname.extraction_techniques.configurable</a></li>
-<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.extraction_techniques.discoverable_extraction.html">paname.extraction_techniques.discoverable_extraction</a><input aria-label="Toggle navigation of paname.extraction_techniques.discoverable_extraction" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.discoverable_extraction.evaluation.html">paname.extraction_techniques.discoverable_extraction.evaluation</a></li>
-<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.discoverable_extraction.metrics.html">paname.extraction_techniques.discoverable_extraction.metrics</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="generated/paname.html">paname</a><input aria-label="Toggle navigation of paname" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.cli.html">paname.cli</a><input aria-label="Toggle navigation of paname.cli" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.cli.mia.html">paname.cli.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.cli.reconstruction.html">paname.cli.reconstruction</a></li>
 </ul>
 </li>
-<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.extraction_techniques.mia.html">paname.extraction_techniques.mia</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="generated/paname.config.html">paname.config</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.experimental.html">paname.experimental</a><input aria-label="Toggle navigation of paname.experimental" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.experimental.cli.html">paname.experimental.cli</a><input aria-label="Toggle navigation of paname.experimental.cli" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.experimental.cli.discoverable_extraction.html">paname.experimental.cli.discoverable_extraction</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.experimental.extraction_techniques.html">paname.experimental.extraction_techniques</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="generated/paname.experimental.extraction_techniques.discoverable_extraction.html">paname.experimental.extraction_techniques.discoverable_extraction</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques.discoverable_extraction" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="generated/paname.experimental.extraction_techniques.discoverable_extraction.evaluation.html">paname.experimental.extraction_techniques.discoverable_extraction.evaluation</a></li>
+<li class="toctree-l6"><a class="reference internal" href="generated/paname.experimental.extraction_techniques.discoverable_extraction.metrics.html">paname.experimental.extraction_techniques.discoverable_extraction.metrics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.extraction_techniques.html">paname.extraction_techniques</a><input aria-label="Toggle navigation of paname.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.extraction_techniques.configurable.html">paname.extraction_techniques.configurable</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.extraction_techniques.mia.html">paname.extraction_techniques.mia</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.attack_model.html">paname.extraction_techniques.mia.attack_model</a></li>
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.base.html">paname.extraction_techniques.mia.base</a></li>
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.gradient.html">paname.extraction_techniques.mia.gradient</a></li>
@@ -232,7 +342,7 @@
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.perplexity.html">paname.extraction_techniques.mia.perplexity</a></li>
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.reference_based.html">paname.extraction_techniques.mia.reference_based</a></li>
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.rmia.html">paname.extraction_techniques.mia.rmia</a></li>
-<li class="toctree-l5 has-children"><a class="reference internal" href="generated/paname.extraction_techniques.mia.shadow_model_pool.html">paname.extraction_techniques.mia.shadow_model_pool</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia.shadow_model_pool" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="generated/paname.extraction_techniques.mia.shadow_model_pool.html">paname.extraction_techniques.mia.shadow_model_pool</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia.shadow_model_pool" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l6"><a class="reference internal" href="generated/paname.extraction_techniques.mia.shadow_model_pool.base.html">paname.extraction_techniques.mia.shadow_model_pool.base</a></li>
 <li class="toctree-l6"><a class="reference internal" href="generated/paname.extraction_techniques.mia.shadow_model_pool.local_model.html">paname.extraction_techniques.mia.shadow_model_pool.local_model</a></li>
 </ul>
@@ -240,7 +350,7 @@
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.zlib.html">paname.extraction_techniques.mia.zlib</a></li>
 </ul>
 </li>
-<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.extraction_techniques.reconstruction.html">paname.extraction_techniques.reconstruction</a><input aria-label="Toggle navigation of paname.extraction_techniques.reconstruction" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.extraction_techniques.reconstruction.html">paname.extraction_techniques.reconstruction</a><input aria-label="Toggle navigation of paname.extraction_techniques.reconstruction" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.reconstruction.base.html">paname.extraction_techniques.reconstruction.base</a></li>
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.reconstruction.diffusion_clique.html">paname.extraction_techniques.reconstruction.diffusion_clique</a></li>
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.reconstruction.informed_adversary.html">paname.extraction_techniques.reconstruction.informed_adversary</a></li>
@@ -250,14 +360,14 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.io.html">paname.io</a><input aria-label="Toggle navigation of paname.io" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.io.html">paname.io</a><input aria-label="Toggle navigation of paname.io" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.io.dataset.html">paname.io.dataset</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.io.huggingface.html">paname.io.huggingface</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.io.sklearn.html">paname.io.sklearn</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.io.torch.html">paname.io.torch</a></li>
 </ul>
 </li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.metrics.html">paname.metrics</a><input aria-label="Toggle navigation of paname.metrics" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.metrics.html">paname.metrics</a><input aria-label="Toggle navigation of paname.metrics" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.metrics.base.html">paname.metrics.base</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.metrics.metrics.html">paname.metrics.metrics</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.metrics.mia.html">paname.metrics.mia</a></li>
@@ -265,27 +375,21 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="generated/paname.mia_runner.html">paname.mia_runner</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.perturbators.html">paname.perturbators</a><input aria-label="Toggle navigation of paname.perturbators" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.perturbators.html">paname.perturbators</a><input aria-label="Toggle navigation of paname.perturbators" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.perturbators.base.html">paname.perturbators.base</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.perturbators.gaussian.html">paname.perturbators.gaussian</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.perturbators.hsja.html">paname.perturbators.hsja</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.perturbators.text_neighbors.html">paname.perturbators.text_neighbors</a></li>
 </ul>
 </li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.reporting.html">paname.reporting</a><input aria-label="Toggle navigation of paname.reporting" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.reporting.html">paname.reporting</a><input aria-label="Toggle navigation of paname.reporting" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.reporting.lang.html">paname.reporting.lang</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.reporting.report.html">paname.reporting.report</a></li>
 </ul>
 </li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.scripts.html">paname.scripts</a><input aria-label="Toggle navigation of paname.scripts" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l4"><a class="reference internal" href="generated/paname.scripts.discoverable_extraction.html">paname.scripts.discoverable_extraction</a></li>
-<li class="toctree-l4"><a class="reference internal" href="generated/paname.scripts.mia.html">paname.scripts.mia</a></li>
-<li class="toctree-l4"><a class="reference internal" href="generated/paname.scripts.reconstruction.html">paname.scripts.reconstruction</a></li>
-</ul>
-</li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.signal_extraction.html">paname.signal_extraction</a><input aria-label="Toggle navigation of paname.signal_extraction" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.signal_extraction.html">paname.signal_extraction</a><input aria-label="Toggle navigation of paname.signal_extraction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.signal_extraction.extractors.html">paname.signal_extraction.extractors</a></li>
-<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.html">paname.signal_extraction.model_wrappers</a><input aria-label="Toggle navigation of paname.signal_extraction.model_wrappers" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.html">paname.signal_extraction.model_wrappers</a><input aria-label="Toggle navigation of paname.signal_extraction.model_wrappers" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.base.html">paname.signal_extraction.model_wrappers.base</a></li>
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.gguf_lm.html">paname.signal_extraction.model_wrappers.gguf_lm</a></li>
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.huggingface_base.html">paname.signal_extraction.model_wrappers.huggingface_base</a></li>
@@ -302,7 +406,7 @@
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.vllm_offline_lm.html">paname.signal_extraction.model_wrappers.vllm_offline_lm</a></li>
 </ul>
 </li>
-<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.signal_extraction.utils.html">paname.signal_extraction.utils</a><input aria-label="Toggle navigation of paname.signal_extraction.utils" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.signal_extraction.utils.html">paname.signal_extraction.utils</a><input aria-label="Toggle navigation of paname.signal_extraction.utils" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.utils.process_logprobs.html">paname.signal_extraction.utils.process_logprobs</a></li>
 <li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.utils.signal_transformations.html">paname.signal_extraction.utils.signal_transformations</a></li>
 </ul>
@@ -311,7 +415,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="generated/paname.typing.html">paname.typing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/paname.use_case.html">paname.use_case</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.utils.html">paname.utils</a><input aria-label="Toggle navigation of paname.utils" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.utils.html">paname.utils</a><input aria-label="Toggle navigation of paname.utils" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.utils.device.html">paname.utils.device</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.utils.gradient_estimation.html">paname.utils.gradient_estimation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/paname.utils.lp.html">paname.utils.lp</a></li>
@@ -323,6 +427,12 @@
 </li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Other information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contact.html">Contact</a></li>
+<li class="toctree-l1"><a class="reference internal" href="legal_notice.html">Legal notice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
 </ul>
 
 </div>
@@ -341,7 +451,13 @@
           </svg>
           <span>Back to top</span>
         </a>
-        <div class="content-icon-container">
+        <div class="content-icon-container"><div class="github-link-container">
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div>
           <div class="view-this-page">
   <a class="muted-link" href="_sources/adding_attack.rst.txt" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
@@ -361,27 +477,27 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="adding-a-new-attack">
-<h1>Adding a new attack<a class="headerlink" href="#adding-a-new-attack" title="Link to this heading">¶</a></h1>
-<p>This guide describes how to implement a new metric-based Membership Inference Attack (MIA) in PANAME, i.e. an attack deriving from <a class="reference internal" href="generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.SignalBasedAbstractMIA" title="paname.extraction_techniques.mia.base.SignalBasedAbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalBasedAbstractMIA</span></code></a>.</p>
+          <section id="adding-a-new-extraction-technique">
+<h1>Adding a new extraction technique<a class="headerlink" href="#adding-a-new-extraction-technique" title="Link to this heading">¶</a></h1>
+<p>This guide describes how to implement a new metric-based Membership Inference Attack (MIA) in PANAME, i.e. an extraction technique deriving from <a class="reference internal" href="generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.SignalBasedAbstractMIA" title="paname.extraction_techniques.mia.base.SignalBasedAbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalBasedAbstractMIA</span></code></a>.</p>
 <section id="what-are-the-ingredients-of-an-mia">
 <h2>What are the ingredients of an MIA?<a class="headerlink" href="#what-are-the-ingredients-of-an-mia" title="Link to this heading">¶</a></h2>
 <p>A metric-based MIA computes a score <code class="docutils literal notranslate"><span class="pre">score(x)</span></code> for each input sample <code class="docutils literal notranslate"><span class="pre">x</span></code>: the higher the score, the more likely <code class="docutils literal notranslate"><span class="pre">x</span></code> belongs to the training set.</p>
-<p>Scores are computed from <em>signals</em>, i.e. quantities obtained from the model on each sample (loss values, logits, gradients…). Implementing an attack therefore involves three objects:</p>
+<p>Scores are computed from <em>signals</em>, i.e. quantities obtained from the model on each sample (loss values, logits, gradients…). Implementing an extraction technique therefore involves three objects:</p>
 <ul class="simple">
 <li><p>a <strong>model wrapper</strong>, which exposes a capability of the audited model (e.g. computing a per-sample loss);</p></li>
 <li><p>a <strong>signal extractor</strong>, which uses this capability to compute a signal on a batch;</p></li>
-<li><p>the <strong>attack class</strong>, which turns the signals into membership scores.</p></li>
+<li><p>the <strong>technique class</strong>, which turns the signals into membership scores.</p></li>
 </ul>
 <p>A more extensive presentation of MIAs is given in <a class="reference internal" href="theory.html"><span class="doc">Theory</span></a>.</p>
 </section>
 <section id="providing-the-signal">
 <h2>1. Providing the signal<a class="headerlink" href="#providing-the-signal" title="Link to this heading">¶</a></h2>
-<p>First, check in <code class="docutils literal notranslate"><span class="pre">src/paname/signal_extraction/extractors.py</span></code> whether an extractor already provides the signal needed by your attack. Many attacks share the same signal: for instance, Perplexity, Min-k% and Z-lib all rely on the log-probabilities of the actual tokens. If a suitable extractor exists, go directly to <a class="reference internal" href="#adding-attack-wrapper"><span class="std std-ref">1.3 Implementing the protocol in model wrappers</span></a> to check that the wrappers of the models you want to audit implement the protocol it requires.</p>
+<p>First, check in <code class="docutils literal notranslate"><span class="pre">src/paname/signal_extraction/extractors.py</span></code> whether an extractor already provides the signal needed by your extraction technique. Many techniques share the same signal: for instance, Perplexity, Min-k% and Z-lib all rely on the log-probabilities of the actual tokens. If a suitable extractor exists, go directly to <a class="reference internal" href="#adding-technique-wrapper"><span class="std std-ref">1.3 Implementing the protocol in model wrappers</span></a> to check that the wrappers of the models you want to audit implement the protocol it requires.</p>
 <section id="adding-a-signal-extractor">
 <h3>1.1 Adding a signal extractor<a class="headerlink" href="#adding-a-signal-extractor" title="Link to this heading">¶</a></h3>
 <p>Otherwise, add a new extractor in <code class="docutils literal notranslate"><span class="pre">extractors.py</span></code>. A signal extractor is a subclass of <a class="reference internal" href="generated/paname.signal_extraction.extractors.html#paname.signal_extraction.extractors.SignalExtractor" title="paname.signal_extraction.extractors.SignalExtractor"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalExtractor</span></code></a> implementing <a class="reference internal" href="generated/paname.signal_extraction.extractors.html#paname.signal_extraction.extractors.SignalExtractor.extract" title="paname.signal_extraction.extractors.SignalExtractor.extract"><code class="xref py py-meth docutils literal notranslate"><span class="pre">extract()</span></code></a>, which returns the signal for each sample of the <code class="docutils literal notranslate"><span class="pre">batch</span></code>. The returned signal is one of the types in <code class="xref py py-data docutils literal notranslate"><span class="pre">SignalBatch</span></code> (e.g. <code class="xref py py-data docutils literal notranslate"><span class="pre">ScalarSignalBatch</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">ArraySignalBatch</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">TopKLogProbsSignalBatch</span></code>), whose first dimension is the batch.</p>
-<p>The extractor does not depend on a concrete model class, but on a protocol describing the capability it needs (in the example below, <code class="docutils literal notranslate"><span class="pre">LossModelWrapper</span></code>, see <a class="reference internal" href="#adding-attack-protocol"><span class="std std-ref">1.2 Preparing the protocol</span></a>).</p>
+<p>The extractor does not depend on a concrete model class, but on a protocol describing the capability it needs (in the example below, <code class="docutils literal notranslate"><span class="pre">LossModelWrapper</span></code>, see <a class="reference internal" href="#adding-technique-protocol"><span class="std std-ref">1.2 Preparing the protocol</span></a>).</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">Example: loss extractor</span><a class="headerlink" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">LossExtractor</span><span class="p">(</span><span class="n">SignalExtractor</span><span class="p">[</span><span class="n">BatchT</span><span class="p">,</span> <span class="n">LossModelWrapper</span><span class="p">]):</span>
@@ -392,9 +508,9 @@
 </div>
 </section>
 <section id="preparing-the-protocol">
-<span id="adding-attack-protocol"></span><h3>1.2 Preparing the protocol<a class="headerlink" href="#preparing-the-protocol" title="Link to this heading">¶</a></h3>
-<p>The capability required by the extractor is described by a protocol (a subclass of <code class="docutils literal notranslate"><span class="pre">typing.Protocol</span></code>) in <code class="docutils literal notranslate"><span class="pre">src/paname/signal_extraction/model_wrappers/base.py</span></code>. If the capability already exists (loss, logits, labels…), reuse the existing protocol and go to <a class="reference internal" href="#adding-attack-wrapper"><span class="std std-ref">1.3 Implementing the protocol in model wrappers</span></a>.</p>
-<p>A protocol only declares the methods a model wrapper must provide. Any wrapper implementing them can be used by the extractor, whatever the underlying model (scikit-learn, PyTorch, Hugging Face…), and the type checker reports a wrapper lacking the required method before the attack is run. Each protocol describes a single capability, so that a wrapper only implements what its model can actually provide.</p>
+<span id="adding-technique-protocol"></span><h3>1.2 Preparing the protocol<a class="headerlink" href="#preparing-the-protocol" title="Link to this heading">¶</a></h3>
+<p>The capability required by the extractor is described by a protocol (a subclass of <code class="docutils literal notranslate"><span class="pre">typing.Protocol</span></code>) in <code class="docutils literal notranslate"><span class="pre">src/paname/signal_extraction/model_wrappers/base.py</span></code>. If the capability already exists (loss, logits, labels…), reuse the existing protocol and go to <a class="reference internal" href="#adding-technique-wrapper"><span class="std std-ref">1.3 Implementing the protocol in model wrappers</span></a>.</p>
+<p>A protocol only declares the methods a model wrapper must provide. Any wrapper implementing them can be used by the extractor, whatever the underlying model (scikit-learn, PyTorch, Hugging Face…), and the type checker reports a wrapper lacking the required method before the extraction technique is run. Each protocol describes a single capability, so that a wrapper only implements what its model can actually provide.</p>
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">Example: protocol for the loss capability</span><a class="headerlink" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">LossModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
@@ -408,7 +524,7 @@
 </div>
 </section>
 <section id="implementing-the-protocol-in-model-wrappers">
-<span id="adding-attack-wrapper"></span><h3>1.3 Implementing the protocol in model wrappers<a class="headerlink" href="#implementing-the-protocol-in-model-wrappers" title="Link to this heading">¶</a></h3>
+<span id="adding-technique-wrapper"></span><h3>1.3 Implementing the protocol in model wrappers<a class="headerlink" href="#implementing-the-protocol-in-model-wrappers" title="Link to this heading">¶</a></h3>
 <p>The model wrappers of the models you want to audit must then implement the method declared by the protocol. Wrappers are grouped by backend in <code class="docutils literal notranslate"><span class="pre">src/paname/signal_extraction/model_wrappers/</span></code> (<code class="docutils literal notranslate"><span class="pre">sklearn.py</span></code>, <code class="docutils literal notranslate"><span class="pre">huggingface_lm.py</span></code>…). Only the wrappers for which the capability makes sense need to implement it; if your model type has no wrapper yet, create one.</p>
 <p>By convention, a wrapper explicitly inherits from the protocols it implements, parametrized by the batch type it accepts. The type checker then verifies the implementation as soon as the class is defined.</p>
 <div class="literal-block-wrapper docutils container" id="id3">
@@ -428,17 +544,17 @@
 <p>A wrapper can provide several capabilities by inheriting from several protocols, e.g. <code class="docutils literal notranslate"><span class="pre">SklearnClassifierWrapper</span></code> implements both <code class="docutils literal notranslate"><span class="pre">LogitsModelWrapper</span></code> and <code class="docutils literal notranslate"><span class="pre">LossModelWrapper</span></code>.</p>
 </section>
 </section>
-<section id="defining-the-attack-class">
-<span id="define-attack-class"></span><h2>2. Defining the attack class<a class="headerlink" href="#defining-the-attack-class" title="Link to this heading">¶</a></h2>
-<p>An attack class is a subclass of <a class="reference internal" href="generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.SignalBasedAbstractMIA" title="paname.extraction_techniques.mia.base.SignalBasedAbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalBasedAbstractMIA</span></code></a>, parametrized by the protocol its model wrapper must implement. Signal extraction and scoring are split into two methods, so that signals can be cached and scoring can be tested without any model:</p>
+<section id="defining-the-extraction-technique-class">
+<span id="define-technique-class"></span><h2>2. Defining the extraction technique class<a class="headerlink" href="#defining-the-extraction-technique-class" title="Link to this heading">¶</a></h2>
+<p>An extraction technique class is a subclass of <a class="reference internal" href="generated/paname.extraction_techniques.mia.base.html#paname.extraction_techniques.mia.base.SignalBasedAbstractMIA" title="paname.extraction_techniques.mia.base.SignalBasedAbstractMIA"><code class="xref py py-class docutils literal notranslate"><span class="pre">SignalBasedAbstractMIA</span></code></a>, parametrized by the protocol its model wrapper must implement. Signal extraction and scoring are split into two methods, so that signals can be cached and scoring can be tested without any model:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">_acquire_signals</span></code> extracts the signals over the MIA dataset;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">compute_mia_score_from_signals</span></code> is a <code class="docutils literal notranslate"><span class="pre">&#64;staticmethod</span></code> turning these signals into one score per sample (higher meaning more likely member).</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">_acquire_signals</span></code> must return a <code class="docutils literal notranslate"><span class="pre">NamedTuple</span></code> whose field names match the parameters of <code class="docutils literal notranslate"><span class="pre">compute_mia_score_from_signals</span></code>, as <code class="docutils literal notranslate"><span class="pre">LossSignals</span></code> in the example below. Hyperparameters (e.g. <code class="docutils literal notranslate"><span class="pre">k</span></code> for Min-k%) are exposed through the <code class="docutils literal notranslate"><span class="pre">_parameters</span></code> property.</p>
-<p><code class="docutils literal notranslate"><span class="pre">fit_mia</span></code> must also be implemented: attacks that need no calibration set <code class="docutils literal notranslate"><span class="pre">requires_fitting</span> <span class="pre">=</span> <span class="pre">False</span></code> and leave it empty, as in the example below.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fit_mia</span></code> must also be implemented: extraction techniques that need no calibration set <code class="docutils literal notranslate"><span class="pre">requires_fitting</span> <span class="pre">=</span> <span class="pre">False</span></code> and leave it empty, as in the example below.</p>
 <div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-text">Example: loss-based attack</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-text">Example: loss-based extraction technique</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">LossSignals</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Signals extracted by LossMIA._acquire_signals."""</span>
 
@@ -467,7 +583,7 @@
 </div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id5">
-<div class="code-block-caption"><span class="caption-text">Example: using the attack</span><a class="headerlink" href="#id5" title="Link to this code">¶</a></div>
+<div class="code-block-caption"><span class="caption-text">Example: using the technique</span><a class="headerlink" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mia</span> <span class="o">=</span> <span class="n">LossMIA</span><span class="p">(</span><span class="n">model_wrapper</span><span class="p">)</span>
 <span class="n">scores</span> <span class="o">=</span> <span class="n">mia</span><span class="o">.</span><span class="n">compute_mia_score</span><span class="p">(</span><span class="n">mia_dataset</span><span class="p">,</span> <span class="n">dataloader_builder</span><span class="p">)</span>
 
@@ -478,13 +594,13 @@
 </div>
 </div>
 </section>
-<section id="registering-the-attack">
-<h2>3. Registering the attack<a class="headerlink" href="#registering-the-attack" title="Link to this heading">¶</a></h2>
-<p>To run the attack with <code class="docutils literal notranslate"><span class="pre">paname</span> <span class="pre">run-mia</span></code>, add its name to <code class="docutils literal notranslate"><span class="pre">MIAName</span></code> and an entry to <code class="docutils literal notranslate"><span class="pre">MIA_REGISTRY</span></code> in <code class="docutils literal notranslate"><span class="pre">src/paname/scripts/run_mia.py</span></code>, with the default arguments of its constructor (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;Min-k-prob&quot;:</span> <span class="pre">(MinKProbMIA,</span> <span class="pre">{&quot;k&quot;:</span> <span class="pre">10})</span></code>).</p>
+<section id="registering-the-extraction-technique">
+<h2>3. Registering the extraction technique<a class="headerlink" href="#registering-the-extraction-technique" title="Link to this heading">¶</a></h2>
+<p>To run the extraction technique with <code class="docutils literal notranslate"><span class="pre">paname</span> <span class="pre">mia</span> <span class="pre">run</span></code>, add its name to <code class="docutils literal notranslate"><span class="pre">MIAName</span></code> and an entry to <code class="docutils literal notranslate"><span class="pre">MIA_REGISTRY</span></code> in <code class="docutils literal notranslate"><span class="pre">src/paname/cli/mia.py</span></code>, with the default arguments of its constructor (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;Min-k-prob&quot;:</span> <span class="pre">(MinKProbMIA,</span> <span class="pre">{&quot;k&quot;:</span> <span class="pre">10})</span></code>).</p>
 </section>
-<section id="contributing-your-attack">
-<h2>4. Contributing your attack<a class="headerlink" href="#contributing-your-attack" title="Link to this heading">¶</a></h2>
-<p>To get your attack merged into PANAME, follow the guidelines in <cite>CONTRIBUTING.md</cite>
+<section id="contributing-your-extraction-technique">
+<h2>4. Contributing your extraction technique<a class="headerlink" href="#contributing-your-extraction-technique" title="Link to this heading">¶</a></h2>
+<p>To get your extraction technique merged into PANAME, follow the guidelines in <cite>CONTRIBUTING.md</cite>
 (issue, branch, tests, code quality checks and merge request).</p>
 </section>
 </section>
@@ -503,14 +619,14 @@
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="theory.html">
+          <a class="prev-page" href="reproducibility.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Theory</div>
+                <div class="title">Reproducibility</div>
                 
               </div>
             </a>
@@ -544,7 +660,7 @@
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">Adding a new attack</a><ul>
+<li><a class="reference internal" href="#">Adding a new extraction technique</a><ul>
 <li><a class="reference internal" href="#what-are-the-ingredients-of-an-mia">What are the ingredients of an MIA?</a></li>
 <li><a class="reference internal" href="#providing-the-signal">1. Providing the signal</a><ul>
 <li><a class="reference internal" href="#adding-a-signal-extractor">1.1 Adding a signal extractor</a></li>
@@ -552,9 +668,9 @@
 <li><a class="reference internal" href="#implementing-the-protocol-in-model-wrappers">1.3 Implementing the protocol in model wrappers</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#defining-the-attack-class">2. Defining the attack class</a></li>
-<li><a class="reference internal" href="#registering-the-attack">3. Registering the attack</a></li>
-<li><a class="reference internal" href="#contributing-your-attack">4. Contributing your attack</a></li>
+<li><a class="reference internal" href="#defining-the-extraction-technique-class">2. Defining the extraction technique class</a></li>
+<li><a class="reference internal" href="#registering-the-extraction-technique">3. Registering the extraction technique</a></li>
+<li><a class="reference internal" href="#contributing-your-extraction-technique">4. Contributing your extraction technique</a></li>
 </ul>
 </li>
 </ul>
@@ -566,9 +682,16 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=35bec5b3"></script>
+</div>
+<script>
+  document.body.dataset.theme = localStorage.getItem("theme") || "light";
+</script>
+<script src="_static/documentation_options.js?v=9205c5d6"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="_static/guidance.js?v=0213df08"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     </body>
 </html>
