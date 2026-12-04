@@ -1,0 +1,25 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.io.torch
+===============
+
+.. automodule:: paname.io.torch
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      make_dataloader_builder_torch
+      make_mia_dataset_torch
+      make_mia_inputs_torch
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      HuggingFaceTorchDataset
+   

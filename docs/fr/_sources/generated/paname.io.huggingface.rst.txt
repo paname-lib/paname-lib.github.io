@@ -1,0 +1,19 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.io.huggingface
+=====================
+
+.. automodule:: paname.io.huggingface
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      make_dataloader_builder_huggingface
+      make_mia_dataset_huggingface
+      make_mia_inputs_huggingface
+   

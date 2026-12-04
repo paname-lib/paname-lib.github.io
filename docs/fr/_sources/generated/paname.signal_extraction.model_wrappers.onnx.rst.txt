@@ -1,0 +1,24 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.signal\_extraction.model\_wrappers.onnx
+==============================================
+
+.. automodule:: paname.signal_extraction.model_wrappers.onnx
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      DEFAULT_INPUT_PROCESS
+      DEFAULT_OUTPUT_PROCESS
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ONNXWrapper
+   

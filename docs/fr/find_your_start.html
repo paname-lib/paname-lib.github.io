@@ -1,0 +1,588 @@
+
+<!doctype html>
+<html class="no-js" lang="fr" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Recherche" href="search.html"><link rel="next" title="Théorie" href="theory.html"><link rel="prev" title="Démarrage rapide" href="quickstart.html">
+        <link rel="prefetch" href="_static/paname-logo-light.svg" as="image">
+        <link rel="prefetch" href="_static/paname-logo-dark.svg" as="image">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>Trouver votre point de départ - Documentation PANAME 0.1.0rc0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/paname.css?v=dd249c16" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #7F47DD;
+  --color-brand-secondary: #667E06;
+  --color-brand-content: #7F47DD;
+  --color-link: #512F8D;
+  --color-link--hover: #667E06;
+  --color-link--visited: #512F8D;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #7F47DD;
+  --color-sidebar-caption-text: #667E06;
+  --color-toc-title-text: #667E06;
+  --color-toc-item-text--hover: #667E06;
+  --color-toc-item: #512F8D;
+  --color-api-name: #7F47DD;
+  --color-sidebar-link-item: #512F8D;
+  --color-topic-title: #7F47DD;
+  --color-topic-title-background: color-mix(in srgb, #7F47DD 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+
+
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Documentation PANAME 0.1.0rc0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="github-link-container">
+  
+  <a class="muted-link lang-switch" href="../find_your_start.html" title="English version" aria-label="English version">EN</a>
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="_static/paname-logo-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="_static/paname-logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Recherche" name="q" aria-label="Recherche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Premiers pas</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Démarrage rapide</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Trouver votre point de départ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Théorie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributors.html">Contributeurs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contact.html">Contact et assistance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts fondamentaux</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="objects/data.html">Dataset &amp; Dataloader</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/model_wrapper.html">Model wrappers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/extraction_techniques.html">Techniques d’extraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/signal_extractor.html">Extracteurs de signaux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/reporting.html">Génération de rapports</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Exemples</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="examples/index.html">Step-by-step examples</a><input aria-label="Toggle navigation of Step-by-step examples" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples/1.mia_getting_started.html">Getting started with MIAs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/2.mia_CLM_w_precomputed_workflow.html">Running LLM MIAs on an overfitted GPT-2 model with a reference signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/2bis.mia_w_various_CLM_wrappers.html">LLM MIAs – Same extraction technique, Different Back‑ends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/3.mia_torchclassifier_w_shadow_models.html">Minimal shadow model MIA on torch classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/4.mia_w_custom_wrapper.html">Building a Custom Wrapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/5.mia_evaluation_dataset_best_practices.html">Best practices for building an MIA evaluation dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/6.mia_w_label_only_hopskip.html">Label-only membership inference with HopSkipJump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/7.reconstruction_diffusion_carlini2023.html">Extracting training data from a diffusion model (Carlini et al. 2023)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/8.discoverable_extraction.html">Discoverable extraction curves for a local Hugging Face model</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Sujets avancés</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="logging.html">Journalisation et diagnostics de panne</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reproducibility.html">Reproductibilité</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adding_attack.html">Ajouter une nouvelle technique d’extraction</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Référence de l'API</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="generated/paname.html">paname</a><input aria-label="Toggle navigation of paname" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.cli.html">paname.cli</a><input aria-label="Toggle navigation of paname.cli" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.cli.mia.html">paname.cli.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.cli.reconstruction.html">paname.cli.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="generated/paname.config.html">paname.config</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.experimental.html">paname.experimental</a><input aria-label="Toggle navigation of paname.experimental" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.experimental.cli.html">paname.experimental.cli</a><input aria-label="Toggle navigation of paname.experimental.cli" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.experimental.cli.discoverable_extraction.html">paname.experimental.cli.discoverable_extraction</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.experimental.extraction_techniques.html">paname.experimental.extraction_techniques</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="generated/paname.experimental.extraction_techniques.discoverable_extraction.html">paname.experimental.extraction_techniques.discoverable_extraction</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques.discoverable_extraction" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="generated/paname.experimental.extraction_techniques.discoverable_extraction.evaluation.html">paname.experimental.extraction_techniques.discoverable_extraction.evaluation</a></li>
+<li class="toctree-l6"><a class="reference internal" href="generated/paname.experimental.extraction_techniques.discoverable_extraction.metrics.html">paname.experimental.extraction_techniques.discoverable_extraction.metrics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.extraction_techniques.html">paname.extraction_techniques</a><input aria-label="Toggle navigation of paname.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.extraction_techniques.configurable.html">paname.extraction_techniques.configurable</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.extraction_techniques.mia.html">paname.extraction_techniques.mia</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.attack_model.html">paname.extraction_techniques.mia.attack_model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.base.html">paname.extraction_techniques.mia.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.gradient.html">paname.extraction_techniques.mia.gradient</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.hop_skip_jump.html">paname.extraction_techniques.mia.hop_skip_jump</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.likelihood_ratio.html">paname.extraction_techniques.mia.likelihood_ratio</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.lira.html">paname.extraction_techniques.mia.lira</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.loss.html">paname.extraction_techniques.mia.loss</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.min_k_prob.html">paname.extraction_techniques.mia.min_k_prob</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.neighborhood.html">paname.extraction_techniques.mia.neighborhood</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.noise_label_only.html">paname.extraction_techniques.mia.noise_label_only</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.perplexity.html">paname.extraction_techniques.mia.perplexity</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.reference_based.html">paname.extraction_techniques.mia.reference_based</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.rmia.html">paname.extraction_techniques.mia.rmia</a></li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="generated/paname.extraction_techniques.mia.shadow_model_pool.html">paname.extraction_techniques.mia.shadow_model_pool</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia.shadow_model_pool" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="generated/paname.extraction_techniques.mia.shadow_model_pool.base.html">paname.extraction_techniques.mia.shadow_model_pool.base</a></li>
+<li class="toctree-l6"><a class="reference internal" href="generated/paname.extraction_techniques.mia.shadow_model_pool.local_model.html">paname.extraction_techniques.mia.shadow_model_pool.local_model</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.mia.zlib.html">paname.extraction_techniques.mia.zlib</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.extraction_techniques.reconstruction.html">paname.extraction_techniques.reconstruction</a><input aria-label="Toggle navigation of paname.extraction_techniques.reconstruction" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.reconstruction.base.html">paname.extraction_techniques.reconstruction.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.reconstruction.diffusion_clique.html">paname.extraction_techniques.reconstruction.diffusion_clique</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.reconstruction.informed_adversary.html">paname.extraction_techniques.reconstruction.informed_adversary</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.reconstruction.llm_from_sampling.html">paname.extraction_techniques.reconstruction.llm_from_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.extraction_techniques.reconstruction.utils.html">paname.extraction_techniques.reconstruction.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.io.html">paname.io</a><input aria-label="Toggle navigation of paname.io" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.io.dataset.html">paname.io.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.io.huggingface.html">paname.io.huggingface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.io.sklearn.html">paname.io.sklearn</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.io.torch.html">paname.io.torch</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.metrics.html">paname.metrics</a><input aria-label="Toggle navigation of paname.metrics" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.metrics.base.html">paname.metrics.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.metrics.metrics.html">paname.metrics.metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.metrics.mia.html">paname.metrics.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.metrics.reconstruction.html">paname.metrics.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="generated/paname.mia_runner.html">paname.mia_runner</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.perturbators.html">paname.perturbators</a><input aria-label="Toggle navigation of paname.perturbators" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.perturbators.base.html">paname.perturbators.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.perturbators.gaussian.html">paname.perturbators.gaussian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.perturbators.hsja.html">paname.perturbators.hsja</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.perturbators.text_neighbors.html">paname.perturbators.text_neighbors</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.reporting.html">paname.reporting</a><input aria-label="Toggle navigation of paname.reporting" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.reporting.lang.html">paname.reporting.lang</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.reporting.report.html">paname.reporting.report</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.signal_extraction.html">paname.signal_extraction</a><input aria-label="Toggle navigation of paname.signal_extraction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.signal_extraction.extractors.html">paname.signal_extraction.extractors</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.html">paname.signal_extraction.model_wrappers</a><input aria-label="Toggle navigation of paname.signal_extraction.model_wrappers" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.base.html">paname.signal_extraction.model_wrappers.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.gguf_lm.html">paname.signal_extraction.model_wrappers.gguf_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.huggingface_base.html">paname.signal_extraction.model_wrappers.huggingface_base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.huggingface_diffusers.html">paname.signal_extraction.model_wrappers.huggingface_diffusers</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.huggingface_lm.html">paname.signal_extraction.model_wrappers.huggingface_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.huggingface_text_utils.html">paname.signal_extraction.model_wrappers.huggingface_text_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.huggingface_token_classification.html">paname.signal_extraction.model_wrappers.huggingface_token_classification</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.online_api_lm.html">paname.signal_extraction.model_wrappers.online_api_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.onnx.html">paname.signal_extraction.model_wrappers.onnx</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.sklearn.html">paname.signal_extraction.model_wrappers.sklearn</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.text_generation_utils.html">paname.signal_extraction.model_wrappers.text_generation_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.text_sampling.html">paname.signal_extraction.model_wrappers.text_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.torch_classifier.html">paname.signal_extraction.model_wrappers.torch_classifier</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.model_wrappers.vllm_offline_lm.html">paname.signal_extraction.model_wrappers.vllm_offline_lm</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="generated/paname.signal_extraction.utils.html">paname.signal_extraction.utils</a><input aria-label="Toggle navigation of paname.signal_extraction.utils" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.utils.process_logprobs.html">paname.signal_extraction.utils.process_logprobs</a></li>
+<li class="toctree-l5"><a class="reference internal" href="generated/paname.signal_extraction.utils.signal_transformations.html">paname.signal_extraction.utils.signal_transformations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="generated/paname.typing.html">paname.typing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/paname.use_case.html">paname.use_case</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="generated/paname.utils.html">paname.utils</a><input aria-label="Toggle navigation of paname.utils" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.utils.device.html">paname.utils.device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.utils.gradient_estimation.html">paname.utils.gradient_estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.utils.lp.html">paname.utils.lp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.utils.resampling.html">paname.utils.resampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/paname.utils.seeding.html">paname.utils.seeding</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Autres informations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contact.html">Contact et assistance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="legal_notice.html">Mentions légales</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container"><div class="github-link-container">
+  
+  <a class="muted-link lang-switch" href="../find_your_start.html" title="English version" aria-label="English version">EN</a>
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div>
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/find_your_start.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="find-your-starting-point">
+<h1>Trouver votre point de départ<a class="headerlink" href="#find-your-starting-point" title="Lien vers cette rubrique">¶</a></h1>
+<p>Vous avez déjà un modèle et un cas d’usage en tête ? Cette page est un <strong>questionnaire interactif</strong> : commencez par votre wrapper ou votre outil, puis répondez aux questions sur votre tâche, l’accès au modèle et les ressources disponibles pour trouver des techniques d’extraction adaptées et des exemples à adapter à votre propre modèle et à vos propres données. Vous pouvez toujours choisir <strong>Je ne sais pas</strong>.</p>
+<p>Si vous découvrez PANAME, commencez par <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> et les <a class="reference internal" href="examples/index.html"><span class="doc">exemples pas à pas</span></a> pour apprendre la bibliothèque à travers des exemples commentés, puis revenez à ce guide quand vous serez prêt à l’appliquer à votre propre cas d’usage.</p>
+<p>Aucun modèle n’est chargé, aucun audit n’est exécuté, et vos réponses restent sur cette page. Votre outil détermine les tâches et les wrappers disponibles. Les signaux implémentés par le wrapper sélectionné contraignent les questions sur les capacités et les ressources, ainsi que les techniques suggérées. Si vous choisissez un autre outil ou ne savez pas lequel vous utilisez, le guide conserve toutes les tâches disponibles et laisse la compatibilité des wrappers à vérifier.</p>
+<p>Dans chaque niveau de compatibilité, le guide liste les MIA qui évaluent des signaux sans d’abord entraîner un classifieur d’attaque, classées par les coûts de calcul qualitatifs décrits dans les docstrings des attaques. Les classifieurs appris et les approches d’extraction suivent. Les résumés de coûts distinguent un seul passage d’inférence, des requêtes répétées et un entraînement de modèles supplémentaire ; ce ne sont ni des estimations de temps d’exécution, ni un classement de l’efficacité des attaques.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Ce guide est purement indicatif. Dans le cadre d’un audit de conformité, l’utilisateur demeure entièrement responsable du choix des techniques à employer pour tester un modèle.</p>
+</div>
+<div id="paname-guidance" class="paname-guidance"></div><script id="paname-guidance-data" type="application/json">{"en": {"repositoryBlobUrl": "https://github.com/paname-lib/paname/blob/main/", "customNotebook": "examples/cookbook/4.mia_w_custom_wrapper.ipynb", "orientationNote": "These answers point to approaches to explore.", "tasks": {"causal_lm": "Text \u2014 causal language modelling", "text_classification": "Text \u2014 sequence classification", "token_classification": "Text \u2014 token classification", "image_classification": "Images \u2014 classification", "tabular_classification": "Tabular data \u2014 classification", "tabular_regression": "Tabular data \u2014 regression", "diffusion": "Images \u2014 diffusion generation"}, "backends": {"huggingface": "Hugging Face / Transformers", "torch": "PyTorch", "sklearn": "scikit-learn", "onnx": "ONNX", "gguf": "GGUF / llama.cpp", "vllm": "vLLM offline", "api": "Remote API", "diffusers": "Hugging Face Diffusers", "other": "Other / I don't know"}, "taskLabels": {"causal_lm": ["Generate text", "For example, a language model that completes a sentence."], "text_classification": ["Classify a text", "For example, decide whether a message is spam."], "token_classification": ["Label words in a text", "For example, find names or places."], "image_classification": ["Classify an image", "For example, recognise what is in a photograph."], "tabular_classification": ["Classify rows of numerical values in a table", "For example, predict a label from columns."], "tabular_regression": ["Predict a number from a table", "For example, estimate a price."], "diffusion": ["Generate images", "An image generation model based on diffusion."]}, "facts": {"loss": {"wrapperMethods": ["get_loss"], "label": "Measure an error (a loss) for each example", "help": "You need a separate error value for each example, using its correct answer when needed. One average for a group of examples is not enough.", "group": "signals", "related": []}, "logprobs": {"wrapperMethods": ["get_causal_logprobs"], "label": "Get a probability for each word or part of a word (token) in a text you provide", "help": "You must be able to submit your own text and get the probability of each token in it. Probabilities only for generated text or the most likely next tokens are not enough.", "group": "signals", "related": []}, "predicted_labels": {"wrapperMethods": ["get_predicted_labels"], "label": "Obtain the label predicted by the model", "help": "For example, the model answers \u201ccat\u201d or \u201cdog\u201d. You do not need to know how confident it is.", "group": "signals", "related": []}, "true_labels": {"wrapperMethods": ["get_true_labels"], "label": "Know the correct labels for your examples", "help": "These are the correct task answers, such as \u201ccat\u201d. They do not say whether an example was used for training.", "group": "resources", "related": []}, "text_generation": {"wrapperMethods": ["generate_text"], "label": "Ask the model to generate text", "help": "You can submit a prompt and receive generated text.", "group": "signals", "related": ["reconstruction_text"]}, "sampling": {"wrapperMethods": ["check_sampling_parameters", "generate_text"], "label": "Control how the model generates text", "help": "For example, adjust how random the output is (temperature) and how many possible next tokens the model can choose from (top-k).", "group": "signals", "related": []}, "image_generation": {"wrapperMethods": ["generate_images"], "label": "Generate images and choose the generation settings", "help": "For example, choose the number of images, generation steps, image size and random seed.", "group": "signals", "related": []}, "reconstruction_text": {"label": "Do you have text to initiate text or image reconstruction?", "help": "For example, text prefixes to continue or captions describing images you want to recover. This auxiliary text can guide text reconstruction and is required for the diffusion reconstruction workflow suggested here.", "group": "resources", "related": []}, "image_pool": {"label": "Have several generated images to compare", "help": "Use repeated generations made with comparable settings, grouped by prompt when appropriate.", "group": "resources", "related": []}, "logits": {"wrapperMethods": ["get_logits"], "label": "Obtain fixed-size scores (logits) for each example", "help": "These are the model's raw scores before conversion to probabilities, for example one score per possible label. Each example must have the same number of scores. Language models may return scores for each token instead; these need extra preparation.", "group": "signals", "related": []}, "embeddings": {"wrapperMethods": ["get_embeddings"], "label": "Extract a fixed-size numerical representation for each example", "help": "An embedding represents an example as a list of numbers. Each example must be represented by the same number of values.", "group": "signals", "related": []}, "gradients": {"wrapperMethods": ["get_loss_gradient_wrt_last_layer"], "label": "Extract the last layer's loss gradients for each example", "help": "A gradient describes how changing the model's parameters would change its error. You need this information for the last layer, separately for each example; predictions alone are not enough.", "group": "signals", "related": []}, "calibration": {"label": "Have examples known to have been used or not used to train your model", "help": "You need both examples you know were used to train your model and examples you know were not. Keep these separate from the examples you will use to evaluate the audit's results.", "group": "resources", "related": []}, "population_data": {"label": "Obtain labelled examples similar to those used to train your model", "help": "The examples should reflect the same kind of data as the model's training data, with correct labels. Some techniques use them to train comparison models or compare the model's responses.", "group": "resources", "related": []}, "shadow_models": {"label": "Have comparison models (shadow models), or be able to train them", "help": "Some techniques compare your model with additional models trained on similar data. Choose yes if you already have these models or can train them.", "group": "resources", "related": []}, "shadow_training": {"showIf": "shadow_models", "label": "Train additional models on data similar to your model's training data", "help": "Some techniques compare your model with additional models, called shadow models. Choose yes if you can train them, even if you have not done so yet.", "group": "resources", "related": []}, "shadow_pool": {"showIf": "shadow_models", "label": "Already have trained comparison models (shadow models)", "help": "For each model, you need to know which examples were used to train it. You must be able to obtain the same kind of outputs from these models and your model. Prepare these models before using them in PANAME.", "group": "resources", "related": ["shadow_training", "population_data"]}, "shadow_data": {"showIf": "shadow_models", "label": "Have the examples used to train and test those comparison models", "help": "For each comparison model, you need examples that were used to train it and examples that were not, and you must know which is which.", "group": "resources", "related": []}, "reference": {"label": "Have another model trained on similar data to use as a reference", "help": "Ideally, the two models were trained on separate examples. You must be able to measure each model's error on the same examples, preparing the inputs consistently.", "group": "resources", "related": []}, "numeric_perturbations": {"label": "Repeatedly query the model on slightly modified numerical inputs", "help": "For example, slightly change some numbers and submit the modified examples again. Keep values within the model's accepted range and allow for many repeated calls.", "group": "resources", "related": []}, "class_seeds": {"label": "Have at least one example for every possible predicted label", "help": "You need to know how many labels the model can predict. For each label, provide at least one example to which the model assigns that label.", "group": "resources", "related": []}, "neighbors": {"label": "Generate close variants of the texts you want to test", "help": "For example, use another model to replace a few words while keeping the text similar to the original.", "group": "resources", "related": []}, "topk_logprobs": {"wrapperMethods": ["get_causal_logprobs_topk"], "label": "Obtain the most likely next tokens and their probabilities at every position", "help": "For each position in text you supply, you need a list of likely next tokens with their probabilities and numerical identifiers (token IDs). A probability only for the token already in your text is not enough.", "group": "signals", "related": []}, "prefix_suffix": {"label": "Have text beginnings and continuations to check", "help": "For example, a passage split into a beginning and the continuation you want the model to reproduce. Neither part can be empty, and together they must fit within the model's maximum input length.", "group": "resources", "related": []}}, "attacks": {"Loss": {"approach": "signal_mia", "cost": 0, "computation": "Very low: one inference pass.", "family": "mia", "tasks": ["causal_lm", "text_classification", "token_classification", "image_classification", "tabular_classification", "tabular_regression", "diffusion"], "source": "src/paname/extraction_techniques/mia/loss.py", "apiReference": "generated/paname.extraction_techniques.mia.loss.html#paname.extraction_techniques.mia.loss.LossMIA", "requires": ["loss"], "any_of": [], "configuration": "For diffusion image generators, a custom wrapper must return one training-objective loss per candidate image: for epsilon prediction, mean squared noise-prediction error, averaged over chosen timesteps and noise draws. Match the model prediction target and any training weights. The generation-only Diffusers wrapper does not implement this loss.", "brief": "Use the error on each example as an initial membership score."}, "Gradient": {"approach": "signal_mia", "cost": 1, "computation": "Low: one forward and backward pass.", "family": "mia", "tasks": ["causal_lm", "text_classification", "token_classification", "image_classification", "tabular_classification", "tabular_regression"], "source": "src/paname/extraction_techniques/mia/gradient.py", "apiReference": "generated/paname.extraction_techniques.mia.gradient.html#paname.extraction_techniques.mia.gradient.GradientMIA", "requires": ["gradients"], "any_of": [], "configuration": "", "brief": "Use the norm of the last layer's loss gradient on each example as a membership score."}, "Perplexity": {"approach": "signal_mia", "cost": 1, "computation": "Low: one forward pass.", "family": "mia", "tasks": ["causal_lm"], "source": "src/paname/extraction_techniques/mia/perplexity.py", "apiReference": "generated/paname.extraction_techniques.mia.perplexity.html#paname.extraction_techniques.mia.perplexity.PerplexityMIA", "requires": ["logprobs"], "any_of": [], "configuration": "", "brief": "Use how predictable a supplied text is to the language model."}, "Min-k-prob": {"approach": "signal_mia", "cost": 1, "computation": "Low: one forward pass and token sorting.", "family": "mia", "tasks": ["causal_lm"], "source": "src/paname/extraction_techniques/mia/min_k_prob.py", "apiReference": "generated/paname.extraction_techniques.mia.min_k_prob.html#paname.extraction_techniques.mia.min_k_prob.MinKProbMIA", "requires": ["logprobs"], "any_of": [], "configuration": "Choose k.", "brief": "Examine the least predictable parts of a supplied text."}, "Z-lib": {"approach": "signal_mia", "cost": 1, "computation": "Low: one forward pass and text compression.", "family": "mia", "tasks": ["causal_lm"], "source": "src/paname/extraction_techniques/mia/zlib.py", "apiReference": "generated/paname.extraction_techniques.mia.zlib.html#paname.extraction_techniques.mia.zlib.ZlibMIA", "requires": ["logprobs"], "any_of": [], "configuration": "", "brief": "Compare text predictability with how easily the text compresses."}, "Reference-based": {"approach": "signal_mia", "cost": 1, "computation": "Low: two inference passes, on the target and reference models.", "family": "mia", "tasks": ["causal_lm", "text_classification", "token_classification", "image_classification", "tabular_classification", "tabular_regression"], "source": "src/paname/extraction_techniques/mia/reference_based.py", "apiReference": "generated/paname.extraction_techniques.mia.reference_based.html#paname.extraction_techniques.mia.reference_based.ReferenceBasedMIA", "requires": ["loss", "reference"], "any_of": [], "configuration": "", "brief": "Compare example losses with a suitable reference model."}, "Neighborhood": {"approach": "signal_mia", "cost": 3, "computation": "Medium-high: one target inference plus one per text neighbour.", "family": "mia", "tasks": ["causal_lm"], "source": "src/paname/extraction_techniques/mia/neighborhood.py", "apiReference": "generated/paname.extraction_techniques.mia.neighborhood.html#paname.extraction_techniques.mia.neighborhood.NeighborhoodMIA", "requires": ["logprobs", "loss", "neighbors"], "any_of": [], "configuration": "Configure the neighbour generator and number of neighbours.", "brief": "Compare each text with variations of that text."}, "NoiseLabelOnly": {"approach": "signal_mia", "cost": 2, "computation": "Medium: multiple perturbed queries per example.", "family": "mia", "tasks": ["image_classification"], "source": "src/paname/extraction_techniques/mia/noise_label_only.py", "apiReference": "generated/paname.extraction_techniques.mia.noise_label_only.html#paname.extraction_techniques.mia.noise_label_only.NoiseLabelOnlyMIA", "requires": ["predicted_labels", "true_labels", "numeric_perturbations"], "any_of": [], "configuration": "Supply a GaussianNoisePerturbator; choose noise scale and query count.", "brief": "Observe how predictions change when inputs are slightly modified."}, "MultiTargetHSJA": {"approach": "signal_mia", "cost": 4, "computation": "High: repeated boundary searches across target classes and neighbours.", "family": "mia", "tasks": ["image_classification"], "source": "src/paname/extraction_techniques/mia/hop_skip_jump.py", "apiReference": "generated/paname.extraction_techniques.mia.hop_skip_jump.html#paname.extraction_techniques.mia.hop_skip_jump.MultiTargetHSJA", "requires": ["predicted_labels", "numeric_perturbations", "class_seeds"], "any_of": [], "configuration": "Set n_classes, initialize seeds with fit_mia, and configure the query budget. Python API only.", "brief": "Explore changes to predictions near a classifier's decision boundaries."}, "direct-attack-model": {"approach": "learned_mia", "cost": 1, "computation": "Low in the generic setup: target signal extraction and one attack classifier to train. For LLMs, feature preparation and storage can be substantial; start with scalar or token-probability MIAs.", "family": "mia", "tasks": ["causal_lm", "text_classification", "token_classification", "image_classification", "tabular_classification", "tabular_regression"], "source": "src/paname/extraction_techniques/mia/attack_model.py", "apiReference": "generated/paname.extraction_techniques.mia.attack_model.html#paname.extraction_techniques.mia.attack_model.DirectAttackModelMIA", "requires": ["calibration"], "any_of": [["loss", "logits", "embeddings", "gradients"]], "configuration": "Supply a matching SignalExtractor and fixed-size features; the CLI defaults to LogitsExtractor. Token logits need consistent dimensions across all batches.", "brief": "Learn a membership decision from examples with known membership."}, "shadow-attack-model": {"approach": "learned_mia", "cost": 5, "computation": "Very high: multiple shadow models and an attack classifier to train.", "family": "mia", "tasks": ["causal_lm", "text_classification", "token_classification", "image_classification", "tabular_classification", "tabular_regression"], "source": "src/paname/extraction_techniques/mia/attack_model.py", "apiReference": "generated/paname.extraction_techniques.mia.attack_model.html#paname.extraction_techniques.mia.attack_model.AttackModelWithShadowModelsMIA", "requires": ["shadow_pool", "shadow_data"], "any_of": [["loss", "logits", "embeddings", "gradients"]], "configuration": "Supply a matching SignalExtractor supported by target and shadows; the CLI defaults to LogitsExtractor. Token logits need consistent dimensions across all batches.", "brief": "Learn a membership decision using additional trained models."}, "LiRA": {"approach": "signal_mia", "cost": 4, "computation": "High: multiple shadow models to train and score.", "family": "mia", "tasks": ["text_classification", "token_classification", "image_classification", "tabular_classification"], "source": "src/paname/extraction_techniques/mia/lira.py", "apiReference": "generated/paname.extraction_techniques.mia.lira.html#paname.extraction_techniques.mia.lira.LiRA", "requires": ["shadow_data", "population_data"], "any_of": [["shadow_pool", "shadow_training"], ["logits", "loss", "embeddings", "gradients"]], "conditionalRequires": {"logits": ["true_labels"]}, "configuration": "Use a prepared shadow pool or train one on representative data; training must be completed before running the attack. Class logits require true labels; per-token logits are not class scores for this technique. Apply identical signal transformations to target, shadows and comparison data.", "brief": "Compare response scores with additional models trained on known subsets."}, "RMIA": {"approach": "signal_mia", "cost": 4, "computation": "High: multiple shadow models to train and population comparisons.", "family": "mia", "tasks": ["text_classification", "token_classification", "image_classification", "tabular_classification"], "source": "src/paname/extraction_techniques/mia/rmia.py", "apiReference": "generated/paname.extraction_techniques.mia.rmia.html#paname.extraction_techniques.mia.rmia.RMIA", "requires": ["shadow_data", "population_data"], "any_of": [["shadow_pool", "shadow_training"], ["logits", "loss", "embeddings", "gradients"]], "conditionalRequires": {"logits": ["true_labels"]}, "configuration": "Use a prepared shadow pool or train one on representative data; training must be completed before running the attack. Class logits require true labels; per-token logits are not class scores for this technique. Apply identical signal transformations to target, shadows and comparison data.", "brief": "Compare response scores using additional models and comparison data."}, "LLMFromSamplingReconstruction": {"approach": "extraction", "cost": 4, "computation": "High: large-scale text generation and scoring.", "family": "reconstruction", "tasks": ["causal_lm"], "source": "src/paname/extraction_techniques/reconstruction/llm_from_sampling.py", "apiReference": "generated/paname.extraction_techniques.reconstruction.llm_from_sampling.html#paname.extraction_techniques.reconstruction.llm_from_sampling.LLMFromSamplingReconstruction", "requires": ["text_generation", "sampling", "logprobs"], "any_of": [], "configuration": "Generation + default PerplexityMIA scoring. Use PerplexityMIA as mia_evaluator with a compatible dataloader. Set generation count, length and sampling. For vLLM, set initial_temp=final_temp. Prefixes are optional. Min-k-prob/Z-lib are alternative scorers with the same signal.", "brief": "Generate candidate texts and score them to look for possible training examples."}, "DiffusionCliqueReconstruction": {"showIf": "reconstruction_text", "approach": "extraction", "cost": 4, "computation": "High: large-scale image generation and pairwise distances.", "family": "reconstruction", "tasks": ["diffusion"], "source": "src/paname/extraction_techniques/reconstruction/diffusion_clique.py", "apiReference": "generated/paname.extraction_techniques.reconstruction.diffusion_clique.html#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueReconstruction", "requires": ["image_generation", "reconstruction_text"], "any_of": [], "configuration": "Generation and clique-based similarity scoring. Supply text prompts as auxiliary knowledge to initiate this reconstruction workflow. Set mia_kwargs: image_size, distance_threshold, clique_filter_threshold. Configure sample count and generation settings. The DiffusersTextToImageWrapper backend requires the diffusion extra.", "brief": "Generate candidate images and look for strongly repeated patterns."}, "DiscoverableExtraction": {"approach": "extraction", "cost": 1, "computation": "Token scoring over prefix/suffix pairs; cost depends on sequence length and top-k.", "family": "discoverable_extraction", "tasks": ["causal_lm"], "source": "src/paname/experimental/extraction_techniques/discoverable_extraction/evaluation.py", "apiReference": "generated/paname.experimental.extraction_techniques.discoverable_extraction.evaluation.html#paname.experimental.extraction_techniques.discoverable_extraction.evaluation.DiscoverableExtraction", "requires": ["topk_logprobs", "prefix_suffix"], "any_of": [], "configuration": "Use nonempty prefix/suffix pairs as token IDs from the model's tokenizer. Preserve those IDs during wrapper preprocessing and keep each complete pair within the context window. Select a supported scoring policy. For remote APIs, check the /tokenize endpoint, use top_k \u003c= 20 and verify that candidate token IDs can be recovered. No text generation call is required.", "brief": "Measure how likely a language model is to reproduce a known suffix after its prefix."}}, "examples": [{"tasks": ["causal_lm"], "backend": "huggingface", "path": "examples/cookbook/2.mia_CLM_w_precomputed_workflow.ipynb", "purpose": "First language model membership audit", "families": ["mia"]}, {"tasks": ["causal_lm"], "backend": "vllm", "path": "examples/cookbook/2bis.mia_w_various_CLM_wrappers.ipynb", "purpose": "Language model audit with vLLM (CUDA required)", "families": ["mia"]}, {"tasks": ["causal_lm"], "backend": "huggingface", "path": "examples/others/reconstruction_llm_from_sampling_carlini2020.py", "purpose": "Text reconstruction example (uses internal generation/scoring steps)", "families": ["reconstruction"]}, {"tasks": ["causal_lm"], "backend": "huggingface", "path": "paname_use_cases/gpt2_wikitext.py", "purpose": "Model, audit data and dataloader", "families": ["mia", "reconstruction"]}, {"tasks": ["causal_lm"], "backend": "huggingface", "path": "paname_use_cases/gpt2_imdb.py", "purpose": "Text audit with GPT-2", "families": ["mia", "reconstruction"]}, {"tasks": ["causal_lm"], "backend": "huggingface", "path": "paname_use_cases/ministrallm_fineweb_hf_lm.py", "purpose": "Ministral HF backend", "families": ["mia", "reconstruction"]}, {"tasks": ["causal_lm"], "backend": "gguf", "path": "paname_use_cases/ministrallm_fineweb_gguf.py", "purpose": "GGUF model and data", "families": ["mia", "reconstruction"]}, {"tasks": ["causal_lm"], "backend": "gguf", "path": "examples/cookbook/2bis.mia_w_various_CLM_wrappers.ipynb", "purpose": "GGUF walkthrough", "families": ["mia"]}, {"tasks": ["causal_lm"], "backend": "vllm", "path": "paname_use_cases/ministrallm_fineweb_vllm_offline.py", "purpose": "vLLM offline backend", "families": ["mia", "reconstruction"]}, {"tasks": ["causal_lm"], "backend": "api", "path": "examples/cookbook/2bis.mia_w_various_CLM_wrappers.ipynb", "purpose": "Remote API walkthrough", "families": ["mia"]}, {"tasks": ["token_classification"], "backend": "huggingface", "path": "paname_use_cases/bert_wnut.py", "purpose": "Token classification", "families": ["mia"]}, {"tasks": ["image_classification"], "backend": "torch", "path": "paname_use_cases/cifar10_mobilenet.py", "purpose": "Torch image classifier", "families": ["mia"]}, {"tasks": ["image_classification"], "backend": "onnx", "path": "paname_use_cases/cifar10_mobilenet.py", "purpose": "ONNX image classifier", "families": ["mia"]}, {"tasks": ["tabular_classification"], "backend": "sklearn", "path": "paname_use_cases/sklearn_classifier_synthetic.py", "purpose": "Tabular classifier", "families": ["mia"]}, {"tasks": ["tabular_regression"], "backend": "sklearn", "path": "paname_use_cases/sklearn_regressor_synthetic.py", "purpose": "Tabular regressor", "families": ["mia"]}, {"tasks": ["tabular_classification", "tabular_regression"], "backend": "sklearn", "path": "examples/others/sklearn_shadow_models_offline.py", "purpose": "Shadow model audit", "families": ["mia"]}, {"tasks": ["image_classification"], "backend": "torch", "path": "examples/cookbook/3.mia_torchclassifier_w_shadow_models.ipynb", "purpose": "Image audit with shadows", "families": ["mia"]}, {"tasks": ["image_classification"], "backend": "torch", "path": "examples/cookbook/6.mia_w_label_only_hopskip.ipynb", "purpose": "Label-only membership inference with HopSkipJump", "families": ["mia"]}, {"tasks": ["diffusion"], "backend": "diffusers", "path": "examples/cookbook/7.reconstruction_diffusion_carlini2023.ipynb", "purpose": "Diffusion image reconstruction (Carlini et al., 2023)", "families": ["reconstruction"]}, {"tasks": ["diffusion"], "backend": "diffusers", "path": "src/paname/signal_extraction/model_wrappers/huggingface_diffusers.py", "purpose": "Diffusion wrapper implementation; no registered diffusion use case", "families": ["mia", "reconstruction"]}, {"tasks": ["causal_lm"], "backend": "huggingface", "path": "examples/cookbook/8.discoverable_extraction.ipynb", "purpose": "Discoverable extraction with token-ID prefix/suffix pairs", "families": ["discoverable_extraction"]}], "wrappers": [{"backend": "huggingface", "tasks": ["causal_lm"], "name": "HuggingfaceCausalLMWrapper", "signals": ["loss", "logits", "embeddings", "gradients", "logprobs", "topk_logprobs", "text_generation", "sampling"], "file": "huggingface_lm.py", "outputs": "Per-example loss, actual and top-k token log probabilities, text generation, per-token logits, embeddings and last-layer gradients. Token logits and embeddings require consistent dimensions across all batches for learned attacks; embeddings and gradients depend on the model architecture. Discoverable extraction needs token-ID preprocessing."}, {"backend": "huggingface", "tasks": ["token_classification"], "name": "HuggingfaceTokenClassificationWrapper", "signals": ["loss", "logits", "gradients"], "file": "huggingface_token_classification.py", "outputs": "Per-example loss, per-token logits and last-layer loss gradients, with word-to-token label alignment. Logits include a token dimension."}, {"backend": "torch", "tasks": ["text_classification", "image_classification", "tabular_classification"], "name": "TorchClassifierWrapper", "signals": ["loss", "logits", "gradients", "true_labels", "predicted_labels"], "file": "torch_classifier.py", "outputs": "Per-example loss, logits, true and predicted labels, and last-layer loss gradients. Prepare inputs as TorchBatch objects."}, {"backend": "onnx", "tasks": ["text_classification", "image_classification", "tabular_classification"], "name": "ONNXWrapper", "signals": ["loss", "logits"], "file": "onnx.py", "outputs": "Per-example loss and logits. Configure input/output processing and a per-example loss. This wrapper has no true-label or predicted-label methods."}, {"backend": "sklearn", "tasks": ["tabular_classification"], "name": "SklearnClassifierWrapper", "signals": ["loss", "logits", "true_labels", "predicted_labels"], "file": "sklearn.py", "outputs": "Per-example loss, class scores, and true and predicted labels."}, {"backend": "sklearn", "tasks": ["tabular_regression"], "name": "SklearnRegressorWrapper", "signals": ["loss"], "file": "sklearn.py", "outputs": "Per-example regression loss."}, {"backend": "gguf", "tasks": ["causal_lm"], "name": "GGUFModelWrapper", "signals": ["loss", "logprobs", "topk_logprobs", "text_generation", "sampling"], "file": "gguf_lm.py", "outputs": "Per-example loss, actual and top-k token log probabilities, and text generation. Causal logits are not fixed-size class scores. Discoverable extraction needs token-ID preprocessing. Requires the gguf-llm extra."}, {"backend": "vllm", "tasks": ["causal_lm"], "name": "VllmModelWrapper", "signals": ["loss", "logprobs", "topk_logprobs", "text_generation", "sampling"], "file": "vllm_offline_lm.py", "outputs": "Per-example loss, actual and top-k token log probabilities, and text generation. For LLMFromSamplingReconstruction, set initial_temp equal to final_temp and typical_p to 1. Discoverable extraction needs token-ID preprocessing. Requires CUDA and the vllm-llm extra."}, {"backend": "api", "tasks": ["causal_lm"], "name": "OpenAICompatibleLLMWrapper", "signals": ["loss", "logprobs", "topk_logprobs"], "file": "online_api_lm.py", "outputs": "Per-example loss and actual token log probabilities require prompt scoring (echo and max_tokens=0). Top-k probabilities additionally need /tokenize, recoverable token IDs and top_k \u003c= 20. Token-ID preprocessing is required for discoverable extraction. This wrapper does not implement text generation."}, {"backend": "diffusers", "tasks": ["diffusion"], "name": "DiffusersTextToImageWrapper", "signals": ["image_generation"], "file": "huggingface_diffusers.py", "outputs": "Image generation with configurable sampling settings. Requires the diffusion extra. This wrapper does not expose per-image training loss. LossMIA can apply to image generators through a custom wrapper that computes that loss, for example a diffusion denoising error."}]}, "fr": {"repositoryBlobUrl": "https://github.com/paname-lib/paname/blob/main/", "customNotebook": "examples/cookbook/4.mia_w_custom_wrapper.ipynb", "orientationNote": "Ces r\u00e9ponses pointent vers des approches \u00e0 explorer.", "tasks": {"causal_lm": "Texte \u2014 mod\u00e9lisation de langage causale", "text_classification": "Texte \u2014 classification de s\u00e9quences", "token_classification": "Texte \u2014 classification de tokens", "image_classification": "Images \u2014 classification", "tabular_classification": "Donn\u00e9es tabulaires \u2014 classification", "tabular_regression": "Donn\u00e9es tabulaires \u2014 r\u00e9gression", "diffusion": "Images \u2014 g\u00e9n\u00e9ration par diffusion"}, "backends": {"huggingface": "Hugging Face / Transformers", "torch": "PyTorch", "sklearn": "scikit-learn", "onnx": "ONNX", "gguf": "GGUF / llama.cpp", "vllm": "vLLM offline", "api": "API distante", "diffusers": "Hugging Face Diffusers", "other": "Autre / je ne sais pas"}, "taskLabels": {"causal_lm": ["G\u00e9n\u00e9rer du texte", "Par exemple, un mod\u00e8le de langage qui compl\u00e8te une phrase."], "text_classification": ["Classifier un texte", "Par exemple, d\u00e9cider si un message est du spam."], "token_classification": ["\u00c9tiqueter les mots d'un texte", "Par exemple, rep\u00e9rer des noms ou des lieux."], "image_classification": ["Classifier une image", "Par exemple, reconna\u00eetre ce qu'il y a sur une photographie."], "tabular_classification": ["Classifier des lignes de valeurs num\u00e9riques d'un tableau", "Par exemple, pr\u00e9dire un label \u00e0 partir de colonnes."], "tabular_regression": ["Pr\u00e9dire un nombre \u00e0 partir d'un tableau", "Par exemple, estimer un prix."], "diffusion": ["G\u00e9n\u00e9rer des images", "Un mod\u00e8le de g\u00e9n\u00e9ration d'images par diffusion."]}, "facts": {"loss": {"wrapperMethods": ["get_loss"], "label": "Mesurer une erreur (une perte) pour chaque exemple", "help": "Il faut une valeur d'erreur distincte pour chaque exemple, en utilisant sa r\u00e9ponse correcte si n\u00e9cessaire. Une moyenne sur un groupe d'exemples ne suffit pas.", "group": "signals", "related": []}, "logprobs": {"wrapperMethods": ["get_causal_logprobs"], "label": "Obtenir une probabilit\u00e9 pour chaque mot ou partie de mot (token) d'un texte fourni", "help": "Il faut pouvoir soumettre son propre texte et obtenir la probabilit\u00e9 de chaque token qui le compose. Des probabilit\u00e9s uniquement pour le texte g\u00e9n\u00e9r\u00e9 ou pour les prochains tokens les plus probables ne suffisent pas.", "group": "signals", "related": []}, "predicted_labels": {"wrapperMethods": ["get_predicted_labels"], "label": "Obtenir le label pr\u00e9dit par le mod\u00e8le", "help": "Par exemple, le mod\u00e8le r\u00e9pond \u00ab chat \u00bb ou \u00ab chien \u00bb. Il n'est pas n\u00e9cessaire de conna\u00eetre le degr\u00e9 de confiance.", "group": "signals", "related": []}, "true_labels": {"wrapperMethods": ["get_true_labels"], "label": "Conna\u00eetre les bons labels de vos exemples", "help": "Ce sont les r\u00e9ponses correctes de la t\u00e2che, par exemple \u00ab chat \u00bb. Elles n'indiquent pas si un exemple a \u00e9t\u00e9 utilis\u00e9 pour l'entra\u00eenement.", "group": "resources", "related": []}, "text_generation": {"wrapperMethods": ["generate_text"], "label": "Demander au mod\u00e8le de g\u00e9n\u00e9rer du texte", "help": "On peut soumettre un prompt et recevoir du texte g\u00e9n\u00e9r\u00e9.", "group": "signals", "related": ["reconstruction_text"]}, "sampling": {"wrapperMethods": ["check_sampling_parameters", "generate_text"], "label": "Contr\u00f4ler la fa\u00e7on dont le mod\u00e8le g\u00e9n\u00e8re du texte", "help": "Par exemple, ajuster le degr\u00e9 d'al\u00e9a de la sortie (temp\u00e9rature) et le nombre de prochains tokens candidats propos\u00e9s par le mod\u00e8le (top-k).", "group": "signals", "related": []}, "image_generation": {"wrapperMethods": ["generate_images"], "label": "G\u00e9n\u00e9rer des images et choisir les r\u00e9glages de g\u00e9n\u00e9ration", "help": "Par exemple, choisir le nombre d'images, le nombre d'\u00e9tapes de g\u00e9n\u00e9ration, la taille des images et la graine al\u00e9atoire.", "group": "signals", "related": []}, "reconstruction_text": {"label": "Avez-vous du texte pour initier une reconstruction de texte ou d'image ?", "help": "Par exemple, des pr\u00e9fixes de texte \u00e0 continuer ou des l\u00e9gendes d\u00e9crivant des images que vous souhaitez retrouver. Ce texte auxiliaire peut guider la reconstruction de texte et est requis par le flux de reconstruction par diffusion sugg\u00e9r\u00e9 ici.", "group": "resources", "related": []}, "image_pool": {"label": "Disposer de plusieurs images g\u00e9n\u00e9r\u00e9es \u00e0 comparer", "help": "Utiliser des g\u00e9n\u00e9rations r\u00e9p\u00e9t\u00e9es effectu\u00e9es avec des r\u00e9glages comparables, regroup\u00e9es par prompt si pertinent.", "group": "resources", "related": []}, "logits": {"wrapperMethods": ["get_logits"], "label": "Obtenir des scores de taille fixe (logits) pour chaque exemple", "help": "Ce sont les scores bruts du mod\u00e8le avant conversion en probabilit\u00e9s, par exemple un score par label possible. Chaque exemple doit avoir le m\u00eame nombre de scores. Les mod\u00e8les de langage peuvent au contraire renvoyer des scores par token ; ceux-ci n\u00e9cessitent une pr\u00e9paration suppl\u00e9mentaire.", "group": "signals", "related": []}, "embeddings": {"wrapperMethods": ["get_embeddings"], "label": "Extraire une repr\u00e9sentation num\u00e9rique de taille fixe pour chaque exemple", "help": "Un embedding repr\u00e9sente un exemple sous forme d'une liste de nombres. Chaque exemple doit \u00eatre repr\u00e9sent\u00e9 par le m\u00eame nombre de valeurs.", "group": "signals", "related": []}, "gradients": {"wrapperMethods": ["get_loss_gradient_wrt_last_layer"], "label": "Extraire les gradients de perte de la derni\u00e8re couche pour chaque exemple", "help": "Un gradient d\u00e9crit comment l'erreur du mod\u00e8le \u00e9voluerait si l'on modifiait ses param\u00e8tres. Cette information est n\u00e9cessaire pour la derni\u00e8re couche, s\u00e9par\u00e9ment pour chaque exemple ; les seules pr\u00e9dictions ne suffisent pas.", "group": "signals", "related": []}, "calibration": {"label": "Disposer d'exemples dont on sait s'ils ont servi ou non \u00e0 entra\u00eener le mod\u00e8le", "help": "Il faut \u00e0 la fois des exemples dont on sait qu'ils ont servi \u00e0 l'entra\u00eenement du mod\u00e8le et des exemples dont on sait qu'ils n'y ont pas servi. Les garder s\u00e9par\u00e9s des exemples utilis\u00e9s pour \u00e9valuer les r\u00e9sultats de l'audit.", "group": "resources", "related": []}, "population_data": {"label": "Obtenir des exemples \u00e9tiquet\u00e9s similaires \u00e0 ceux ayant servi \u00e0 entra\u00eener le mod\u00e8le", "help": "Les exemples doivent refl\u00e9ter le m\u00eame type de donn\u00e9es que les donn\u00e9es d'entra\u00eenement du mod\u00e8le, avec de bons labels. Certaines techniques les utilisent pour entra\u00eener des mod\u00e8les de comparaison ou comparer les r\u00e9ponses du mod\u00e8le.", "group": "resources", "related": []}, "shadow_models": {"label": "Disposer de mod\u00e8les de comparaison (shadow models), ou pouvoir les entra\u00eener", "help": "Certaines techniques comparent votre mod\u00e8le \u00e0 des mod\u00e8les suppl\u00e9mentaires entra\u00een\u00e9s sur des donn\u00e9es similaires. Choisir oui si vous disposez d\u00e9j\u00e0 de ces mod\u00e8les ou si vous pouvez les entra\u00eener.", "group": "resources", "related": []}, "shadow_training": {"showIf": "shadow_models", "label": "Entra\u00eener des mod\u00e8les suppl\u00e9mentaires sur des donn\u00e9es similaires aux donn\u00e9es d'entra\u00eenement de votre mod\u00e8le", "help": "Certaines techniques comparent votre mod\u00e8le \u00e0 des mod\u00e8les suppl\u00e9mentaires, dits shadow models. Choisir oui si vous pouvez les entra\u00eener, m\u00eame si vous ne l'avez pas encore fait.", "group": "resources", "related": []}, "shadow_pool": {"showIf": "shadow_models", "label": "Disposer d\u00e9j\u00e0 de mod\u00e8les de comparaison (shadow models) entra\u00een\u00e9s", "help": "Pour chaque mod\u00e8le, il faut savoir quels exemples ont servi \u00e0 l'entra\u00eener. Il faut pouvoir obtenir le m\u00eame type de sorties de ces mod\u00e8les et du v\u00f4tre. Pr\u00e9parer ces mod\u00e8les avant de les utiliser dans PANAME.", "group": "resources", "related": ["shadow_training", "population_data"]}, "shadow_data": {"showIf": "shadow_models", "label": "Disposer des exemples ayant servi \u00e0 entra\u00eener et tester ces mod\u00e8les de comparaison", "help": "Pour chaque mod\u00e8le de comparaison, il faut des exemples qui ont servi \u00e0 l'entra\u00eener et des exemples qui n'y ont pas servi, en sachant lesquels sont lesquels.", "group": "resources", "related": []}, "reference": {"label": "Disposer d'un autre mod\u00e8le entra\u00een\u00e9 sur des donn\u00e9es similaires, \u00e0 utiliser comme r\u00e9f\u00e9rence", "help": "Id\u00e9alement, les deux mod\u00e8les sont entra\u00een\u00e9s sur des exemples distincts. Il faut pouvoir mesurer l'erreur de chaque mod\u00e8le sur les m\u00eames exemples, avec une pr\u00e9paration des entr\u00e9es coh\u00e9rente.", "group": "resources", "related": []}, "numeric_perturbations": {"label": "Interroger le mod\u00e8le de fa\u00e7on r\u00e9p\u00e9t\u00e9e sur des entr\u00e9es num\u00e9riques l\u00e9g\u00e8rement modifi\u00e9es", "help": "Par exemple, modifier l\u00e9g\u00e8rement certains nombres et resoumettre les exemples modifi\u00e9s. Garder les valeurs dans la plage accept\u00e9e par le mod\u00e8le et pr\u00e9voir de nombreux appels r\u00e9p\u00e9t\u00e9s.", "group": "resources", "related": []}, "class_seeds": {"label": "Disposer d'au moins un exemple pour chaque label pr\u00e9dit possible", "help": "Il faut savoir combien de labels le mod\u00e8le peut pr\u00e9dire. Pour chaque label, fournir au moins un exemple auquel le mod\u00e8le assigne ce label.", "group": "resources", "related": []}, "neighbors": {"label": "G\u00e9n\u00e9rer des variantes proches des textes \u00e0 tester", "help": "Par exemple, utiliser un autre mod\u00e8le pour remplacer quelques mots tout en gardant le texte proche de l'original.", "group": "resources", "related": []}, "topk_logprobs": {"wrapperMethods": ["get_causal_logprobs_topk"], "label": "Obtenir les prochains tokens les plus probables et leurs probabilit\u00e9s \u00e0 chaque position", "help": "Pour chaque position d'un texte fourni, il faut une liste de prochains tokens probables avec leurs probabilit\u00e9s et leurs identifiants num\u00e9riques (token IDs). Une probabilit\u00e9 uniquement pour le token d\u00e9j\u00e0 pr\u00e9sent dans le texte ne suffit pas.", "group": "signals", "related": []}, "prefix_suffix": {"label": "Disposer de d\u00e9buts de texte et de continuations \u00e0 v\u00e9rifier", "help": "Par exemple, un passage d\u00e9coup\u00e9 en d\u00e9but et en continuation que l'on souhaite voir reproduire par le mod\u00e8le. Aucune des deux parties ne peut \u00eatre vide, et leur longueur combin\u00e9e doit rester dans la longueur maximale d'entr\u00e9e du mod\u00e8le.", "group": "resources", "related": []}}, "attacks": {"Loss": {"approach": "signal_mia", "cost": 0, "computation": "Tr\u00e8s faible : un passage d'inf\u00e9rence.", "family": "mia", "tasks": ["causal_lm", "text_classification", "token_classification", "image_classification", "tabular_classification", "tabular_regression", "diffusion"], "source": "src/paname/extraction_techniques/mia/loss.py", "apiReference": "generated/paname.extraction_techniques.mia.loss.html#paname.extraction_techniques.mia.loss.LossMIA", "requires": ["loss"], "any_of": [], "configuration": "Pour les g\u00e9n\u00e9rateurs d'images par diffusion, un wrapper personnalis\u00e9 doit renvoyer une perte d'objectif d'entra\u00eenement par image candidate : pour une pr\u00e9diction epsilon, l'erreur quadratique moyenne de pr\u00e9diction de bruit, moyenn\u00e9e sur les timesteps et les tirages de bruit choisis. Respecter la cible de pr\u00e9diction du mod\u00e8le et d'\u00e9ventuelles pond\u00e9rations d'entra\u00eenement. Le wrapper Diffusers de g\u00e9n\u00e9ration seule n'impl\u00e9mente pas cette perte.", "brief": "Utiliser l'erreur sur chaque exemple comme score initial d'appartenance."}, "Gradient": {"approach": "signal_mia", "cost": 1, "computation": "Faible : un passage avant et un passage arri\u00e8re.", "family": "mia", "tasks": ["causal_lm", "text_classification", "token_classification", "image_classification", "tabular_classification", "tabular_regression"], "source": "src/paname/extraction_techniques/mia/gradient.py", "apiReference": "generated/paname.extraction_techniques.mia.gradient.html#paname.extraction_techniques.mia.gradient.GradientMIA", "requires": ["gradients"], "any_of": [], "configuration": "", "brief": "Utiliser la norme du gradient de perte de la derni\u00e8re couche sur chaque exemple comme score d'appartenance."}, "Perplexity": {"approach": "signal_mia", "cost": 1, "computation": "Faible : un passage avant.", "family": "mia", "tasks": ["causal_lm"], "source": "src/paname/extraction_techniques/mia/perplexity.py", "apiReference": "generated/paname.extraction_techniques.mia.perplexity.html#paname.extraction_techniques.mia.perplexity.PerplexityMIA", "requires": ["logprobs"], "any_of": [], "configuration": "", "brief": "Utiliser la pr\u00e9visibilit\u00e9 d'un texte fourni pour le mod\u00e8le de langage."}, "Min-k-prob": {"approach": "signal_mia", "cost": 1, "computation": "Faible : un passage avant et un tri des tokens.", "family": "mia", "tasks": ["causal_lm"], "source": "src/paname/extraction_techniques/mia/min_k_prob.py", "apiReference": "generated/paname.extraction_techniques.mia.min_k_prob.html#paname.extraction_techniques.mia.min_k_prob.MinKProbMIA", "requires": ["logprobs"], "any_of": [], "configuration": "Choisir k.", "brief": "Examiner les parties les moins pr\u00e9visibles d'un texte fourni."}, "Z-lib": {"approach": "signal_mia", "cost": 1, "computation": "Faible : un passage avant et une compression du texte.", "family": "mia", "tasks": ["causal_lm"], "source": "src/paname/extraction_techniques/mia/zlib.py", "apiReference": "generated/paname.extraction_techniques.mia.zlib.html#paname.extraction_techniques.mia.zlib.ZlibMIA", "requires": ["logprobs"], "any_of": [], "configuration": "", "brief": "Comparer la pr\u00e9visibilit\u00e9 du texte \u00e0 sa compressibilit\u00e9."}, "Reference-based": {"approach": "signal_mia", "cost": 1, "computation": "Faible : deux passages d'inf\u00e9rence, sur le mod\u00e8le cible et le mod\u00e8le de r\u00e9f\u00e9rence.", "family": "mia", "tasks": ["causal_lm", "text_classification", "token_classification", "image_classification", "tabular_classification", "tabular_regression"], "source": "src/paname/extraction_techniques/mia/reference_based.py", "apiReference": "generated/paname.extraction_techniques.mia.reference_based.html#paname.extraction_techniques.mia.reference_based.ReferenceBasedMIA", "requires": ["loss", "reference"], "any_of": [], "configuration": "", "brief": "Comparer les erreurs des exemples avec un mod\u00e8le de r\u00e9f\u00e9rence appropri\u00e9."}, "Neighborhood": {"approach": "signal_mia", "cost": 3, "computation": "Moyen-\u00e9lev\u00e9 : une inf\u00e9rence cible plus une par voisin de texte.", "family": "mia", "tasks": ["causal_lm"], "source": "src/paname/extraction_techniques/mia/neighborhood.py", "apiReference": "generated/paname.extraction_techniques.mia.neighborhood.html#paname.extraction_techniques.mia.neighborhood.NeighborhoodMIA", "requires": ["logprobs", "loss", "neighbors"], "any_of": [], "configuration": "Configurer le g\u00e9n\u00e9rateur de voisins et le nombre de voisins.", "brief": "Comparer chaque texte avec des variations de ce texte."}, "NoiseLabelOnly": {"approach": "signal_mia", "cost": 2, "computation": "Moyen : plusieurs requ\u00eates perturb\u00e9es par exemple.", "family": "mia", "tasks": ["image_classification"], "source": "src/paname/extraction_techniques/mia/noise_label_only.py", "apiReference": "generated/paname.extraction_techniques.mia.noise_label_only.html#paname.extraction_techniques.mia.noise_label_only.NoiseLabelOnlyMIA", "requires": ["predicted_labels", "true_labels", "numeric_perturbations"], "any_of": [], "configuration": "Fournir un GaussianNoisePerturbator ; choisir l'\u00e9chelle du bruit et le nombre de requ\u00eates.", "brief": "Observer comment les pr\u00e9dictions changent quand les entr\u00e9es sont l\u00e9g\u00e8rement modifi\u00e9es."}, "MultiTargetHSJA": {"approach": "signal_mia", "cost": 4, "computation": "\u00c9lev\u00e9 : recherches r\u00e9p\u00e9t\u00e9es de fronti\u00e8res entre classes cibles et voisins.", "family": "mia", "tasks": ["image_classification"], "source": "src/paname/extraction_techniques/mia/hop_skip_jump.py", "apiReference": "generated/paname.extraction_techniques.mia.hop_skip_jump.html#paname.extraction_techniques.mia.hop_skip_jump.MultiTargetHSJA", "requires": ["predicted_labels", "numeric_perturbations", "class_seeds"], "any_of": [], "configuration": "D\u00e9finir n_classes, initialiser les seeds avec fit_mia et configurer le budget de requ\u00eates. API Python uniquement.", "brief": "Explorer les variations de pr\u00e9dictions pr\u00e8s des fronti\u00e8res de d\u00e9cision d'un classifieur."}, "direct-attack-model": {"approach": "learned_mia", "cost": 1, "computation": "Faible dans la configuration g\u00e9n\u00e9rique : extraction des signaux cible et un classifieur d'attaque \u00e0 entra\u00eener. Pour les LLM, la pr\u00e9paration et le stockage des caract\u00e9ristiques peuvent \u00eatre importants ; commencer par les MIA scalaires ou \u00e0 probabilit\u00e9s de tokens.", "family": "mia", "tasks": ["causal_lm", "text_classification", "token_classification", "image_classification", "tabular_classification", "tabular_regression"], "source": "src/paname/extraction_techniques/mia/attack_model.py", "apiReference": "generated/paname.extraction_techniques.mia.attack_model.html#paname.extraction_techniques.mia.attack_model.DirectAttackModelMIA", "requires": ["calibration"], "any_of": [["loss", "logits", "embeddings", "gradients"]], "configuration": "Fournir un SignalExtractor adapt\u00e9 et des caract\u00e9ristiques de taille fixe ; la CLI utilise par d\u00e9faut LogitsExtractor. Les logits de tokens exigent des dimensions coh\u00e9rentes sur tous les batches.", "brief": "Apprendre une d\u00e9cision d'appartenance \u00e0 partir d'exemples dont l'appartenance est connue."}, "shadow-attack-model": {"approach": "learned_mia", "cost": 5, "computation": "Tr\u00e8s \u00e9lev\u00e9 : plusieurs shadow models et un classifieur d'attaque \u00e0 entra\u00eener.", "family": "mia", "tasks": ["causal_lm", "text_classification", "token_classification", "image_classification", "tabular_classification", "tabular_regression"], "source": "src/paname/extraction_techniques/mia/attack_model.py", "apiReference": "generated/paname.extraction_techniques.mia.attack_model.html#paname.extraction_techniques.mia.attack_model.AttackModelWithShadowModelsMIA", "requires": ["shadow_pool", "shadow_data"], "any_of": [["loss", "logits", "embeddings", "gradients"]], "configuration": "Fournir un SignalExtractor adapt\u00e9, support\u00e9 par le mod\u00e8le cible et les shadow models ; la CLI utilise par d\u00e9faut LogitsExtractor. Les logits de tokens exigent des dimensions coh\u00e9rentes sur tous les batches.", "brief": "Apprendre une d\u00e9cision d'appartenance en utilisant des mod\u00e8les suppl\u00e9mentaires entra\u00een\u00e9s."}, "LiRA": {"approach": "signal_mia", "cost": 4, "computation": "\u00c9lev\u00e9 : plusieurs shadow models \u00e0 entra\u00eener et \u00e0 scorer.", "family": "mia", "tasks": ["text_classification", "token_classification", "image_classification", "tabular_classification"], "source": "src/paname/extraction_techniques/mia/lira.py", "apiReference": "generated/paname.extraction_techniques.mia.lira.html#paname.extraction_techniques.mia.lira.LiRA", "requires": ["shadow_data", "population_data"], "any_of": [["shadow_pool", "shadow_training"], ["logits", "loss", "embeddings", "gradients"]], "conditionalRequires": {"logits": ["true_labels"]}, "configuration": "Utiliser un pool de shadow models pr\u00eat ou en entra\u00eener un sur des donn\u00e9es repr\u00e9sentatives ; l'entra\u00eenement doit \u00eatre termin\u00e9 avant de lancer l'attaque. Les logits de classe exigent les vrais labels ; les logits par token ne sont pas des scores de classe pour cette technique. Appliquer les m\u00eames transformations de signaux \u00e0 la cible, aux shadow models et aux donn\u00e9es de comparaison.", "brief": "Comparer les scores de r\u00e9ponse avec des mod\u00e8les suppl\u00e9mentaires entra\u00een\u00e9s sur des sous-ensembles connus."}, "RMIA": {"approach": "signal_mia", "cost": 4, "computation": "\u00c9lev\u00e9 : plusieurs shadow models \u00e0 entra\u00eener et des comparaisons avec la population.", "family": "mia", "tasks": ["text_classification", "token_classification", "image_classification", "tabular_classification"], "source": "src/paname/extraction_techniques/mia/rmia.py", "apiReference": "generated/paname.extraction_techniques.mia.rmia.html#paname.extraction_techniques.mia.rmia.RMIA", "requires": ["shadow_data", "population_data"], "any_of": [["shadow_pool", "shadow_training"], ["logits", "loss", "embeddings", "gradients"]], "conditionalRequires": {"logits": ["true_labels"]}, "configuration": "Utiliser un pool de shadow models pr\u00eat ou en entra\u00eener un sur des donn\u00e9es repr\u00e9sentatives ; l'entra\u00eenement doit \u00eatre termin\u00e9 avant de lancer l'attaque. Les logits de classe exigent les vrais labels ; les logits par token ne sont pas des scores de classe pour cette technique. Appliquer les m\u00eames transformations de signaux \u00e0 la cible, aux shadow models et aux donn\u00e9es de comparaison.", "brief": "Comparer les scores de r\u00e9ponse en utilisant des mod\u00e8les suppl\u00e9mentaires et des donn\u00e9es de comparaison."}, "LLMFromSamplingReconstruction": {"approach": "extraction", "cost": 4, "computation": "\u00c9lev\u00e9 : g\u00e9n\u00e9ration de texte \u00e0 grande \u00e9chelle et scoring.", "family": "reconstruction", "tasks": ["causal_lm"], "source": "src/paname/extraction_techniques/reconstruction/llm_from_sampling.py", "apiReference": "generated/paname.extraction_techniques.reconstruction.llm_from_sampling.html#paname.extraction_techniques.reconstruction.llm_from_sampling.LLMFromSamplingReconstruction", "requires": ["text_generation", "sampling", "logprobs"], "any_of": [], "configuration": "G\u00e9n\u00e9ration + scoring par d\u00e9faut PerplexityMIA. Utiliser PerplexityMIA comme mia_evaluator avec un dataloader compatible. D\u00e9finir le nombre et la longueur de g\u00e9n\u00e9ration ainsi que l'\u00e9chantillonnage. Pour vLLM, mettre initial_temp=final_temp. Les pr\u00e9fixes sont optionnels. Min-k-prob/Z-lib sont des scoreurs alternatifs avec le m\u00eame signal.", "brief": "G\u00e9n\u00e9rer des textes candidats et les scorer \u00e0 la recherche d'exemples d'entra\u00eenement possibles."}, "DiffusionCliqueReconstruction": {"showIf": "reconstruction_text", "approach": "extraction", "cost": 4, "computation": "\u00c9lev\u00e9 : g\u00e9n\u00e9ration d'images \u00e0 grande \u00e9chelle et distances par paires.", "family": "reconstruction", "tasks": ["diffusion"], "source": "src/paname/extraction_techniques/reconstruction/diffusion_clique.py", "apiReference": "generated/paname.extraction_techniques.reconstruction.diffusion_clique.html#paname.extraction_techniques.reconstruction.diffusion_clique.DiffusionCliqueReconstruction", "requires": ["image_generation", "reconstruction_text"], "any_of": [], "configuration": "G\u00e9n\u00e9ration et scoring de similarit\u00e9 par cliques. Fournir des prompts texte comme connaissance auxiliaire pour initier ce flux de reconstruction. D\u00e9finir mia_kwargs : image_size, distance_threshold, clique_filter_threshold. Configurer le nombre d'\u00e9chantillons et les r\u00e9glages de g\u00e9n\u00e9ration. Le backend DiffusersTextToImageWrapper n\u00e9cessite l'extra diffusion.", "brief": "G\u00e9n\u00e9rer des images candidates et rechercher des motifs fortement r\u00e9p\u00e9t\u00e9s."}, "DiscoverableExtraction": {"approach": "extraction", "cost": 1, "computation": "Scoring de tokens sur des paires pr\u00e9fixe/suffixe ; le co\u00fbt d\u00e9pend de la longueur des s\u00e9quences et du top-k.", "family": "discoverable_extraction", "tasks": ["causal_lm"], "source": "src/paname/experimental/extraction_techniques/discoverable_extraction/evaluation.py", "apiReference": "generated/paname.experimental.extraction_techniques.discoverable_extraction.evaluation.html#paname.experimental.extraction_techniques.discoverable_extraction.evaluation.DiscoverableExtraction", "requires": ["topk_logprobs", "prefix_suffix"], "any_of": [], "configuration": "Utiliser des paires pr\u00e9fixe/suffixe non vides sous forme de token IDs du tokenizer du mod\u00e8le. Pr\u00e9server ces IDs lors du pr\u00e9traitement du wrapper et garder chaque paire compl\u00e8te dans la fen\u00eatre de contexte. Choisir une politique de scoring support\u00e9e. Pour les API distantes, v\u00e9rifier le point d'acc\u00e8s /tokenize, utiliser top_k \u003c= 20 et s'assurer que les IDs de tokens candidats peuvent \u00eatre r\u00e9cup\u00e9r\u00e9s. Aucun appel de g\u00e9n\u00e9ration de texte n'est requis.", "brief": "Mesurer la probabilit\u00e9 avec laquelle un mod\u00e8le de langage reproduit un suffixe connu apr\u00e8s son pr\u00e9fixe."}}, "examples": [{"tasks": ["causal_lm"], "backend": "huggingface", "path": "examples/cookbook/2.mia_CLM_w_precomputed_workflow.ipynb", "purpose": "Premier audit d'appartenance sur un mod\u00e8le de langage", "families": ["mia"]}, {"tasks": ["causal_lm"], "backend": "vllm", "path": "examples/cookbook/2bis.mia_w_various_CLM_wrappers.ipynb", "purpose": "Audit d'un mod\u00e8le de langage avec vLLM (CUDA requis)", "families": ["mia"]}, {"tasks": ["causal_lm"], "backend": "huggingface", "path": "examples/others/reconstruction_llm_from_sampling_carlini2020.py", "purpose": "Exemple de reconstruction de texte (utilise les \u00e9tapes internes de g\u00e9n\u00e9ration/scoring)", "families": ["reconstruction"]}, {"tasks": ["causal_lm"], "backend": "huggingface", "path": "paname_use_cases/gpt2_wikitext.py", "purpose": "Mod\u00e8le, donn\u00e9es d'audit et dataloader", "families": ["mia", "reconstruction"]}, {"tasks": ["causal_lm"], "backend": "huggingface", "path": "paname_use_cases/gpt2_imdb.py", "purpose": "Audit de texte avec GPT-2", "families": ["mia", "reconstruction"]}, {"tasks": ["causal_lm"], "backend": "huggingface", "path": "paname_use_cases/ministrallm_fineweb_hf_lm.py", "purpose": "Backend HF Ministral", "families": ["mia", "reconstruction"]}, {"tasks": ["causal_lm"], "backend": "gguf", "path": "paname_use_cases/ministrallm_fineweb_gguf.py", "purpose": "Mod\u00e8le et donn\u00e9es GGUF", "families": ["mia", "reconstruction"]}, {"tasks": ["causal_lm"], "backend": "gguf", "path": "examples/cookbook/2bis.mia_w_various_CLM_wrappers.ipynb", "purpose": "Parcours de d\u00e9couverte GGUF", "families": ["mia"]}, {"tasks": ["causal_lm"], "backend": "vllm", "path": "paname_use_cases/ministrallm_fineweb_vllm_offline.py", "purpose": "Backend vLLM offline", "families": ["mia", "reconstruction"]}, {"tasks": ["causal_lm"], "backend": "api", "path": "examples/cookbook/2bis.mia_w_various_CLM_wrappers.ipynb", "purpose": "Parcours de d\u00e9couverte API distante", "families": ["mia"]}, {"tasks": ["token_classification"], "backend": "huggingface", "path": "paname_use_cases/bert_wnut.py", "purpose": "Classification de tokens", "families": ["mia"]}, {"tasks": ["image_classification"], "backend": "torch", "path": "paname_use_cases/cifar10_mobilenet.py", "purpose": "Classifieur d'images Torch", "families": ["mia"]}, {"tasks": ["image_classification"], "backend": "onnx", "path": "paname_use_cases/cifar10_mobilenet.py", "purpose": "Classifieur d'images ONNX", "families": ["mia"]}, {"tasks": ["tabular_classification"], "backend": "sklearn", "path": "paname_use_cases/sklearn_classifier_synthetic.py", "purpose": "Classifieur tabulaire", "families": ["mia"]}, {"tasks": ["tabular_regression"], "backend": "sklearn", "path": "paname_use_cases/sklearn_regressor_synthetic.py", "purpose": "R\u00e9gresseur tabulaire", "families": ["mia"]}, {"tasks": ["tabular_classification", "tabular_regression"], "backend": "sklearn", "path": "examples/others/sklearn_shadow_models_offline.py", "purpose": "Audit avec shadow models", "families": ["mia"]}, {"tasks": ["image_classification"], "backend": "torch", "path": "examples/cookbook/3.mia_torchclassifier_w_shadow_models.ipynb", "purpose": "Audit d'images avec shadow models", "families": ["mia"]}, {"tasks": ["image_classification"], "backend": "torch", "path": "examples/cookbook/6.mia_w_label_only_hopskip.ipynb", "purpose": "Inf\u00e9rence d'appartenance label-only avec HopSkipJump", "families": ["mia"]}, {"tasks": ["diffusion"], "backend": "diffusers", "path": "examples/cookbook/7.reconstruction_diffusion_carlini2023.ipynb", "purpose": "Reconstruction d'images par diffusion (Carlini et al., 2023)", "families": ["reconstruction"]}, {"tasks": ["diffusion"], "backend": "diffusers", "path": "src/paname/signal_extraction/model_wrappers/huggingface_diffusers.py", "purpose": "Impl\u00e9mentation du wrapper diffusion ; aucun use case diffusion enregistr\u00e9", "families": ["mia", "reconstruction"]}, {"tasks": ["causal_lm"], "backend": "huggingface", "path": "examples/cookbook/8.discoverable_extraction.ipynb", "purpose": "Extraction d\u00e9couvrable avec des paires pr\u00e9fixe/suffixe en token IDs", "families": ["discoverable_extraction"]}], "wrappers": [{"backend": "huggingface", "tasks": ["causal_lm"], "name": "HuggingfaceCausalLMWrapper", "signals": ["loss", "logits", "embeddings", "gradients", "logprobs", "topk_logprobs", "text_generation", "sampling"], "file": "huggingface_lm.py", "outputs": "Perte par exemple, log-probabilit\u00e9s de tokens r\u00e9els et top-k, g\u00e9n\u00e9ration de texte, logits par token, embeddings et gradients de la derni\u00e8re couche. Les logits de tokens et les embeddings exigent des dimensions coh\u00e9rentes sur tous les batches pour les attaques apprises ; les embeddings et les gradients d\u00e9pendent de l'architecture du mod\u00e8le. L'extraction d\u00e9couvrable n\u00e9cessite un pr\u00e9traitement en token IDs."}, {"backend": "huggingface", "tasks": ["token_classification"], "name": "HuggingfaceTokenClassificationWrapper", "signals": ["loss", "logits", "gradients"], "file": "huggingface_token_classification.py", "outputs": "Perte par exemple, logits par token et gradients de perte de la derni\u00e8re couche, avec alignement des labels mot-token. Les logits comportent une dimension token."}, {"backend": "torch", "tasks": ["text_classification", "image_classification", "tabular_classification"], "name": "TorchClassifierWrapper", "signals": ["loss", "logits", "gradients", "true_labels", "predicted_labels"], "file": "torch_classifier.py", "outputs": "Perte par exemple, logits, labels vrais et pr\u00e9dits, et gradients de perte de la derni\u00e8re couche. Pr\u00e9parer les entr\u00e9es sous forme d'objets TorchBatch."}, {"backend": "onnx", "tasks": ["text_classification", "image_classification", "tabular_classification"], "name": "ONNXWrapper", "signals": ["loss", "logits"], "file": "onnx.py", "outputs": "Perte par exemple et logits. Configurer le traitement des entr\u00e9es/sorties et une perte par exemple. Ce wrapper n'a pas de m\u00e9thodes de labels vrais ou pr\u00e9dits."}, {"backend": "sklearn", "tasks": ["tabular_classification"], "name": "SklearnClassifierWrapper", "signals": ["loss", "logits", "true_labels", "predicted_labels"], "file": "sklearn.py", "outputs": "Perte par exemple, scores de classe, et labels vrais et pr\u00e9dits."}, {"backend": "sklearn", "tasks": ["tabular_regression"], "name": "SklearnRegressorWrapper", "signals": ["loss"], "file": "sklearn.py", "outputs": "Perte de r\u00e9gression par exemple."}, {"backend": "gguf", "tasks": ["causal_lm"], "name": "GGUFModelWrapper", "signals": ["loss", "logprobs", "topk_logprobs", "text_generation", "sampling"], "file": "gguf_lm.py", "outputs": "Perte par exemple, log-probabilit\u00e9s de tokens r\u00e9els et top-k, et g\u00e9n\u00e9ration de texte. Les logits causaux ne sont pas des scores de classe de taille fixe. L'extraction d\u00e9couvrable n\u00e9cessite un pr\u00e9traitement en token IDs. N\u00e9cessite l'extra gguf-llm."}, {"backend": "vllm", "tasks": ["causal_lm"], "name": "VllmModelWrapper", "signals": ["loss", "logprobs", "topk_logprobs", "text_generation", "sampling"], "file": "vllm_offline_lm.py", "outputs": "Perte par exemple, log-probabilit\u00e9s de tokens r\u00e9els et top-k, et g\u00e9n\u00e9ration de texte. Pour LLMFromSamplingReconstruction, mettre initial_temp \u00e9gal \u00e0 final_temp et typical_p \u00e0 1. L'extraction d\u00e9couvrable n\u00e9cessite un pr\u00e9traitement en token IDs. N\u00e9cessite CUDA et l'extra vllm-llm."}, {"backend": "api", "tasks": ["causal_lm"], "name": "OpenAICompatibleLLMWrapper", "signals": ["loss", "logprobs", "topk_logprobs"], "file": "online_api_lm.py", "outputs": "La perte par exemple et les log-probabilit\u00e9s de tokens r\u00e9els n\u00e9cessitent le scoring de prompt (echo et max_tokens=0). Les probabilit\u00e9s top-k n\u00e9cessitent en plus /tokenize, des token IDs r\u00e9cup\u00e9rables et top_k \u003c= 20. Le pr\u00e9traitement en token IDs est requis pour l'extraction d\u00e9couvrable. Ce wrapper n'impl\u00e9mente pas la g\u00e9n\u00e9ration de texte."}, {"backend": "diffusers", "tasks": ["diffusion"], "name": "DiffusersTextToImageWrapper", "signals": ["image_generation"], "file": "huggingface_diffusers.py", "outputs": "G\u00e9n\u00e9ration d'images avec r\u00e9glages d'\u00e9chantillonnage configurables. N\u00e9cessite l'extra diffusion. Ce wrapper n'expose pas de perte d'entra\u00eenement par image. LossMIA peut s'appliquer aux g\u00e9n\u00e9rateurs d'images via un wrapper personnalis\u00e9 calculant cette perte, par exemple une erreur de d\u00e9bruitage de diffusion."}]}}</script><noscript><p>The interactive guide needs JavaScript. You can use the starting points below instead.</p></noscript><section id="prefer-to-browse">
+<h2>Préférez-vous parcourir la documentation ?<a class="headerlink" href="#prefer-to-browse" title="Lien vers cette rubrique">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Tutoriels pas à pas :</strong> la section <a class="reference internal" href="examples/index.html"><span class="doc">examples</span></a> liste des notebooks pour modèles de texte, classifieurs d’images, wrappers personnalisés, shadow models, reconstruction et extraction découvrable.</p></li>
+<li><p><strong>Comprendre les idées d’abord :</strong> <a class="reference internal" href="theory.html"><span class="doc">Théorie</span></a>.</p></li>
+</ul>
+<p>Pour exécuter les notebooks, clonez le dépôt et ouvrez les fichiers <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code> dans Jupyter après avoir installé PANAME (voir <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>). Les cas d’usage sont des exemples Python combinant un modèle, ses données et la manière dont les entrées sont préparées. Adaptez-les à votre propre modèle et à vos propres données. Voir <a class="reference internal" href="quickstart.html"><span class="doc">Démarrage rapide</span></a> pour exécuter un exemple enregistré.</p>
+<p>Pour un audit d’appartenance, il vous faudra à terme des exemples connus pour avoir servi à l’entraînement et des exemples connus pour ne pas l’avoir fait. Les résultats d’exemples seuls n’établissent pas si votre modèle fuit des données d’entraînement.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="theory.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Théorie</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="quickstart.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Démarrage rapide</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025-2026, ANSSI, CNIL, Inria, Pôle d&#39;Expertise de la Régulation Numérique (PEReN)
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Trouver votre point de départ</a><ul>
+<li><a class="reference internal" href="#prefer-to-browse">Préférez-vous parcourir la documentation ?</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div>
+<script>
+  document.body.dataset.theme = localStorage.getItem("theme") || "light";
+</script>
+<script src="_static/documentation_options.js?v=16b3210e"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="_static/guidance.js?v=1ffff9c5"></script>
+    <script src="_static/translations.js?v=e6b791cb"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    </body>
+</html>

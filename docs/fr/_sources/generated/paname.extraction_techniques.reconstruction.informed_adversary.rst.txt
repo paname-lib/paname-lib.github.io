@@ -1,0 +1,22 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.extraction\_techniques.reconstruction.informed\_adversary
+================================================================
+
+.. automodule:: paname.extraction_techniques.reconstruction.informed_adversary
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      AbstractRegularizer
+      AdamOptimizer
+      CombinedRegularizer
+      InformedAdversaryReconstruction
+      MinMaxRegularizer
+      TotalVariationRegularizer
+   

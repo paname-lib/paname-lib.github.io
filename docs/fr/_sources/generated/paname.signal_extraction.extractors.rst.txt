@@ -1,0 +1,33 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.signal\_extraction.extractors
+====================================
+
+.. automodule:: paname.signal_extraction.extractors
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ActualCausalLogProbsExtractor
+      AllParametersGradientExtractor
+      AllParametersGradientReconstructionErrorExtractor
+      EmbeddingsExtractor
+      InputShapeExtractor
+      LastLayerGradientExtractor
+      LogitsExtractor
+      LossExtractor
+      MaskedLMEnergyExtractor
+      ModelOnlySignalExtractor
+      ParameterExtractor
+      PredictedLabelExtractor
+      SignalExtractor
+      TextGenerationExtractor
+      TopKCausalLogProbsExtractor
+      TrueClassLogitExtractor
+      TrueLabelExtractor
+   

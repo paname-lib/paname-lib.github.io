@@ -1,0 +1,23 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.config
+=============
+
+.. automodule:: paname.config
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      configure_logging
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Config
+   

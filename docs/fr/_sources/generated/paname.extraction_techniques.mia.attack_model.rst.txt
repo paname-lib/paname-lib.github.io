@@ -1,0 +1,22 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.extraction\_techniques.mia.attack\_model
+===============================================
+
+.. automodule:: paname.extraction_techniques.mia.attack_model
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      AbstractAttackModelMIA
+      AttackModelSignals
+      AttackModelWithShadowModelsMIA
+      AttackModelWithShadowModelsMIAState
+      DirectAttackModelMIA
+      LearnedMIAState
+   

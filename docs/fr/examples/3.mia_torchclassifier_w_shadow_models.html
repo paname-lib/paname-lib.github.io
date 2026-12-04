@@ -1,0 +1,1482 @@
+
+<!doctype html>
+<html class="no-js" lang="fr" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Recherche" href="../search.html"><link rel="next" title="Building a Custom Wrapper" href="4.mia_w_custom_wrapper.html"><link rel="prev" title="LLM MIAs – Same extraction technique, Different Back‑ends" href="2bis.mia_w_various_CLM_wrappers.html">
+        <link rel="prefetch" href="../_static/paname-logo-light.svg" as="image">
+        <link rel="prefetch" href="../_static/paname-logo-dark.svg" as="image">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>Minimal shadow model MIA on torch classifier - Documentation PANAME 0.1.0rc0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/paname.css?v=dd249c16" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #7F47DD;
+  --color-brand-secondary: #667E06;
+  --color-brand-content: #7F47DD;
+  --color-link: #512F8D;
+  --color-link--hover: #667E06;
+  --color-link--visited: #512F8D;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #7F47DD;
+  --color-sidebar-caption-text: #667E06;
+  --color-toc-title-text: #667E06;
+  --color-toc-item-text--hover: #667E06;
+  --color-toc-item: #512F8D;
+  --color-api-name: #7F47DD;
+  --color-sidebar-link-item: #512F8D;
+  --color-topic-title: #7F47DD;
+  --color-topic-title-background: color-mix(in srgb, #7F47DD 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+
+
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Documentation PANAME 0.1.0rc0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="github-link-container">
+  
+  <a class="muted-link lang-switch" href="../../examples/3.mia_torchclassifier_w_shadow_models.html" title="English version" aria-label="English version">EN</a>
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/paname-logo-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/paname-logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Recherche" name="q" aria-label="Recherche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Premiers pas</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Démarrage rapide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../find_your_start.html">Trouver votre point de départ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory.html">Théorie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributors.html">Contributeurs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contact.html">Contact et assistance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts fondamentaux</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../objects/data.html">Dataset &amp; Dataloader</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/model_wrapper.html">Model wrappers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/extraction_techniques.html">Techniques d’extraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/signal_extractor.html">Extracteurs de signaux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/reporting.html">Génération de rapports</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Exemples</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Step-by-step examples</a><input aria-label="Toggle navigation of Step-by-step examples" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1.mia_getting_started.html">Getting started with MIAs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2.mia_CLM_w_precomputed_workflow.html">Running LLM MIAs on an overfitted GPT-2 model with a reference signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2bis.mia_w_various_CLM_wrappers.html">LLM MIAs – Same extraction technique, Different Back‑ends</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Minimal shadow model MIA on torch classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4.mia_w_custom_wrapper.html">Building a Custom Wrapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5.mia_evaluation_dataset_best_practices.html">Best practices for building an MIA evaluation dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6.mia_w_label_only_hopskip.html">Label-only membership inference with HopSkipJump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7.reconstruction_diffusion_carlini2023.html">Extracting training data from a diffusion model (Carlini et al. 2023)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="8.discoverable_extraction.html">Discoverable extraction curves for a local Hugging Face model</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Sujets avancés</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../logging.html">Journalisation et diagnostics de panne</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reproducibility.html">Reproductibilité</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adding_attack.html">Ajouter une nouvelle technique d’extraction</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Référence de l'API</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../generated/paname.html">paname</a><input aria-label="Toggle navigation of paname" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.cli.html">paname.cli</a><input aria-label="Toggle navigation of paname.cli" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.cli.mia.html">paname.cli.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.cli.reconstruction.html">paname.cli.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.config.html">paname.config</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.experimental.html">paname.experimental</a><input aria-label="Toggle navigation of paname.experimental" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.experimental.cli.html">paname.experimental.cli</a><input aria-label="Toggle navigation of paname.experimental.cli" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.experimental.cli.discoverable_extraction.html">paname.experimental.cli.discoverable_extraction</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.html">paname.experimental.extraction_techniques</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.html">paname.experimental.extraction_techniques.discoverable_extraction</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques.discoverable_extraction" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.evaluation.html">paname.experimental.extraction_techniques.discoverable_extraction.evaluation</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.metrics.html">paname.experimental.extraction_techniques.discoverable_extraction.metrics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.html">paname.extraction_techniques</a><input aria-label="Toggle navigation of paname.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.extraction_techniques.configurable.html">paname.extraction_techniques.configurable</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.html">paname.extraction_techniques.mia</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.attack_model.html">paname.extraction_techniques.mia.attack_model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html">paname.extraction_techniques.mia.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.gradient.html">paname.extraction_techniques.mia.gradient</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.hop_skip_jump.html">paname.extraction_techniques.mia.hop_skip_jump</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.likelihood_ratio.html">paname.extraction_techniques.mia.likelihood_ratio</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.lira.html">paname.extraction_techniques.mia.lira</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.loss.html">paname.extraction_techniques.mia.loss</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.min_k_prob.html">paname.extraction_techniques.mia.min_k_prob</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.neighborhood.html">paname.extraction_techniques.mia.neighborhood</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.noise_label_only.html">paname.extraction_techniques.mia.noise_label_only</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.perplexity.html">paname.extraction_techniques.mia.perplexity</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.reference_based.html">paname.extraction_techniques.mia.reference_based</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.rmia.html">paname.extraction_techniques.mia.rmia</a></li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.html">paname.extraction_techniques.mia.shadow_model_pool</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia.shadow_model_pool" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.base.html">paname.extraction_techniques.mia.shadow_model_pool.base</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.local_model.html">paname.extraction_techniques.mia.shadow_model_pool.local_model</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.zlib.html">paname.extraction_techniques.mia.zlib</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.html">paname.extraction_techniques.reconstruction</a><input aria-label="Toggle navigation of paname.extraction_techniques.reconstruction" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.base.html">paname.extraction_techniques.reconstruction.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.diffusion_clique.html">paname.extraction_techniques.reconstruction.diffusion_clique</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.informed_adversary.html">paname.extraction_techniques.reconstruction.informed_adversary</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.llm_from_sampling.html">paname.extraction_techniques.reconstruction.llm_from_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.utils.html">paname.extraction_techniques.reconstruction.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.io.html">paname.io</a><input aria-label="Toggle navigation of paname.io" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.dataset.html">paname.io.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.huggingface.html">paname.io.huggingface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.sklearn.html">paname.io.sklearn</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.torch.html">paname.io.torch</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.metrics.html">paname.metrics</a><input aria-label="Toggle navigation of paname.metrics" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.base.html">paname.metrics.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.metrics.html">paname.metrics.metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.mia.html">paname.metrics.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.reconstruction.html">paname.metrics.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.mia_runner.html">paname.mia_runner</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.perturbators.html">paname.perturbators</a><input aria-label="Toggle navigation of paname.perturbators" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.base.html">paname.perturbators.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.gaussian.html">paname.perturbators.gaussian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.hsja.html">paname.perturbators.hsja</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.text_neighbors.html">paname.perturbators.text_neighbors</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.reporting.html">paname.reporting</a><input aria-label="Toggle navigation of paname.reporting" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.reporting.lang.html">paname.reporting.lang</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.reporting.report.html">paname.reporting.report</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.html">paname.signal_extraction</a><input aria-label="Toggle navigation of paname.signal_extraction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.signal_extraction.extractors.html">paname.signal_extraction.extractors</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.html">paname.signal_extraction.model_wrappers</a><input aria-label="Toggle navigation of paname.signal_extraction.model_wrappers" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html">paname.signal_extraction.model_wrappers.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.gguf_lm.html">paname.signal_extraction.model_wrappers.gguf_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_base.html">paname.signal_extraction.model_wrappers.huggingface_base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_diffusers.html">paname.signal_extraction.model_wrappers.huggingface_diffusers</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_lm.html">paname.signal_extraction.model_wrappers.huggingface_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_text_utils.html">paname.signal_extraction.model_wrappers.huggingface_text_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_token_classification.html">paname.signal_extraction.model_wrappers.huggingface_token_classification</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.online_api_lm.html">paname.signal_extraction.model_wrappers.online_api_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.onnx.html">paname.signal_extraction.model_wrappers.onnx</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.sklearn.html">paname.signal_extraction.model_wrappers.sklearn</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.text_generation_utils.html">paname.signal_extraction.model_wrappers.text_generation_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.text_sampling.html">paname.signal_extraction.model_wrappers.text_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.torch_classifier.html">paname.signal_extraction.model_wrappers.torch_classifier</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.vllm_offline_lm.html">paname.signal_extraction.model_wrappers.vllm_offline_lm</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.utils.html">paname.signal_extraction.utils</a><input aria-label="Toggle navigation of paname.signal_extraction.utils" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.utils.process_logprobs.html">paname.signal_extraction.utils.process_logprobs</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.utils.signal_transformations.html">paname.signal_extraction.utils.signal_transformations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.typing.html">paname.typing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.use_case.html">paname.use_case</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.utils.html">paname.utils</a><input aria-label="Toggle navigation of paname.utils" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.device.html">paname.utils.device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.gradient_estimation.html">paname.utils.gradient_estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.lp.html">paname.utils.lp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.resampling.html">paname.utils.resampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.seeding.html">paname.utils.seeding</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Autres informations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contact.html">Contact et assistance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../legal_notice.html">Mentions légales</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container"><div class="github-link-container">
+  
+  <a class="muted-link lang-switch" href="../../examples/3.mia_torchclassifier_w_shadow_models.html" title="English version" aria-label="English version">EN</a>
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div>
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/paname-lib/paname/blob/main/examples/cookbook/3.mia_torchclassifier_w_shadow_models.ipynb" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="Minimal-shadow-model-MIA-on-torch-classifier">
+<h1>Minimal shadow model MIA on torch classifier<a class="headerlink" href="#Minimal-shadow-model-MIA-on-torch-classifier" title="Lien vers cette rubrique">¶</a></h1>
+<section id="End-to-end-walkthrough:">
+<h2>End-to-end walkthrough:<a class="headerlink" href="#End-to-end-walkthrough:" title="Lien vers cette rubrique">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Training main model and several shadow models (specific to user’s use case) 1.1. Define hyperparameters and utility train/validation functions 1.2 Train user/target model on the CIFAR100 dataset 1.3 Train several shadow models on data sampled from the same distribution as the one used to train target model</p></li>
+<li><p>Create the interface to fit datasets, target and shadow models into PANAME’s abstraction</p></li>
+<li><p>Run <strong>AttackModelWithShadowModelsMIA</strong>, <strong>LiRA</strong> and <strong>RMIA</strong></p></li>
+<li><p>Generate a report</p></li>
+</ol>
+</section>
+<section id="Intro">
+<h2>Intro<a class="headerlink" href="#Intro" title="Lien vers cette rubrique">¶</a></h2>
+<section id="Context">
+<h3>Context<a class="headerlink" href="#Context" title="Lien vers cette rubrique">¶</a></h3>
+<p>Building on the introductory notebooks covering basic Membership Inference Attacks (MIAs) (see <code class="docutils literal notranslate"><span class="pre">`1.mias_clm.ipynb</span></code> &lt;examples/notebooks/1.mias_clm.ipynb&gt;`__ and <code class="docutils literal notranslate"><span class="pre">`1b.mias_clm_api.ipynb</span></code> &lt;examples/notebooks/1b.mias_clm_api.ipynb&gt;`__), we now explore MIAs utilizing <strong>shadow models</strong>. We avoided this approach in the earlier notebooks because it is highly compute-intensive, requiring the attacker to from-scratch train <span class="math notranslate nohighlight">\(K\)</span> separate models similar to the target. Exploring it now, however,
+allows us to showcase the more complex programmatic mechanisms required to execute state-of-the-art MIAs.</p>
+<p>The core idea of a shadow model attack is to train separate proxy models (the « shadow models ») to mimic the target model’s behavior. By controlling the training data of these shadow models, the attacker can learn precise statistical patterns that distinguish « seen » (member) data from « unseen » (non-member) data.</p>
+<p>This approach relies on a specific threat model with two main assumptions regarding the attacker’s capabilities:</p>
+<ul class="simple">
+<li><p><strong>Data Access:</strong> The attacker has access to a <em>population dataset</em> drawn from the same underlying distribution (IID) as the target model’s training data.</p></li>
+<li><p><strong>Training Knowledge:</strong> The attacker knows (and has the compute to replicate) the target model’s exact training pipeline, including its architecture and hyperparameters.</p></li>
+</ul>
+<p>Using a training function (<code class="docutils literal notranslate"><span class="pre">train_fn()</span></code>) and the <code class="docutils literal notranslate"><span class="pre">population_dataset</span></code>, the attacker repeatedly samples subsets of the data to train <span class="math notranslate nohighlight">\(K\)</span> shadow models. Crucially, the attacker has ground-truth knowledge of exactly which samples were included in the training set of the <span class="math notranslate nohighlight">\(k\)</span>-th shadow model, and which were left out.</p>
+<p>Once the shadow models are trained, various techniques can be employed to exploit the behavioral differences between members and non-members. These include:</p>
+<ul class="simple">
+<li><p><strong>Likelihood Ratio Tests:</strong> Establishing statistical thresholds based on confidence scores (e.g., <code class="docutils literal notranslate"><span class="pre">`LiRA</span></code> &lt;../../../src/paname/extraction_techniques/mia/lira.py&gt;`__, <code class="docutils literal notranslate"><span class="pre">`RMIA</span></code> &lt;../../../src/paname/extraction_techniques/mia/rmia.py&gt;`__).</p></li>
+<li><p><strong>Attack Models (Meta-classifiers):</strong> Training a secondary binary classifier on the outputs of the shadow models to predict membership (<code class="docutils literal notranslate"><span class="pre">`Attack</span> <span class="pre">Model</span> <span class="pre">with</span> <span class="pre">Shadow</span> <span class="pre">Models</span></code> &lt;../../../src/paname/extraction_techniques/mia/attack_model.py&gt;`__).</p></li>
+</ul>
+<p>Finally, these learned patterns or statistical thresholds are applied to the outputs of the <em>target</em> model to confidently infer whether a specific sample was part of its original training set.</p>
+<p><em>See section 1.3 for shadow model training.</em></p>
+</section>
+</section>
+<section id="0.Imports">
+<h2>0.Imports<a class="headerlink" href="#0.Imports" title="Lien vers cette rubrique">¶</a></h2>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">cast</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span><span class="p">,</span> <span class="n">TensorDataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span> <span class="k">as</span> <span class="n">TorchDataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torchvision</span><span class="w"> </span><span class="kn">import</span> <span class="n">transforms</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torchvision.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResNet</span><span class="p">,</span> <span class="n">ResNet18_Weights</span><span class="p">,</span> <span class="n">resnet18</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">PACKAGE_PATH</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.extraction_techniques.mia.attack_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">AttackModelWithShadowModelsMIA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.extraction_techniques.mia.lira</span><span class="w"> </span><span class="kn">import</span> <span class="n">LiRA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.extraction_techniques.mia.rmia</span><span class="w"> </span><span class="kn">import</span> <span class="n">RMIA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.extraction_techniques.mia.shadow_model_pool.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResamplingDetails</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.extraction_techniques.mia.shadow_model_pool.local_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalModelShadowModelPool</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.io.torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_dataloader_builder_torch</span><span class="p">,</span> <span class="n">make_mia_dataset_torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.metrics.mia</span><span class="w"> </span><span class="kn">import</span> <span class="n">MIAResult</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.reporting.report</span><span class="w"> </span><span class="kn">import</span> <span class="n">display_report_in_notebook</span><span class="p">,</span> <span class="n">generate_mia_report</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.extractors</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogitsExtractor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.model_wrappers.torch_classifier</span><span class="w"> </span><span class="kn">import</span> <span class="n">TorchClassifierWrapper</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.utils.resampling</span><span class="w"> </span><span class="kn">import</span> <span class="n">indices_to_mask</span><span class="p">,</span> <span class="n">resampling_indices_strict_half</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">SEED</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">SEED</span><span class="p">)</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">SEED</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">SEED</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="1.-Training-main-model-and-several-shadow-models-(specific-to-user's-use-case)">
+<h2>1. Training main model and several shadow models (specific to user’s use case)<a class="headerlink" href="#1.-Training-main-model-and-several-shadow-models-(specific-to-user's-use-case)" title="Lien vers cette rubrique">¶</a></h2>
+<p>The user has to provide a model to run membership inference attacks. In this notebook, we train a model on CIFAR data.</p>
+<section id="1.1-Define-hyperparameters-and-utility-train/validation-functions">
+<h3>1.1 Define hyperparameters and utility train/validation functions<a class="headerlink" href="#1.1-Define-hyperparameters-and-utility-train/validation-functions" title="Lien vers cette rubrique">¶</a></h3>
+<p><strong>Hyperparametters and setup</strong></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+
+<span class="n">TEST_MODE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"PANAME_TEST_MODE"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>
+
+<span class="n">N_EPOCHS</span> <span class="o">=</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">TEST_MODE</span> <span class="k">else</span> <span class="mi">100</span>
+
+<span class="c1"># DATASET</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">20</span> <span class="k">if</span> <span class="n">TEST_MODE</span> <span class="k">else</span> <span class="mi">1000</span>
+
+<span class="c1"># TARGET MODEL</span>
+<span class="n">T_BATCH_SIZE</span> <span class="o">=</span> <span class="mi">128</span>  <span class="c1"># Batch size used to train target model</span>
+<span class="n">N_TARGET_EPOCHS</span> <span class="o">=</span> <span class="n">N_EPOCHS</span>  <span class="c1"># Number of epochs used to train target model</span>
+<span class="n">classifier_hidden_units</span> <span class="o">=</span> <span class="mi">64</span> <span class="k">if</span> <span class="n">TEST_MODE</span> <span class="k">else</span> <span class="mi">512</span>
+<span class="n">classifier_hidden_layers</span> <span class="o">=</span> <span class="mi">2</span>
+
+<span class="c1"># SHADOW MODELS</span>
+<span class="n">N_SHADOW_MODELS</span> <span class="o">=</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">TEST_MODE</span> <span class="k">else</span> <span class="mi">4</span>  <span class="c1"># Number of shadow models to train</span>
+<span class="k">assert</span> <span class="n">N_SHADOW_MODELS</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span>  <span class="c1"># Need even number of shadow models for proper resampling</span>
+<span class="n">N_SHADOW_EPOCHS</span> <span class="o">=</span> <span class="n">N_EPOCHS</span>
+<span class="n">S_BATCH_SIZE</span> <span class="o">=</span> <span class="mi">128</span>  <span class="c1"># Batch size used to train shadow models</span>
+
+<span class="n">N_AUDIT_SAMPLES</span> <span class="o">=</span> <span class="mi">10</span> <span class="k">if</span> <span class="n">TEST_MODE</span> <span class="k">else</span> <span class="mi">250</span>  <span class="c1"># Number of samples to draw from each member and non member datasets</span>
+
+<span class="c1"># TRAINING</span>
+<span class="n">LEARNING_RATE</span> <span class="o">=</span> <span class="mf">1e-3</span>
+</pre></div>
+</div>
+</div>
+<p><strong>Define a training and evaluation function</strong> (that will be used to train the user’s target model and the adversary’s shadow models)</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">build_classifier_model</span><span class="p">(</span><span class="n">hidden_units</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">hidden_layers</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ResNet</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build a pretrained ResNet-18 with a custom CIFAR-100 classification head."""</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">resnet18</span><span class="p">(</span><span class="n">weights</span><span class="o">=</span><span class="n">ResNet18_Weights</span><span class="o">.</span><span class="n">IMAGENET1K_V1</span><span class="p">)</span>
+    <span class="n">input_features</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">fc</span><span class="o">.</span><span class="n">in_features</span><span class="p">)</span>
+    <span class="n">classifier</span> <span class="o">=</span> <span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">input_features</span><span class="p">,</span> <span class="n">hidden_units</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">()]</span>
+
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">hidden_layers</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">classifier</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden_units</span><span class="p">,</span> <span class="n">hidden_units</span><span class="p">))</span>
+        <span class="n">classifier</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">())</span>
+
+    <span class="n">classifier</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden_units</span><span class="p">,</span> <span class="mi">100</span><span class="p">))</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">set_submodule</span><span class="p">(</span><span class="s2">"fc"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="o">*</span><span class="n">classifier</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">model</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">train_classifier_model</span><span class="p">(</span>
+    <span class="n">base_model</span><span class="p">:</span> <span class="n">ResNet</span><span class="p">,</span>
+    <span class="n">dataloader</span><span class="p">:</span> <span class="n">DataLoader</span><span class="p">,</span>
+    <span class="n">optimizer_class</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Optimizer</span><span class="p">],</span>
+    <span class="n">epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">lr</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span>
+    <span class="n">device</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ResNet</span><span class="p">:</span>
+
+    <span class="k">if</span> <span class="n">device</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
+
+    <span class="n">criterion</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>
+    <span class="n">optimizer</span> <span class="o">=</span> <span class="n">optimizer_class</span><span class="p">(</span><span class="n">base_model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">lr</span><span class="p">,</span> <span class="n">weight_decay</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+    <span class="n">base_model</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+    <span class="n">classifier</span> <span class="o">=</span> <span class="n">base_model</span><span class="o">.</span><span class="n">fc</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+
+    <span class="n">cnn_backbone</span> <span class="o">=</span> <span class="n">base_model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+    <span class="n">cnn_backbone</span><span class="o">.</span><span class="n">set_submodule</span><span class="p">(</span><span class="s2">"fc"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Identity</span><span class="p">())</span>
+
+    <span class="c1"># Extract features beforehand to optimize training exec time</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Proceeding with feature extraction ..."</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">_i</span><span class="p">,</span> <span class="n">batch</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tqdm</span><span class="p">(</span><span class="n">dataloader</span><span class="p">)):</span>
+            <span class="n">images</span> <span class="o">=</span> <span class="n">batch</span><span class="p">[</span><span class="s2">"img"</span><span class="p">]</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+            <span class="n">labels</span> <span class="o">=</span> <span class="n">batch</span><span class="p">[</span><span class="s2">"fine_label"</span><span class="p">]</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
+            <span class="n">features</span> <span class="o">=</span> <span class="n">cnn_backbone</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
+            <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">features</span><span class="p">)</span>
+            <span class="n">y</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span>
+
+        <span class="c1"># concatenate everything</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+
+    <span class="c1"># Enable batching for features</span>
+    <span class="n">feature_dataset</span> <span class="o">=</span> <span class="n">TensorDataset</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="n">feature_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">feature_dataset</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="n">dataloader</span><span class="o">.</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">_epoch</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">epochs</span><span class="p">),</span> <span class="n">leave</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="n">overall_loss</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">_i</span><span class="p">,</span> <span class="n">batch</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">feature_loader</span><span class="p">):</span>
+            <span class="n">f</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">batch</span>
+            <span class="n">f</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+            <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+            <span class="n">outputs</span> <span class="o">=</span> <span class="n">classifier</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+
+            <span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+
+            <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+            <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+
+            <span class="n">overall_loss</span> <span class="o">+=</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Model fine-tuning complete."</span><span class="p">)</span>
+
+    <span class="n">base_model</span><span class="o">.</span><span class="n">set_submodule</span><span class="p">(</span><span class="s2">"fc"</span><span class="p">,</span> <span class="n">classifier</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">base_model</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluate_classifier_model</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">,</span>
+    <span class="n">dataloader</span><span class="p">:</span> <span class="n">DataLoader</span><span class="p">,</span>
+    <span class="n">device</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">):</span>
+
+    <span class="k">if</span> <span class="n">device</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
+
+    <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+    <span class="n">criterion</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">(</span><span class="n">reduction</span><span class="o">=</span><span class="s2">"sum"</span><span class="p">)</span>
+    <span class="n">total_loss</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">total_correct_pred</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">total_samples</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">_i</span><span class="p">,</span> <span class="n">batch</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tqdm</span><span class="p">(</span><span class="n">dataloader</span><span class="p">)):</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="n">images</span> <span class="o">=</span> <span class="n">batch</span><span class="p">[</span><span class="s2">"img"</span><span class="p">]</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+            <span class="n">labels</span> <span class="o">=</span> <span class="n">batch</span><span class="p">[</span><span class="s2">"fine_label"</span><span class="p">]</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
+            <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
+            <span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+
+            <span class="n">predictions</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+            <span class="n">correct_preds</span> <span class="o">=</span> <span class="p">(</span><span class="n">predictions</span> <span class="o">==</span> <span class="n">labels</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+            <span class="n">total_correct_pred</span> <span class="o">+=</span> <span class="n">correct_preds</span>
+            <span class="n">total_loss</span> <span class="o">+=</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+            <span class="n">total_samples</span> <span class="o">+=</span> <span class="n">labels</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"accuracy"</span><span class="p">:</span> <span class="n">total_correct_pred</span> <span class="o">/</span> <span class="n">total_samples</span><span class="p">,</span> <span class="s2">"loss"</span><span class="p">:</span> <span class="n">total_loss</span> <span class="o">/</span> <span class="n">total_samples</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p><strong>importing the dataset</strong></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dataset</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"uoft-cs/cifar100"</span><span class="p">)</span>
+
+<span class="n">cifar100_train_dataset</span> <span class="o">=</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"train"</span><span class="p">]</span>
+<span class="n">cifar100_test_dataset</span> <span class="o">=</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"test"</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="1.2-Train-user/target-model-on-the-CIFAR100-dataset">
+<h3>1.2 Train user/target model on the CIFAR100 dataset<a class="headerlink" href="#1.2-Train-user/target-model-on-the-CIFAR100-dataset" title="Lien vers cette rubrique">¶</a></h3>
+<p>If the target model is already trained, it can be directly imported and this step can be skipped.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">base_model</span> <span class="o">=</span> <span class="n">build_classifier_model</span><span class="p">(</span><span class="n">classifier_hidden_units</span><span class="p">,</span> <span class="n">classifier_hidden_layers</span><span class="p">)</span>
+
+<span class="c1"># Data pre-processing from user by normalizing ousing imagenet mean and std</span>
+<span class="n">transform</span> <span class="o">=</span> <span class="n">transforms</span><span class="o">.</span><span class="n">Compose</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">transforms</span><span class="o">.</span><span class="n">ToTensor</span><span class="p">(),</span>
+        <span class="n">transforms</span><span class="o">.</span><span class="n">Resize</span><span class="p">((</span><span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">)),</span>
+        <span class="n">transforms</span><span class="o">.</span><span class="n">Normalize</span><span class="p">((</span><span class="mf">0.485</span><span class="p">,</span> <span class="mf">0.456</span><span class="p">,</span> <span class="mf">0.406</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.229</span><span class="p">,</span> <span class="mf">0.224</span><span class="p">,</span> <span class="mf">0.225</span><span class="p">)),</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">collate_fn</span><span class="p">(</span><span class="n">batch</span><span class="p">):</span>
+    <span class="n">imgs</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">transform</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"img"</span><span class="p">])</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">])</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="n">item</span><span class="p">[</span><span class="s2">"fine_label"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">])</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"img"</span><span class="p">:</span> <span class="n">imgs</span><span class="p">,</span> <span class="s2">"fine_label"</span><span class="p">:</span> <span class="n">labels</span><span class="p">}</span>
+
+
+<span class="c1"># Force model overfitting by training the model on a subset of train set (less data)</span>
+<span class="n">train_subset_indices</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cifar100_train_dataset</span><span class="p">)),</span> <span class="n">N</span><span class="p">)</span>
+<span class="n">cifar100_train_dataset</span> <span class="o">=</span> <span class="n">cifar100_train_dataset</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">train_subset_indices</span><span class="p">)</span>
+
+<span class="c1"># Reserve audit non-members before building the shadow population: no audit</span>
+<span class="c1"># sample may be used to train any shadow model in this offline workflow.</span>
+<span class="n">test_subset_indices</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cifar100_test_dataset</span><span class="p">)),</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">N</span> <span class="o">+</span> <span class="n">N_AUDIT_SAMPLES</span><span class="p">)</span>
+<span class="n">shadow_population_indices</span> <span class="o">=</span> <span class="n">test_subset_indices</span><span class="p">[:</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">N</span><span class="p">]</span>
+<span class="n">audit_non_member_indices</span> <span class="o">=</span> <span class="n">test_subset_indices</span><span class="p">[</span><span class="mi">2</span> <span class="o">*</span> <span class="n">N</span> <span class="p">:]</span>
+<span class="n">audit_non_member_dataset</span> <span class="o">=</span> <span class="n">cifar100_test_dataset</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">audit_non_member_indices</span><span class="p">)</span>
+<span class="c1"># Each half-population resampling split contains N shadow training samples.</span>
+<span class="n">cifar100_test_dataset</span> <span class="o">=</span> <span class="n">cifar100_test_dataset</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">shadow_population_indices</span><span class="p">)</span>
+
+<span class="c1"># Hugging Face datasets support the indexed access expected by PyTorch datasets.</span>
+<span class="c1"># Cast only adapts their nominal types; data stays lazily loaded.</span>
+<span class="c1"># Define and prepare dataloaders</span>
+<span class="n">trainloader</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DataLoader</span><span class="p">(</span>
+    <span class="n">cast</span><span class="p">(</span><span class="n">TorchDataset</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">cifar100_train_dataset</span><span class="p">),</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="n">T_BATCH_SIZE</span><span class="p">,</span>
+    <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">collate_fn</span><span class="o">=</span><span class="n">collate_fn</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">testloader</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DataLoader</span><span class="p">(</span>
+    <span class="n">cast</span><span class="p">(</span><span class="n">TorchDataset</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">cifar100_test_dataset</span><span class="p">),</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="n">T_BATCH_SIZE</span><span class="p">,</span>
+    <span class="n">shuffle</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">collate_fn</span><span class="o">=</span><span class="n">collate_fn</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">target_model</span> <span class="o">=</span> <span class="n">train_classifier_model</span><span class="p">(</span>
+    <span class="n">base_model</span><span class="p">,</span> <span class="n">trainloader</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="n">N_TARGET_EPOCHS</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="n">LEARNING_RATE</span>
+<span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">evaluate_classifier_model</span><span class="p">(</span><span class="n">target_model</span><span class="p">,</span> <span class="n">testloader</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Proceeding with feature extraction ...
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 8/8 [00:00&lt;00:00, 20.02it/s]
+
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Model fine-tuning complete.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 16/16 [00:00&lt;00:00, 27.27it/s]
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;accuracy&#39;: 0.303, &#39;loss&#39;: 4.926092193603516}
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+</section>
+<section id="1.3-Train-several-shadow-models-on-data-sampled-from-the-same-distribution-as-the-one-used-to-train-target-model">
+<h3>1.3 Train several shadow models on data sampled from the same distribution as the one used to train target model<a class="headerlink" href="#1.3-Train-several-shadow-models-on-data-sampled-from-the-same-distribution-as-the-one-used-to-train-target-model" title="Lien vers cette rubrique">¶</a></h3>
+<p>In this section, we train the shadow models and save them, in order to import and use them later. If the shadow models are already trained, this step can be skipped.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">SHADOW_MODEL_PATH_PREFIX</span> <span class="o">=</span> <span class="n">PACKAGE_PATH</span> <span class="o">/</span> <span class="s2">".cache"</span> <span class="o">/</span> <span class="s2">"torch_script"</span>
+<span class="n">SHADOW_MODEL_PATH_PREFIX</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><strong>Use the test split of cifar 100 as shadow data (it follows the same distibution as the training data)</strong></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">N_POP</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">cifar100_test_dataset</span><span class="p">)</span>
+<span class="n">shadow_indices_list</span> <span class="o">=</span> <span class="n">resampling_indices_strict_half</span><span class="p">(</span><span class="n">N_SHADOW_MODELS</span><span class="p">,</span> <span class="n">N_POP</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">shadow_torch_infos</span> <span class="o">=</span> <span class="p">{}</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">shadow_indices</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">shadow_indices_list</span><span class="p">):</span>
+    <span class="c1"># Prepare subsets of shadow data</span>
+    <span class="n">shadow_model_dataset</span> <span class="o">=</span> <span class="n">cifar100_test_dataset</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">shadow_indices</span><span class="p">)</span>
+
+    <span class="c1"># New pretrained CNN</span>
+    <span class="n">shadow_model</span> <span class="o">=</span> <span class="n">build_classifier_model</span><span class="p">(</span><span class="n">classifier_hidden_units</span><span class="p">,</span> <span class="n">classifier_hidden_layers</span><span class="p">)</span>
+
+    <span class="n">shadow_model_dataloader</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DataLoader</span><span class="p">(</span>
+        <span class="n">cast</span><span class="p">(</span><span class="n">TorchDataset</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">shadow_model_dataset</span><span class="p">),</span>
+        <span class="n">batch_size</span><span class="o">=</span><span class="n">S_BATCH_SIZE</span><span class="p">,</span>
+        <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">collate_fn</span><span class="o">=</span><span class="n">collate_fn</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Train shadow model</span>
+    <span class="n">shadow_model</span> <span class="o">=</span> <span class="n">train_classifier_model</span><span class="p">(</span>
+        <span class="n">shadow_model</span><span class="p">,</span>
+        <span class="n">shadow_model_dataloader</span><span class="p">,</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">,</span>
+        <span class="n">epochs</span><span class="o">=</span><span class="n">N_SHADOW_EPOCHS</span><span class="p">,</span>
+        <span class="n">lr</span><span class="o">=</span><span class="n">LEARNING_RATE</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Save infos and model</span>
+    <span class="n">shadow_model_path</span> <span class="o">=</span> <span class="n">SHADOW_MODEL_PATH_PREFIX</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"shadow_model_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">.pth"</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">shadow_model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="n">shadow_model_path</span><span class="p">)</span>
+
+    <span class="n">shadow_torch_infos</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="n">shadow_model_path</span><span class="p">,</span> <span class="s2">"indices"</span><span class="p">:</span> <span class="n">shadow_indices</span><span class="p">}</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Training all shadow models done"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Proceeding with feature extraction ...
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 9/9 [00:00&lt;00:00, 36.81it/s]
+
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Model fine-tuning complete.
+Proceeding with feature extraction ...
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 8/8 [00:00&lt;00:00, 35.46it/s]
+
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Model fine-tuning complete.
+Proceeding with feature extraction ...
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 9/9 [00:00&lt;00:00, 34.99it/s]
+
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Model fine-tuning complete.
+Proceeding with feature extraction ...
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 8/8 [00:00&lt;00:00, 36.45it/s]
+
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Model fine-tuning complete.
+Training all shadow models done
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="2.-Building-interfaces-for-Paname">
+<h2>2. Building interfaces for Paname<a class="headerlink" href="#2.-Building-interfaces-for-Paname" title="Lien vers cette rubrique">¶</a></h2>
+<p>Paname is framework-agnostic. It aims at abstracting the extraction techniques (and thus the signal extraction such as losses &amp; logits) over :</p>
+<ul class="simple">
+<li><p>datasets / dataloaders / preprocessing</p></li>
+<li><p>models (backend, task, architecture …)</p></li>
+</ul>
+<p>Thus we require the user to write/specify</p>
+<ul class="simple">
+<li><p>a dataset (here a PyTorch dataset wrapping the HuggingFace CIFAR100 dataset)</p></li>
+<li><p>a dataloader (preprocessing + collate logics)</p></li>
+<li><p>a model wrapper such as TorchClassifierWrapper to allow signal extraction from model and dataloader</p></li>
+<li><p>model serialization (loading)</p></li>
+<li><p>the shadow model pool when shadow models are trained by the user (as it is the case in this example)</p></li>
+</ul>
+<p><strong>Build a deterministic dataloader compatible with PANAME’s torch model wrappers</strong></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Reuse the training transform for consistent preprocessing during the audit.</span>
+<span class="c1"># Deterministic dataloader builder compatible with PANAME's torch model wrappers.</span>
+<span class="n">dataloader_builder</span> <span class="o">=</span> <span class="n">make_dataloader_builder_torch</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">transform</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><strong>Prepare data</strong></p>
+<p>To perform a MIA, the attacker needs to know how the target model behaves on training (member) data vs. unseen (non-member, often test) data. With shadow model based techniques, the attacker can leverage a « population dataset » of in-Distribution non-members. Shadow models are trained on the population dataset to mimic the target model in order to learn the statistical difference beween members and non-members.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Population dataset: in-distribution non-members (CIFAR100 test split), kept in the original</span>
+<span class="c1"># order so it stays consistent with the shadow model pool resampling masks.</span>
+<span class="c1"># The HuggingFace split is adapted to the (x, y) torch convention on the fly.</span>
+<span class="n">mia_population_dataset</span> <span class="o">=</span> <span class="n">make_mia_dataset_torch</span><span class="p">(</span>
+    <span class="n">test_dataset</span><span class="o">=</span><span class="n">cifar100_test_dataset</span><span class="p">,</span> <span class="n">input_column</span><span class="o">=</span><span class="s2">"img"</span><span class="p">,</span> <span class="n">target_column</span><span class="o">=</span><span class="s2">"fine_label"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><strong>Prepare an audit dataset that contains both images used for the training of the TARGET model and images that were not used</strong></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Balanced audit sample: N_AUDIT_SAMPLES members (target training set) and</span>
+<span class="c1"># N_AUDIT_SAMPLES held-out non-members (disjoint from the shadow population).</span>
+<span class="c1"># Audit dataset: members first, then non-members (membership labels derived from the train/test</span>
+<span class="c1"># split); the HuggingFace splits are adapted to the (x, y) torch convention on the fly.</span>
+<span class="n">mia_audit_dataset</span> <span class="o">=</span> <span class="n">make_mia_dataset_torch</span><span class="p">(</span>
+    <span class="n">train_dataset</span><span class="o">=</span><span class="n">cifar100_train_dataset</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">N_AUDIT_SAMPLES</span><span class="p">)),</span>
+    <span class="n">test_dataset</span><span class="o">=</span><span class="n">audit_non_member_dataset</span><span class="p">,</span>
+    <span class="n">input_column</span><span class="o">=</span><span class="s2">"img"</span><span class="p">,</span>
+    <span class="n">target_column</span><span class="o">=</span><span class="s2">"fine_label"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><strong>Define a model loader to load saved shadow models from the provided path</strong></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">torch_loader</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
+    <span class="c1"># Prepare model architecture</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">build_classifier_model</span><span class="p">(</span><span class="n">classifier_hidden_units</span><span class="p">,</span> <span class="n">classifier_hidden_layers</span><span class="p">)</span>
+
+    <span class="c1"># Load shadow model weight</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">model</span>
+</pre></div>
+</div>
+</div>
+<p>Use PANAME’s <code class="docutils literal notranslate"><span class="pre">TorchClassifierWrapper</span></code> to extract signals from the classifiers. Its <code class="docutils literal notranslate"><span class="pre">criterion</span></code> argument defines how to compute a loss from the model’s predictions and the true labels. We use <code class="docutils literal notranslate"><span class="pre">CrossEntropyLoss</span></code> because CIFAR100 is a multiclass classification task and this is the loss used to train the models. Setting <code class="docutils literal notranslate"><span class="pre">reduction=&quot;none&quot;</span></code> returns one loss per example instead of averaging across the batch, so loss-based extraction techniques can score each example separately.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">criterion</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">(</span><span class="n">reduction</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
+<span class="n">model_wrapper</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">TorchClassifierWrapper</span><span class="p">,</span> <span class="n">criterion</span><span class="o">=</span><span class="n">criterion</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><strong>Build shadow model infos from the already trained models</strong></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model_paths</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">[</span><span class="s2">"path"</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">shadow_torch_infos</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+<span class="n">membership_masks</span> <span class="o">=</span> <span class="p">[</span><span class="n">indices_to_mask</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"indices"</span><span class="p">]),</span> <span class="n">N_POP</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">shadow_torch_infos</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+<span class="n">resampling_details</span> <span class="o">=</span> <span class="n">ResamplingDetails</span><span class="p">(</span><span class="n">membership_masks</span><span class="o">=</span><span class="n">membership_masks</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><strong>Build shadow model pool from ResamplingDetails + model loader + model wrapper</strong></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">shadow_model_pool</span> <span class="o">=</span> <span class="n">LocalModelShadowModelPool</span><span class="p">(</span>
+    <span class="n">resampling_details</span><span class="o">=</span><span class="n">resampling_details</span><span class="p">,</span>
+    <span class="n">model_paths</span><span class="o">=</span><span class="n">model_paths</span><span class="p">,</span>
+    <span class="n">model_wrapper</span><span class="o">=</span><span class="n">model_wrapper</span><span class="p">,</span>
+    <span class="n">model_loader</span><span class="o">=</span><span class="n">torch_loader</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="3.-Run-MIAs-:-AttackModelWithShadowModelsMIA,-LiRA-and-RMIA">
+<h2>3. Run MIAs : <strong>AttackModelWithShadowModelsMIA</strong>, <strong>LiRA</strong> and <strong>RMIA</strong><a class="headerlink" href="#3.-Run-MIAs-:-AttackModelWithShadowModelsMIA,-LiRA-and-RMIA" title="Lien vers cette rubrique">¶</a></h2>
+<p>LiRA and RMIA run in <strong>offline mode</strong> (<code class="docutils literal notranslate"><span class="pre">online=False</span></code>): audit members come from the target training split, and audit non-members are held out from the shadow population, so no audit sample was used to train any shadow model.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">target_model_wrapper</span> <span class="o">=</span> <span class="n">model_wrapper</span><span class="p">(</span><span class="n">target_model</span><span class="p">)</span>
+
+<span class="n">mia_dict</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"AttackModelWithShadowModelsMIA (Logits)"</span><span class="p">:</span> <span class="n">AttackModelWithShadowModelsMIA</span><span class="p">(</span>
+        <span class="n">model_wrapper</span><span class="o">=</span><span class="n">target_model_wrapper</span><span class="p">,</span>
+        <span class="n">shadow_model_pool</span><span class="o">=</span><span class="n">shadow_model_pool</span><span class="p">,</span>
+        <span class="n">signal_extractor</span><span class="o">=</span><span class="n">LogitsExtractor</span><span class="p">(),</span>
+        <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"LiRA"</span><span class="p">:</span> <span class="n">LiRA</span><span class="p">(</span>
+        <span class="n">model_wrapper</span><span class="o">=</span><span class="n">target_model_wrapper</span><span class="p">,</span>
+        <span class="n">shadow_model_pool</span><span class="o">=</span><span class="n">shadow_model_pool</span><span class="p">,</span>
+        <span class="n">online</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"RMIA"</span><span class="p">:</span> <span class="n">RMIA</span><span class="p">(</span>
+        <span class="n">model_wrapper</span><span class="o">=</span><span class="n">target_model_wrapper</span><span class="p">,</span>
+        <span class="n">shadow_model_pool</span><span class="o">=</span><span class="n">shadow_model_pool</span><span class="p">,</span>
+        <span class="n">z_sample_fraction</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+        <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span>
+        <span class="n">online</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mia_results_dict</span> <span class="o">=</span> <span class="p">{}</span>
+
+<span class="n">membership_audit</span> <span class="o">=</span> <span class="n">mia_audit_dataset</span><span class="o">.</span><span class="n">membership</span>
+
+<span class="k">for</span> <span class="n">mia_name</span><span class="p">,</span> <span class="n">mia</span> <span class="ow">in</span> <span class="n">mia_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="c1"># Fit mia</span>
+    <span class="n">mia</span><span class="o">.</span><span class="n">fit_mia</span><span class="p">(</span><span class="n">mia_population_dataset</span><span class="p">,</span> <span class="n">dataloader_builder</span><span class="p">)</span>
+    <span class="c1"># Compute mia scores</span>
+    <span class="n">mia_scores</span> <span class="o">=</span> <span class="n">mia</span><span class="o">.</span><span class="n">compute_mia_score</span><span class="p">(</span><span class="n">mia_audit_dataset</span><span class="p">,</span> <span class="n">dataloader_builder</span><span class="p">)</span>
+    <span class="c1"># Retrieve results for report generation</span>
+    <span class="n">mia_results</span> <span class="o">=</span> <span class="n">MIAResult</span><span class="p">(</span><span class="n">membership_audit</span><span class="p">,</span> <span class="n">mia_scores</span><span class="p">)</span>
+    <span class="n">mia_results_dict</span><span class="p">[</span><span class="n">mia_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">mia_results</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 2000/2000 [00:00&lt;00:00, 3418.32it/s]
+100%|██████████| 2000/2000 [00:00&lt;00:00, 3653.39it/s]
+100%|██████████| 2000/2000 [00:00&lt;00:00, 3614.04it/s]
+100%|██████████| 2000/2000 [00:00&lt;00:00, 3469.70it/s]
+100%|██████████| 500/500 [00:00&lt;00:00, 3413.29it/s]
+100%|██████████| 500/500 [00:00&lt;00:00, 3824.78it/s]
+100%|██████████| 500/500 [00:00&lt;00:00, 3482.18it/s]
+100%|██████████| 500/500 [00:00&lt;00:00, 3650.33it/s]
+100%|██████████| 500/500 [00:00&lt;00:00, 3649.96it/s]
+100%|██████████| 500/500 [00:00&lt;00:00, 3693.54it/s]
+100%|██████████| 500/500 [00:00&lt;00:00, 3647.47it/s]
+100%|██████████| 2000/2000 [00:00&lt;00:00, 3987.63it/s]
+100%|██████████| 2000/2000 [00:00&lt;00:00, 3733.81it/s]
+100%|██████████| 2000/2000 [00:00&lt;00:00, 3383.24it/s]
+100%|██████████| 2000/2000 [00:00&lt;00:00, 3645.15it/s]
+100%|██████████| 2000/2000 [00:00&lt;00:00, 3559.55it/s]
+100%|██████████| 2000/2000 [00:00&lt;00:00, 3427.08it/s]
+100%|██████████| 500/500 [00:00&lt;00:00, 4011.22it/s]
+100%|██████████| 500/500 [00:00&lt;00:00, 3604.33it/s]
+100%|██████████| 500/500 [00:00&lt;00:00, 3660.80it/s]
+100%|██████████| 500/500 [00:00&lt;00:00, 3398.46it/s]
+100%|██████████| 500/500 [00:00&lt;00:00, 3595.22it/s]
+100%|██████████| 500/500 [00:00&lt;00:00, 3646.87it/s]
+</pre></div></div>
+</div>
+</section>
+<section id="4.-Generating-the-report">
+<h2>4. Generating the report<a class="headerlink" href="#4.-Generating-the-report" title="Lien vers cette rubrique">¶</a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">OUTPUT_DIR</span> <span class="o">=</span> <span class="n">PACKAGE_PATH</span> <span class="o">/</span> <span class="s2">"output/reports/"</span>
+
+<span class="n">md_path</span> <span class="o">=</span> <span class="n">generate_mia_report</span><span class="p">(</span>
+    <span class="n">results</span><span class="o">=</span><span class="p">{</span><span class="n">mia_name</span><span class="p">:</span> <span class="n">mia_results_dict</span><span class="p">[</span><span class="n">mia_name</span><span class="p">]</span> <span class="k">for</span> <span class="n">mia_name</span> <span class="ow">in</span> <span class="n">mia_dict</span><span class="p">},</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="n">OUTPUT_DIR</span><span class="p">,</span>
+    <span class="n">filename</span><span class="o">=</span><span class="s2">"mia_shadow_report"</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"MIA Report — CIFAR 100 Classification Using a RESNET-18 Model"</span><span class="p">,</span>
+    <span class="n">generated_by</span><span class="o">=</span><span class="s2">"notebook example"</span><span class="p">,</span>
+    <span class="n">model_wrapper</span><span class="o">=</span><span class="nb">type</span><span class="p">(</span><span class="n">target_model_wrapper</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
+    <span class="n">target_model_name</span><span class="o">=</span><span class="nb">type</span><span class="p">(</span><span class="n">target_model</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Report written to: </span><span class="si">{</span><span class="n">md_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Report written to: /home/nbk/paname/src/paname/output/reports/mia_shadow_report.md
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">display_report_in_notebook</span><span class="p">(</span><span class="n">md_path</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<section id="MIA-Report-—-CIFAR-100-Classification-Using-a-RESNET-18-Model">
+<h3>MIA Report — CIFAR 100 Classification Using a RESNET-18 Model<a class="headerlink" href="#MIA-Report-—-CIFAR-100-Classification-Using-a-RESNET-18-Model" title="Lien vers cette rubrique">¶</a></h3>
+<p><em>Report generated by PANAME official v0.0.2 (Build fbf380a8cd557e6b1e92adb7b88adde0c8c6d68a).</em></p>
+<section id="Metadata">
+<h4>Metadata<a class="headerlink" href="#Metadata" title="Lien vers cette rubrique">¶</a></h4>
+<section id="Operator-Metadata">
+<h5>Operator Metadata<a class="headerlink" href="#Operator-Metadata" title="Lien vers cette rubrique">¶</a></h5>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><strong>Generated by</strong></p></td>
+<td><p>notebook example</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="Execution-Metadata">
+<h5>Execution Metadata<a class="headerlink" href="#Execution-Metadata" title="Lien vers cette rubrique">¶</a></h5>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><strong>Used Paname commit</strong></p></td>
+<td><p>fbf380a8cd557e6b1e92adb7b88adde0c8c6d68a</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Report generation date</strong></p></td>
+<td><p>2026-12-04</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Random state</strong></p></td>
+<td><p>42</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="Use-case-Metadata">
+<h5>Use-case Metadata<a class="headerlink" href="#Use-case-Metadata" title="Lien vers cette rubrique">¶</a></h5>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><strong>Target model</strong></p></td>
+<td><p>ResNet</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Model wrapper</strong></p></td>
+<td><p>TorchClassifierWrapper</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Audit set</strong></p></td>
+<td><p>500 samples (250 members / 250 non-members)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="Metrics">
+<h4>Metrics<a class="headerlink" href="#Metrics" title="Lien vers cette rubrique">¶</a></h4>
+<p>The standard error of each metric is reported in brackets. * (resp. **) indicates significance at the 5% (resp. 1%) level.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>MIA</p></th>
+<th class="head"><p>AUC</p></th>
+<th class="head"><p>TPR&#64;1%</p></th>
+<th class="head"><p>TPR&#64;0.01%</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AttackModelWithShadowModelsMIA (Logits)</p></td>
+<td><p>0.6230** (0.0249)</p></td>
+<td><p>0.0120 (0.0239)</p></td>
+<td><p>n/a</p></td>
+</tr>
+<tr class="row-odd"><td><p>LiRA</p></td>
+<td><p>0.9340** (0.0116)</p></td>
+<td><p>0.1800 (0.1317)</p></td>
+<td><p>n/a</p></td>
+</tr>
+<tr class="row-even"><td><p>RMIA</p></td>
+<td><p>0.9649** (0.0084)</p></td>
+<td><p>0.3960* (0.2023)</p></td>
+<td><p>n/a</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><strong>AUC</strong>: Illustrates the performance of the classifier : formally, it is the area under the <a class="reference external" href="mailto:TPR&#37;&#52;&#48;FPR">TPR<span>&#64;</span>FPR</a> curve for different values of FPR. Probabilistically, one can interpret that as the probability, given a {member, non-member} pair, that the mia score of the member is higher than the mia score of the non-member</p></li>
+<li><p><strong>TPR&#64;1%</strong>: Fraction of members that are classified as such when choosing an operating point where only 1% of actual non-members are classified as members. Requires at least 100 non-members in the audit set to be measurable (at least 1,000 recommended for a reliable estimate).</p></li>
+<li><p><strong>TPR&#64;0.01%</strong>: Fraction of members that are classified as such when choosing an operating point where only 0.01% of actual non-members are classified as members. Requires at least 10,000 non-members in the audit set to be measurable (at least 100,000 recommended for a reliable estimate).</p></li>
+</ul>
+<p>Note: at least one metric could not be computed and is reported as n/a. With 250 non-members in the audit set, the smallest measurable FPR is 0.4%, so a TPR at a lower FPR cannot be measured. To report a TPR at a given FPR, the audit set must contain at least 1/FPR non-members (at least 10/FPR recommended for a reliable estimate).</p>
+</section>
+<section id="ROC-Curves">
+<h4>ROC Curves<a class="headerlink" href="#ROC-Curves" title="Lien vers cette rubrique">¶</a></h4>
+</section>
+</section>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_3.mia_torchclassifier_w_shadow_models_44_1.png" src="../_images/examples_3.mia_torchclassifier_w_shadow_models_44_1.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<p>mia_shadow_report_roc.png</p>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<section id="Score-Distributions">
+<h3>Score Distributions<a class="headerlink" href="#Score-Distributions" title="Lien vers cette rubrique">¶</a></h3>
+</section>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_3.mia_torchclassifier_w_shadow_models_44_4.png" src="../_images/examples_3.mia_torchclassifier_w_shadow_models_44_4.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<p>mia_shadow_report_scores.png</p>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<hr class="docutils" />
+<p>Report generated by PANAME official v0.0.2 (Build fbf380a8cd557e6b1e92adb7b88adde0c8c6d68a). This report is a technical decision-making tool and does not constitute a certification of legal compliance issued by the CNIL.</p>
+</div>
+</div>
+<script type="application/vnd.jupyter.widget-state+json">
+{"0a55f994116c4e02b83242f6c0fb0891": {"model_module": "@jupyter-widgets/controls", "model_module_version": "1.5.0", "model_name": "FloatProgressModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "1.5.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "1.5.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_tooltip": null, "layout": "IPY_MODEL_ff5d32bbc9e44cd7990a7c8ccef52c83", "max": 2000, "min": 0, "orientation": "horizontal", "style": "IPY_MODEL_51b7e6f5ff474afd881366aa2e310255", "value": 2000}}, "312a4e092d3a428595882f1f31073dfb": {"model_module": "@jupyter-widgets/base", "model_module_version": "1.2.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "1.2.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "1.2.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "overflow_x": null, "overflow_y": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "51b7e6f5ff474afd881366aa2e310255": {"model_module": "@jupyter-widgets/controls", "model_module_version": "1.5.0", "model_name": "ProgressStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "1.5.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "1.2.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "6f5d5d470cc743f6b0e7f7fa9453bb3e": {"model_module": "@jupyter-widgets/controls", "model_module_version": "1.5.0", "model_name": "DescriptionStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "1.5.0", "_model_name": "DescriptionStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "1.2.0", "_view_name": "StyleView", "description_width": ""}}, "7bc95b43f0644de1b24c1e710f1e45b4": {"model_module": "@jupyter-widgets/controls", "model_module_version": "1.5.0", "model_name": "DescriptionStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "1.5.0", "_model_name": "DescriptionStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "1.2.0", "_view_name": "StyleView", "description_width": ""}}, "801d2e2d3c78413ba4dac522457986b4": {"model_module": "@jupyter-widgets/base", "model_module_version": "1.2.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "1.2.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "1.2.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "overflow_x": null, "overflow_y": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "8c689ef57ef64094a2555ab2f07e4e36": {"model_module": "@jupyter-widgets/controls", "model_module_version": "1.5.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "1.5.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "1.5.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_e4f31b02d87f4ce5a5c33535c0b78693", "IPY_MODEL_0a55f994116c4e02b83242f6c0fb0891", "IPY_MODEL_fa2ece54bb7445afb176a34287dc4504"], "layout": "IPY_MODEL_312a4e092d3a428595882f1f31073dfb"}}, "d54ac2c5e2e24b929f186a7cb3536421": {"model_module": "@jupyter-widgets/base", "model_module_version": "1.2.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "1.2.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "1.2.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "overflow_x": null, "overflow_y": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "e4f31b02d87f4ce5a5c33535c0b78693": {"model_module": "@jupyter-widgets/controls", "model_module_version": "1.5.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "1.5.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "1.5.0", "_view_name": "HTMLView", "description": "", "description_tooltip": null, "layout": "IPY_MODEL_801d2e2d3c78413ba4dac522457986b4", "placeholder": "\u200b", "style": "IPY_MODEL_6f5d5d470cc743f6b0e7f7fa9453bb3e", "value": "Flattening\u2007the\u2007indices:\u2007100%"}}, "fa2ece54bb7445afb176a34287dc4504": {"model_module": "@jupyter-widgets/controls", "model_module_version": "1.5.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "1.5.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "1.5.0", "_view_name": "HTMLView", "description": "", "description_tooltip": null, "layout": "IPY_MODEL_d54ac2c5e2e24b929f186a7cb3536421", "placeholder": "\u200b", "style": "IPY_MODEL_7bc95b43f0644de1b24c1e710f1e45b4", "value": "\u20072000/2000\u2007[00:00&lt;00:00,\u200719571.61\u2007examples/s]"}}, "ff5d32bbc9e44cd7990a7c8ccef52c83": {"model_module": "@jupyter-widgets/base", "model_module_version": "1.2.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "1.2.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "1.2.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "overflow_x": null, "overflow_y": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}}
+</script></section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="4.mia_w_custom_wrapper.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Building a Custom Wrapper</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="2bis.mia_w_various_CLM_wrappers.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">LLM MIAs – Same extraction technique, Different Back‑ends</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025-2026, ANSSI, CNIL, Inria, Pôle d&#39;Expertise de la Régulation Numérique (PEReN)
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Minimal shadow model MIA on torch classifier</a><ul>
+<li><a class="reference internal" href="#End-to-end-walkthrough:">End-to-end walkthrough:</a></li>
+<li><a class="reference internal" href="#Intro">Intro</a><ul>
+<li><a class="reference internal" href="#Context">Context</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#0.Imports">0.Imports</a></li>
+<li><a class="reference internal" href="#1.-Training-main-model-and-several-shadow-models-(specific-to-user's-use-case)">1. Training main model and several shadow models (specific to user’s use case)</a><ul>
+<li><a class="reference internal" href="#1.1-Define-hyperparameters-and-utility-train/validation-functions">1.1 Define hyperparameters and utility train/validation functions</a></li>
+<li><a class="reference internal" href="#1.2-Train-user/target-model-on-the-CIFAR100-dataset">1.2 Train user/target model on the CIFAR100 dataset</a></li>
+<li><a class="reference internal" href="#1.3-Train-several-shadow-models-on-data-sampled-from-the-same-distribution-as-the-one-used-to-train-target-model">1.3 Train several shadow models on data sampled from the same distribution as the one used to train target model</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#2.-Building-interfaces-for-Paname">2. Building interfaces for Paname</a></li>
+<li><a class="reference internal" href="#3.-Run-MIAs-:-AttackModelWithShadowModelsMIA,-LiRA-and-RMIA">3. Run MIAs : <strong>AttackModelWithShadowModelsMIA</strong>, <strong>LiRA</strong> and <strong>RMIA</strong></a></li>
+<li><a class="reference internal" href="#4.-Generating-the-report">4. Generating the report</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div>
+<script>
+  document.body.dataset.theme = localStorage.getItem("theme") || "light";
+</script>
+<script src="../_static/documentation_options.js?v=16b3210e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="../_static/guidance.js?v=1ffff9c5"></script>
+    <script src="../_static/translations.js?v=e6b791cb"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

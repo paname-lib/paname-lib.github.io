@@ -1,0 +1,24 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.metrics.mia
+==================
+
+.. automodule:: paname.metrics.mia
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      build_mia_metrics
+      format_tpr_fpr
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      MIAResult
+   

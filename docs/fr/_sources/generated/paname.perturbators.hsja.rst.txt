@@ -1,0 +1,17 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.perturbators.hsja
+========================
+
+.. automodule:: paname.perturbators.hsja
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      HopSkipJumpPerturbator
+   

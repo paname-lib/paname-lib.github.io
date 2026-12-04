@@ -1,0 +1,23 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.signal\_extraction.model\_wrappers.online\_api\_lm
+=========================================================
+
+.. automodule:: paname.signal_extraction.model_wrappers.online_api_lm
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      UNRECOVERABLE_TOKEN_ID
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      OpenAICompatibleLLMWrapper
+   

@@ -1,0 +1,25 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.experimental.cli
+=======================
+
+.. automodule:: paname.experimental.cli
+   :no-members:
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      build_app
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   discoverable_extraction

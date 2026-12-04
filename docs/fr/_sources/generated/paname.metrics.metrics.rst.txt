@@ -1,0 +1,23 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.metrics.metrics
+======================
+
+.. automodule:: paname.metrics.metrics
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      average_precision
+      precision_count_curve
+      precision_count_delta_curve
+      reconstruction_count
+      reconstruction_precision
+      roc_auc
+      tpr_at_fpr
+   

@@ -1,0 +1,23 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.utils
+============
+
+.. automodule:: paname.utils
+   :no-members:
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   device
+   gradient_estimation
+   lp
+   resampling
+   seeding

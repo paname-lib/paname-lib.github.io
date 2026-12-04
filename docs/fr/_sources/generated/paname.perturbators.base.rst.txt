@@ -1,0 +1,18 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.perturbators.base
+========================
+
+.. automodule:: paname.perturbators.base
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      AbstractPerturbator
+      PerturbationResult
+   

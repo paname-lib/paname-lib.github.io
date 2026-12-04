@@ -1,0 +1,32 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.signal\_extraction.model\_wrappers
+=========================================
+
+.. automodule:: paname.signal_extraction.model_wrappers
+   :no-members:
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   base
+   gguf_lm
+   huggingface_base
+   huggingface_diffusers
+   huggingface_lm
+   huggingface_text_utils
+   huggingface_token_classification
+   online_api_lm
+   onnx
+   sklearn
+   text_generation_utils
+   text_sampling
+   torch_classifier
+   vllm_offline_lm

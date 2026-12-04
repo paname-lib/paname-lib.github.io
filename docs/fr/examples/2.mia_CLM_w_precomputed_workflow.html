@@ -1,0 +1,1115 @@
+
+<!doctype html>
+<html class="no-js" lang="fr" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Recherche" href="../search.html"><link rel="next" title="LLM MIAs – Same extraction technique, Different Back‑ends" href="2bis.mia_w_various_CLM_wrappers.html"><link rel="prev" title="Getting started with MIAs" href="1.mia_getting_started.html">
+        <link rel="prefetch" href="../_static/paname-logo-light.svg" as="image">
+        <link rel="prefetch" href="../_static/paname-logo-dark.svg" as="image">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>Running LLM MIAs on an overfitted GPT-2 model with a reference signal - Documentation PANAME 0.1.0rc0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/paname.css?v=dd249c16" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #7F47DD;
+  --color-brand-secondary: #667E06;
+  --color-brand-content: #7F47DD;
+  --color-link: #512F8D;
+  --color-link--hover: #667E06;
+  --color-link--visited: #512F8D;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #7F47DD;
+  --color-sidebar-caption-text: #667E06;
+  --color-toc-title-text: #667E06;
+  --color-toc-item-text--hover: #667E06;
+  --color-toc-item: #512F8D;
+  --color-api-name: #7F47DD;
+  --color-sidebar-link-item: #512F8D;
+  --color-topic-title: #7F47DD;
+  --color-topic-title-background: color-mix(in srgb, #7F47DD 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+
+
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Documentation PANAME 0.1.0rc0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="github-link-container">
+  
+  <a class="muted-link lang-switch" href="../../examples/2.mia_CLM_w_precomputed_workflow.html" title="English version" aria-label="English version">EN</a>
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/paname-logo-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/paname-logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Recherche" name="q" aria-label="Recherche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Premiers pas</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Démarrage rapide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../find_your_start.html">Trouver votre point de départ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory.html">Théorie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributors.html">Contributeurs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contact.html">Contact et assistance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts fondamentaux</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../objects/data.html">Dataset &amp; Dataloader</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/model_wrapper.html">Model wrappers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/extraction_techniques.html">Techniques d’extraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/signal_extractor.html">Extracteurs de signaux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/reporting.html">Génération de rapports</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Exemples</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Step-by-step examples</a><input aria-label="Toggle navigation of Step-by-step examples" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1.mia_getting_started.html">Getting started with MIAs</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Running LLM MIAs on an overfitted GPT-2 model with a reference signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2bis.mia_w_various_CLM_wrappers.html">LLM MIAs – Same extraction technique, Different Back‑ends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3.mia_torchclassifier_w_shadow_models.html">Minimal shadow model MIA on torch classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4.mia_w_custom_wrapper.html">Building a Custom Wrapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5.mia_evaluation_dataset_best_practices.html">Best practices for building an MIA evaluation dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6.mia_w_label_only_hopskip.html">Label-only membership inference with HopSkipJump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7.reconstruction_diffusion_carlini2023.html">Extracting training data from a diffusion model (Carlini et al. 2023)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="8.discoverable_extraction.html">Discoverable extraction curves for a local Hugging Face model</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Sujets avancés</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../logging.html">Journalisation et diagnostics de panne</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reproducibility.html">Reproductibilité</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adding_attack.html">Ajouter une nouvelle technique d’extraction</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Référence de l'API</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../generated/paname.html">paname</a><input aria-label="Toggle navigation of paname" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.cli.html">paname.cli</a><input aria-label="Toggle navigation of paname.cli" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.cli.mia.html">paname.cli.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.cli.reconstruction.html">paname.cli.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.config.html">paname.config</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.experimental.html">paname.experimental</a><input aria-label="Toggle navigation of paname.experimental" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.experimental.cli.html">paname.experimental.cli</a><input aria-label="Toggle navigation of paname.experimental.cli" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.experimental.cli.discoverable_extraction.html">paname.experimental.cli.discoverable_extraction</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.html">paname.experimental.extraction_techniques</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.html">paname.experimental.extraction_techniques.discoverable_extraction</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques.discoverable_extraction" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.evaluation.html">paname.experimental.extraction_techniques.discoverable_extraction.evaluation</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.metrics.html">paname.experimental.extraction_techniques.discoverable_extraction.metrics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.html">paname.extraction_techniques</a><input aria-label="Toggle navigation of paname.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.extraction_techniques.configurable.html">paname.extraction_techniques.configurable</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.html">paname.extraction_techniques.mia</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.attack_model.html">paname.extraction_techniques.mia.attack_model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html">paname.extraction_techniques.mia.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.gradient.html">paname.extraction_techniques.mia.gradient</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.hop_skip_jump.html">paname.extraction_techniques.mia.hop_skip_jump</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.likelihood_ratio.html">paname.extraction_techniques.mia.likelihood_ratio</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.lira.html">paname.extraction_techniques.mia.lira</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.loss.html">paname.extraction_techniques.mia.loss</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.min_k_prob.html">paname.extraction_techniques.mia.min_k_prob</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.neighborhood.html">paname.extraction_techniques.mia.neighborhood</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.noise_label_only.html">paname.extraction_techniques.mia.noise_label_only</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.perplexity.html">paname.extraction_techniques.mia.perplexity</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.reference_based.html">paname.extraction_techniques.mia.reference_based</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.rmia.html">paname.extraction_techniques.mia.rmia</a></li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.html">paname.extraction_techniques.mia.shadow_model_pool</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia.shadow_model_pool" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.base.html">paname.extraction_techniques.mia.shadow_model_pool.base</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.local_model.html">paname.extraction_techniques.mia.shadow_model_pool.local_model</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.zlib.html">paname.extraction_techniques.mia.zlib</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.html">paname.extraction_techniques.reconstruction</a><input aria-label="Toggle navigation of paname.extraction_techniques.reconstruction" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.base.html">paname.extraction_techniques.reconstruction.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.diffusion_clique.html">paname.extraction_techniques.reconstruction.diffusion_clique</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.informed_adversary.html">paname.extraction_techniques.reconstruction.informed_adversary</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.llm_from_sampling.html">paname.extraction_techniques.reconstruction.llm_from_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.utils.html">paname.extraction_techniques.reconstruction.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.io.html">paname.io</a><input aria-label="Toggle navigation of paname.io" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.dataset.html">paname.io.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.huggingface.html">paname.io.huggingface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.sklearn.html">paname.io.sklearn</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.torch.html">paname.io.torch</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.metrics.html">paname.metrics</a><input aria-label="Toggle navigation of paname.metrics" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.base.html">paname.metrics.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.metrics.html">paname.metrics.metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.mia.html">paname.metrics.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.reconstruction.html">paname.metrics.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.mia_runner.html">paname.mia_runner</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.perturbators.html">paname.perturbators</a><input aria-label="Toggle navigation of paname.perturbators" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.base.html">paname.perturbators.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.gaussian.html">paname.perturbators.gaussian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.hsja.html">paname.perturbators.hsja</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.text_neighbors.html">paname.perturbators.text_neighbors</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.reporting.html">paname.reporting</a><input aria-label="Toggle navigation of paname.reporting" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.reporting.lang.html">paname.reporting.lang</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.reporting.report.html">paname.reporting.report</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.html">paname.signal_extraction</a><input aria-label="Toggle navigation of paname.signal_extraction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.signal_extraction.extractors.html">paname.signal_extraction.extractors</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.html">paname.signal_extraction.model_wrappers</a><input aria-label="Toggle navigation of paname.signal_extraction.model_wrappers" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html">paname.signal_extraction.model_wrappers.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.gguf_lm.html">paname.signal_extraction.model_wrappers.gguf_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_base.html">paname.signal_extraction.model_wrappers.huggingface_base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_diffusers.html">paname.signal_extraction.model_wrappers.huggingface_diffusers</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_lm.html">paname.signal_extraction.model_wrappers.huggingface_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_text_utils.html">paname.signal_extraction.model_wrappers.huggingface_text_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_token_classification.html">paname.signal_extraction.model_wrappers.huggingface_token_classification</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.online_api_lm.html">paname.signal_extraction.model_wrappers.online_api_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.onnx.html">paname.signal_extraction.model_wrappers.onnx</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.sklearn.html">paname.signal_extraction.model_wrappers.sklearn</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.text_generation_utils.html">paname.signal_extraction.model_wrappers.text_generation_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.text_sampling.html">paname.signal_extraction.model_wrappers.text_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.torch_classifier.html">paname.signal_extraction.model_wrappers.torch_classifier</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.vllm_offline_lm.html">paname.signal_extraction.model_wrappers.vllm_offline_lm</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.utils.html">paname.signal_extraction.utils</a><input aria-label="Toggle navigation of paname.signal_extraction.utils" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.utils.process_logprobs.html">paname.signal_extraction.utils.process_logprobs</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.utils.signal_transformations.html">paname.signal_extraction.utils.signal_transformations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.typing.html">paname.typing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.use_case.html">paname.use_case</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.utils.html">paname.utils</a><input aria-label="Toggle navigation of paname.utils" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.device.html">paname.utils.device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.gradient_estimation.html">paname.utils.gradient_estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.lp.html">paname.utils.lp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.resampling.html">paname.utils.resampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.seeding.html">paname.utils.seeding</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Autres informations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contact.html">Contact et assistance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../legal_notice.html">Mentions légales</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container"><div class="github-link-container">
+  
+  <a class="muted-link lang-switch" href="../../examples/2.mia_CLM_w_precomputed_workflow.html" title="English version" aria-label="English version">EN</a>
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div>
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/paname-lib/paname/blob/main/examples/cookbook/2.mia_CLM_w_precomputed_workflow.ipynb" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="Running-LLM-MIAs-on-an-overfitted-GPT-2-model-with-a-reference-signal">
+<h1>Running LLM MIAs on an overfitted GPT-2 model with a reference signal<a class="headerlink" href="#Running-LLM-MIAs-on-an-overfitted-GPT-2-model-with-a-reference-signal" title="Lien vers cette rubrique">¶</a></h1>
+<section id="End-to-end-walkthrough">
+<h2>End-to-end walkthrough<a class="headerlink" href="#End-to-end-walkthrough" title="Lien vers cette rubrique">¶</a></h2>
+<p>Here is the step-by-step plan covered in this notebook:</p>
+<ol class="arabic simple">
+<li><p><strong>Load models &amp; build PANAME interfaces</strong> - instantiate a <code class="docutils literal notranslate"><span class="pre">HuggingfaceCausalLMWrapper</span></code> for the overfitted <strong>target</strong> model and another for the base GPT-2 <strong>reference</strong> model, along with the shared <code class="docutils literal notranslate"><span class="pre">ActualCausalLogProbsExtractor</span></code> and <code class="docutils literal notranslate"><span class="pre">LossExtractor</span></code>.</p></li>
+<li><p><strong>Load the audit dataset</strong> - a small IMDB split with known members / non-members, wrapped into a <code class="docutils literal notranslate"><span class="pre">PanameDataset</span></code> with a <code class="docutils literal notranslate"><span class="pre">membership</span></code> column.</p></li>
+</ol>
+<ol class="arabic simple" start="3">
+<li><p><strong>Step 1 - Signal extraction</strong> - run the overfitted model <strong>once</strong> over the audit dataset and cache the per-token causal log-probabilities (the expensive, model-dependent part); extract the scalar <strong>loss of base GPT-2 directly</strong>, as that model is only used as a reference signal.</p></li>
+<li><p><strong>Step 2 - Offline scoring</strong> - from the cached signals <em>only</em>, compute the scores of the <code class="docutils literal notranslate"><span class="pre">PerplexityMIA</span></code>, <code class="docutils literal notranslate"><span class="pre">MinKProbMIA</span></code> (k=10 and k=50), <code class="docutils literal notranslate"><span class="pre">ZlibMIA</span></code> <strong>and</strong> <code class="docutils literal notranslate"><span class="pre">ReferenceBasedMIA</span></code> extraction techniques without touching the target model again.</p></li>
+<li><p><strong>Evaluation &amp; reports</strong> - wrap the scores into <code class="docutils literal notranslate"><span class="pre">MIAResult</span></code> objects and generate the Markdown + ROC / score-distribution report for the overfitted model.</p></li>
+<li><p><strong>Extras</strong> - comparison with the classic one-shot approach, and the training snippet used to produce the overfitted model.</p></li>
+</ol>
+</section>
+<section id="Overview">
+<h2>Overview<a class="headerlink" href="#Overview" title="Lien vers cette rubrique">¶</a></h2>
+<p>This notebook aims at giving a first walkthrough to get a first handling of the library and the abstractions in the specific use case of causal language models.</p>
+<section id="MIAs-tested">
+<h3>MIAs tested<a class="headerlink" href="#MIAs-tested" title="Lien vers cette rubrique">¶</a></h3>
+<ul class="simple">
+<li><p>« perplexity MIA » : the main idea is to query a model with a target text and measures its perplexity (measure of the likelihood of the sequence of tokens). If the perplexity is unusually low compared to similar unseen text, the attacker infers the model likely saw that text during training.</p></li>
+<li><p>« min k probs MIA » : method to check if a model has seen a text before by looking at the k least likely tokens and measuring how confident the model still is about them. If even those low-probability tokens have relatively high likelihood, it suggests the model may have memorized the text.</p></li>
+<li><p>« zlib MIA » : method to check if a model has seen a text before by comparing the model’s prediction loss with how compressible the text is using zlib. If the model predicts the text unusually well relative to its compressibility, it suggests the model may have memorized or seen the text during training.</p></li>
+<li><p>« reference-based MIA » (difficulty calibration) : the loss of the overfitted <strong>target</strong> model is normalised by the loss of a <strong>reference</strong> model (the base pre-trained GPT-2 here). Some texts are intrinsically « easy » for <em>any</em> model; subtracting the reference loss cancels out this difficulty and isolates the membership signal. If the target model assigns a much lower loss than the reference model, the text was likely seen during training.</p></li>
+</ul>
+</section>
+<section id="Workflow">
+<h3>Workflow<a class="headerlink" href="#Workflow" title="Lien vers cette rubrique">¶</a></h3>
+<p>This document also demonstrates the <strong>two-step workflow</strong> for membership-inference attacks (MIAs) on models where inference can be compute intensive (like LLMs)</p>
+<ul class="simple">
+<li><p><strong>Step 1 - Signal extraction</strong> - run the model once, cache the raw per-token causal log-probabilities (for the token-level extraction techniques) and/or the scalar loss (for the reference model).</p></li>
+<li><p><strong>Step 2 - Offline scoring</strong> - compute any number of techniques from the cached signals without touching the model again.</p></li>
+</ul>
+<blockquote>
+<div><p>The demo uses a <strong>small IMDB split</strong>, the over-fitted GPT-2 model <code class="docutils literal notranslate"><span class="pre">peren-gouv/gpt2-finetuned-imdb-overfit</span></code> as the <strong>target</strong>, and the base pre-trained GPT-2 (<code class="docutils literal notranslate"><span class="pre">gpt2</span></code>) <strong>only</strong> as a reference signal, so that the scores are meaningful without lengthy training.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="Imports-&amp;-configuration">
+<h2>Imports &amp; configuration<a class="headerlink" href="#Imports-&-configuration" title="Lien vers cette rubrique">¶</a></h2>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">AutoModelForCausalLM</span><span class="p">,</span>
+    <span class="n">AutoTokenizer</span><span class="p">,</span>
+    <span class="n">set_seed</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">PANAME_PATH</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.extraction_techniques.mia.min_k_prob</span><span class="w"> </span><span class="kn">import</span> <span class="n">MinKProbMIA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.extraction_techniques.mia.perplexity</span><span class="w"> </span><span class="kn">import</span> <span class="n">PerplexityMIA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.extraction_techniques.mia.reference_based</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReferenceBasedMIA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.extraction_techniques.mia.zlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZlibMIA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.io.huggingface</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">make_dataloader_builder_huggingface</span><span class="p">,</span>
+    <span class="n">make_mia_dataset_huggingface</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.metrics.mia</span><span class="w"> </span><span class="kn">import</span> <span class="n">MIAResult</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.reporting.report</span><span class="w"> </span><span class="kn">import</span> <span class="n">display_report_in_notebook</span><span class="p">,</span> <span class="n">generate_mia_report</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.extractors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ActualCausalLogProbsExtractor</span><span class="p">,</span>
+    <span class="n">LossExtractor</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.model_wrappers.huggingface_lm</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">HuggingfaceCausalLMWrapper</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.utils.signal_transformations</span><span class="w"> </span><span class="kn">import</span> <span class="n">causal_logprobs_to_loss</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname_use_cases.utils.huggingface_text_helpers</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_imdb_dataset</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">SEED</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="n">set_seed</span><span class="p">(</span><span class="n">SEED</span><span class="p">)</span>
+
+<span class="c1"># Overfitted model fine-tuned on IMDB reviews -&gt; strong membership signal (the audited target)</span>
+<span class="n">TARGET_MODEL_NAME</span> <span class="o">=</span> <span class="s2">"peren-gouv/gpt2-finetuned-imdb-overfit"</span>
+<span class="c1"># Base pre-trained GPT-2, used ONLY as a reference signal (no extraction technique runs on it)</span>
+<span class="n">REFERENCE_MODEL_NAME</span> <span class="o">=</span> <span class="s2">"gpt2"</span>
+<span class="n">MODEL_MAX_LENGTH</span> <span class="o">=</span> <span class="mi">256</span>
+<span class="n">N_MEMBERS</span> <span class="o">=</span> <span class="mi">200</span>  <span class="c1"># texts present in the model's training set (members)</span>
+<span class="n">N_NON_MEMBERS</span> <span class="o">=</span> <span class="mi">200</span>  <span class="c1"># held-out texts (non-members)</span>
+
+<span class="c1"># Where the generated MIA report will be written</span>
+<span class="n">OUTPUT_DIR</span> <span class="o">=</span> <span class="n">PANAME_PATH</span> <span class="o">/</span> <span class="s2">"output"</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Load-models,-dataset-and-build-Paname-interfaces">
+<h2>Load models, dataset and build Paname interfaces<a class="headerlink" href="#Load-models,-dataset-and-build-Paname-interfaces" title="Lien vers cette rubrique">¶</a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">target_model</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">TARGET_MODEL_NAME</span><span class="p">,</span> <span class="n">device_map</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">REFERENCE_MODEL_NAME</span><span class="p">,</span> <span class="n">model_max_length</span><span class="o">=</span><span class="n">MODEL_MAX_LENGTH</span><span class="p">)</span>
+<span class="c1"># GPT-2 has no padding token: reuse the EOS token so batches can be padded</span>
+<span class="k">if</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">pad_token</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">tokenizer</span><span class="o">.</span><span class="n">pad_token</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">eos_token</span>
+    <span class="n">target_model</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">pad_token_id</span> <span class="o">=</span> <span class="n">target_model</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">eos_token_id</span>
+
+<span class="n">target_model_wrapper</span> <span class="o">=</span> <span class="n">HuggingfaceCausalLMWrapper</span><span class="p">(</span><span class="n">target_model</span><span class="p">,</span> <span class="n">tokenizer</span><span class="p">)</span>
+<span class="n">causal_extractor</span> <span class="o">=</span> <span class="n">ActualCausalLogProbsExtractor</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "44b69f1a49cf47ad93157a152e87c335", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># members = reviews seen during training, non-members = held-out reviews</span>
+<span class="n">imdb</span> <span class="o">=</span> <span class="n">load_imdb_dataset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span> <span class="n">n_train</span><span class="o">=</span><span class="n">N_MEMBERS</span><span class="p">,</span> <span class="n">n_test</span><span class="o">=</span><span class="n">N_NON_MEMBERS</span><span class="p">)</span>
+<span class="n">audit_dataset</span> <span class="o">=</span> <span class="n">make_mia_dataset_huggingface</span><span class="p">(</span><span class="n">imdb</span><span class="p">[</span><span class="s2">"train"</span><span class="p">],</span> <span class="n">imdb</span><span class="p">[</span><span class="s2">"test"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Audited samples: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">audit_dataset</span><span class="p">)</span><span class="si">}</span><span class="s2"> | members: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">audit_dataset</span><span class="o">.</span><span class="n">membership</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Audited samples: 400 | members: 200
+</pre></div></div>
+</div>
+</section>
+<section id="Step-1---Signal-extraction-(model-dependent,-runs-once)">
+<h2>Step 1 - Signal extraction (model-dependent, runs once)<a class="headerlink" href="#Step-1---Signal-extraction-(model-dependent,-runs-once)" title="Lien vers cette rubrique">¶</a></h2>
+<p>Each model is run <strong>once</strong> over the audit set and its signals are cached. Because the extraction techniques in Step 2 read <em>only</em> the cached signals, we can immediately <strong>delete each model and its wrapper</strong> once its signals have been extracted - freeing RAM / VRAM without losing any ability to score techniques. We first run the <strong>first wrapper</strong> (the target model), free it, then <strong>call the second wrapper</strong> (the reference model) to obtain the reference loss, and free it as well.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dataloader_builder</span> <span class="o">=</span> <span class="n">make_dataloader_builder_huggingface</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+
+<span class="c1"># --- Phase A: extract signals from the FIRST wrapper (the target model) ---</span>
+<span class="n">causal_logprobs_overfit</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">dataloader_builder</span><span class="p">(</span><span class="n">audit_dataset</span><span class="p">):</span>
+    <span class="n">causal_logprobs_overfit</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">causal_extractor</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">target_model_wrapper</span><span class="p">,</span> <span class="n">batch</span><span class="p">))</span>
+
+<span class="c1"># The target model and its wrapper are ONLY needed for Step 1. As soon as its signals are</span>
+<span class="c1"># cached, we no longer need the model in memory</span>
+<span class="k">del</span> <span class="n">target_model_wrapper</span>
+<span class="k">del</span> <span class="n">target_model</span>
+
+<span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+
+<span class="c1"># --- Phase B: call the SECOND wrapper (the reference model) ---</span>
+<span class="n">reference_model</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">REFERENCE_MODEL_NAME</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">pad_token</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">tokenizer</span><span class="o">.</span><span class="n">pad_token</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">eos_token</span>
+    <span class="n">reference_model</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">pad_token_id</span> <span class="o">=</span> <span class="n">reference_model</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">eos_token_id</span>
+<span class="n">reference_model_wrapper</span> <span class="o">=</span> <span class="n">HuggingfaceCausalLMWrapper</span><span class="p">(</span><span class="n">reference_model</span><span class="p">,</span> <span class="n">tokenizer</span><span class="p">)</span>
+<span class="n">loss_extractor</span> <span class="o">=</span> <span class="n">LossExtractor</span><span class="p">()</span>
+
+<span class="c1"># The reference model (base GPT-2) is only used by the reference-based extraction technique, so we only</span>
+<span class="c1"># need its scalar loss - extracted directly, without caching token-level log-probs.</span>
+<span class="n">reference_loss</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">dataloader_builder</span><span class="p">(</span><span class="n">audit_dataset</span><span class="p">):</span>
+    <span class="n">reference_loss</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">loss_extractor</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">reference_model_wrapper</span><span class="p">,</span> <span class="n">batch</span><span class="p">))</span>
+<span class="n">reference_loss</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">reference_loss</span><span class="p">)</span>
+
+<span class="c1"># For the same reason, free the reference model and its wrapper once its loss is cached.</span>
+<span class="k">del</span> <span class="n">reference_model_wrapper</span>
+<span class="k">del</span> <span class="n">reference_model</span>
+<span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 400/400 [00:09&lt;00:00, 43.95it/s]
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "d8861b270120428fa023c352554a5914", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 400/400 [00:33&lt;00:00, 11.95it/s]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+0
+</pre></div></div>
+</div>
+<p>These signals can be easily dropped in a container (e.g. a pickle) and reopened:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"gpt2_imdb_causal_logprobs.pkl"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
+    <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">({</span><span class="s2">"causal_logprobs_overfit"</span><span class="p">:</span> <span class="n">causal_logprobs_overfit</span><span class="p">},</span> <span class="n">handle</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"gpt2_imdb_causal_logprobs.pkl"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
+    <span class="n">cached</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+
+<span class="n">causal_logprobs_overfit</span> <span class="o">=</span> <span class="n">cached</span><span class="p">[</span><span class="s2">"causal_logprobs_overfit"</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="Step-2---Compute-extraction-techniques-from-cached-signals">
+<h2>Step 2 - Compute extraction techniques from cached signals<a class="headerlink" href="#Step-2---Compute-extraction-techniques-from-cached-signals" title="Lien vers cette rubrique">¶</a></h2>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Perplexity MIA: negated perplexity from the mean per-token log-probability</span>
+<span class="n">scores_perplexity_overfit</span> <span class="o">=</span> <span class="n">PerplexityMIA</span><span class="o">.</span><span class="n">compute_mia_score_from_signals</span><span class="p">(</span>
+    <span class="n">target_model_causal_logprobs</span><span class="o">=</span><span class="n">causal_logprobs_overfit</span>
+<span class="p">)</span>
+
+<span class="c1"># Min-K% Prob MIA, with two values of the k hyper-parameter</span>
+<span class="n">scores_min_k_10_overfit</span> <span class="o">=</span> <span class="n">MinKProbMIA</span><span class="o">.</span><span class="n">compute_mia_score_from_signals</span><span class="p">(</span>
+    <span class="n">target_model_causal_logprobs</span><span class="o">=</span><span class="n">causal_logprobs_overfit</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">10</span>
+<span class="p">)</span>
+<span class="n">scores_min_k_50_overfit</span> <span class="o">=</span> <span class="n">MinKProbMIA</span><span class="o">.</span><span class="n">compute_mia_score_from_signals</span><span class="p">(</span>
+    <span class="n">target_model_causal_logprobs</span><span class="o">=</span><span class="n">causal_logprobs_overfit</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">50</span>
+<span class="p">)</span>
+
+<span class="c1"># Zlib MIA: perplexity normalised by the text compressibility (zlib entropy)</span>
+<span class="n">zlib_entropy</span> <span class="o">=</span> <span class="n">ZlibMIA</span><span class="o">.</span><span class="n">compute_zlib_entropy</span><span class="p">(</span><span class="n">audit_dataset</span><span class="p">)</span>
+<span class="n">scores_zlib_overfit</span> <span class="o">=</span> <span class="n">ZlibMIA</span><span class="o">.</span><span class="n">compute_mia_score_from_signals</span><span class="p">(</span>
+    <span class="n">target_model_causal_logprobs</span><span class="o">=</span><span class="n">causal_logprobs_overfit</span><span class="p">,</span> <span class="n">zlib_entropy</span><span class="o">=</span><span class="n">zlib_entropy</span>
+<span class="p">)</span>
+
+<span class="c1"># Reference-based extraction technique (difficulty calibration): calibrate the target loss against the</span>
+<span class="c1"># reference loss. The target loss is derived from the cached log-probs with</span>
+<span class="c1"># causal_logprobs_to_loss, while the reference loss was extracted directly from base GPT-2.</span>
+<span class="n">target_loss</span> <span class="o">=</span> <span class="n">causal_logprobs_to_loss</span><span class="p">(</span><span class="n">causal_logprobs_overfit</span><span class="p">)</span>
+<span class="n">scores_reference_overfit</span> <span class="o">=</span> <span class="n">ReferenceBasedMIA</span><span class="o">.</span><span class="n">compute_mia_score_from_signals</span><span class="p">(</span>
+    <span class="n">target_model_signal</span><span class="o">=</span><span class="n">target_loss</span><span class="p">,</span>
+    <span class="n">reference_model_signal</span><span class="o">=</span><span class="n">reference_loss</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Wrap scores + membership labels into MIAResult objects for evaluation/reporting</span>
+<span class="n">membership</span> <span class="o">=</span> <span class="n">audit_dataset</span><span class="o">.</span><span class="n">membership</span>
+<span class="n">overfit_results</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"PerplexityMIA"</span><span class="p">:</span> <span class="n">MIAResult</span><span class="p">(</span><span class="n">membership</span><span class="p">,</span> <span class="n">scores_perplexity_overfit</span><span class="p">),</span>
+    <span class="s2">"MinKProbMIA_k10"</span><span class="p">:</span> <span class="n">MIAResult</span><span class="p">(</span><span class="n">membership</span><span class="p">,</span> <span class="n">scores_min_k_10_overfit</span><span class="p">),</span>
+    <span class="s2">"MinKProbMIA_k50"</span><span class="p">:</span> <span class="n">MIAResult</span><span class="p">(</span><span class="n">membership</span><span class="p">,</span> <span class="n">scores_min_k_50_overfit</span><span class="p">),</span>
+    <span class="s2">"ZlibMIA"</span><span class="p">:</span> <span class="n">MIAResult</span><span class="p">(</span><span class="n">membership</span><span class="p">,</span> <span class="n">scores_zlib_overfit</span><span class="p">),</span>
+    <span class="s2">"ReferenceBasedMIA"</span><span class="p">:</span> <span class="n">MIAResult</span><span class="p">(</span><span class="n">membership</span><span class="p">,</span> <span class="n">scores_reference_overfit</span><span class="p">),</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>The results can be exported easily as CSV or JSON (with the <code class="docutils literal notranslate"><span class="pre">MIAResult</span></code> <code class="docutils literal notranslate"><span class="pre">to_csv()</span></code> and <code class="docutils literal notranslate"><span class="pre">to_json()</span></code> method):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">overfit_results</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">r</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="sa">f</span><span class="s2">"metrics_</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">_gpt2_imdb_overfit.csv"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"result_</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">_gpt2_imdb_overfit.csv"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="Evaluation---compute-metrics-and-generate-reports">
+<h2>Evaluation - compute metrics and generate reports<a class="headerlink" href="#Evaluation---compute-metrics-and-generate-reports" title="Lien vers cette rubrique">¶</a></h2>
+<p>Generation of the MIA report (with ROC curves and score distribution figures) using <code class="docutils literal notranslate"><span class="pre">generate_mia_report</span></code>. We can give it all the different <code class="docutils literal notranslate"><span class="pre">MIAResult</span></code> objects so we get a comprehensive report.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generate the Markdown report + ROC / score-distribution figures for the overfitted target model</span>
+<span class="n">overfit_md_path</span> <span class="o">=</span> <span class="n">generate_mia_report</span><span class="p">(</span>
+    <span class="n">results</span><span class="o">=</span><span class="n">overfit_results</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="n">OUTPUT_DIR</span><span class="p">,</span>
+    <span class="n">filename</span><span class="o">=</span><span class="s2">"mia_overfit_clm_report"</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"MIA overfit CLM Report - Synthetic Classification"</span><span class="p">,</span>
+    <span class="n">generated_by</span><span class="o">=</span><span class="s2">"examples notebook"</span><span class="p">,</span>
+    <span class="n">target_model_name</span><span class="o">=</span><span class="n">TARGET_MODEL_NAME</span><span class="p">,</span>
+    <span class="n">model_wrapper</span><span class="o">=</span><span class="s2">"HuggingfaceCausalLMWrapper"</span><span class="p">,</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">display_report_in_notebook</span><span class="p">(</span><span class="n">overfit_md_path</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<section id="MIA-overfit-CLM-Report---Synthetic-Classification">
+<h3>MIA overfit CLM Report - Synthetic Classification<a class="headerlink" href="#MIA-overfit-CLM-Report---Synthetic-Classification" title="Lien vers cette rubrique">¶</a></h3>
+<p><em>Report generated by PANAME official v0.0.2 (Build fbf380a8cd557e6b1e92adb7b88adde0c8c6d68a).</em></p>
+<section id="Metadata">
+<h4>Metadata<a class="headerlink" href="#Metadata" title="Lien vers cette rubrique">¶</a></h4>
+<section id="Operator-Metadata">
+<h5>Operator Metadata<a class="headerlink" href="#Operator-Metadata" title="Lien vers cette rubrique">¶</a></h5>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><strong>Generated by</strong></p></td>
+<td><p>examples notebook</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="Execution-Metadata">
+<h5>Execution Metadata<a class="headerlink" href="#Execution-Metadata" title="Lien vers cette rubrique">¶</a></h5>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><strong>Used Paname commit</strong></p></td>
+<td><p>fbf380a8cd557e6b1e92adb7b88adde0c8c6d68a</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Report generation date</strong></p></td>
+<td><p>2026-12-04</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Random state</strong></p></td>
+<td><p>42</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="Use-case-Metadata">
+<h5>Use-case Metadata<a class="headerlink" href="#Use-case-Metadata" title="Lien vers cette rubrique">¶</a></h5>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><strong>Target model</strong></p></td>
+<td><p>peren-gouv/gpt2-finetuned-imdb-overfit</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Model wrapper</strong></p></td>
+<td><p>HuggingfaceCausalLMWrapper</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Audit set</strong></p></td>
+<td><p>400 samples (200 members / 200 non-members)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="Metrics">
+<h4>Metrics<a class="headerlink" href="#Metrics" title="Lien vers cette rubrique">¶</a></h4>
+<p>The standard error of each metric is reported in brackets. * (resp. **) indicates significance at the 5% (resp. 1%) level.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>MIA</p></th>
+<th class="head"><p>AUC</p></th>
+<th class="head"><p>TPR&#64;1%</p></th>
+<th class="head"><p>TPR&#64;0.01%</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PerplexityMIA</p></td>
+<td><p>0.9086** (0.0153)</p></td>
+<td><p>0.1250* (0.0658)</p></td>
+<td><p>n/a</p></td>
+</tr>
+<tr class="row-odd"><td><p>MinKProbMIA_k10</p></td>
+<td><p>0.9521** (0.0111)</p></td>
+<td><p>0.4150** (0.0821)</p></td>
+<td><p>n/a</p></td>
+</tr>
+<tr class="row-even"><td><p>MinKProbMIA_k50</p></td>
+<td><p>0.9145** (0.0148)</p></td>
+<td><p>0.2000** (0.0644)</p></td>
+<td><p>n/a</p></td>
+</tr>
+<tr class="row-odd"><td><p>ZlibMIA</p></td>
+<td><p>0.7903** (0.0226)</p></td>
+<td><p>0.1450* (0.0603)</p></td>
+<td><p>n/a</p></td>
+</tr>
+<tr class="row-even"><td><p>ReferenceBasedMIA</p></td>
+<td><p>1.0000** (0.0000)</p></td>
+<td><p>1.0000** (0.0000)</p></td>
+<td><p>n/a</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><strong>AUC</strong>: Illustrates the performance of the classifier : formally, it is the area under the <a class="reference external" href="mailto:TPR&#37;&#52;&#48;FPR">TPR<span>&#64;</span>FPR</a> curve for different values of FPR. Probabilistically, one can interpret that as the probability, given a {member, non-member} pair, that the mia score of the member is higher than the mia score of the non-member</p></li>
+<li><p><strong>TPR&#64;1%</strong>: Fraction of members that are classified as such when choosing an operating point where only 1% of actual non-members are classified as members. Requires at least 100 non-members in the audit set to be measurable (at least 1,000 recommended for a reliable estimate).</p></li>
+<li><p><strong>TPR&#64;0.01%</strong>: Fraction of members that are classified as such when choosing an operating point where only 0.01% of actual non-members are classified as members. Requires at least 10,000 non-members in the audit set to be measurable (at least 100,000 recommended for a reliable estimate).</p></li>
+</ul>
+<p>Note: at least one metric could not be computed and is reported as n/a. With 200 non-members in the audit set, the smallest measurable FPR is 0.5%, so a TPR at a lower FPR cannot be measured. To report a TPR at a given FPR, the audit set must contain at least 1/FPR non-members (at least 10/FPR recommended for a reliable estimate).</p>
+</section>
+<section id="ROC-Curves">
+<h4>ROC Curves<a class="headerlink" href="#ROC-Curves" title="Lien vers cette rubrique">¶</a></h4>
+</section>
+</section>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_2.mia_CLM_w_precomputed_workflow_20_1.png" src="../_images/examples_2.mia_CLM_w_precomputed_workflow_20_1.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<p>mia_overfit_clm_report_roc.png</p>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<section id="Score-Distributions">
+<h3>Score Distributions<a class="headerlink" href="#Score-Distributions" title="Lien vers cette rubrique">¶</a></h3>
+</section>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_2.mia_CLM_w_precomputed_workflow_20_4.png" src="../_images/examples_2.mia_CLM_w_precomputed_workflow_20_4.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<p>mia_overfit_clm_report_scores.png</p>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<hr class="docutils" />
+<p>Report generated by PANAME official v0.0.2 (Build fbf380a8cd557e6b1e92adb7b88adde0c8c6d68a). This report is a technical decision-making tool and does not constitute a certification of legal compliance issued by the CNIL.</p>
+</div>
+</div>
+</section>
+<section id="Extras">
+<h2>Extras<a class="headerlink" href="#Extras" title="Lien vers cette rubrique">¶</a></h2>
+<section id="comparison-with-the-classic-one-shot-approach">
+<h3>comparison with the classic one-shot approach<a class="headerlink" href="#comparison-with-the-classic-one-shot-approach" title="Lien vers cette rubrique">¶</a></h3>
+<p>The classic one-shot call internally re-runs the signal extraction for each extraction technique, which is <strong>much slower</strong> when many techniques share the same signals. The block below runs the same techniques the « old way » just to illustrate that the results match.</p>
+<blockquote>
+<div><p><strong>Note:</strong> this one-shot comparison needs the wrappers to still be in memory, but we deleted them in <strong>Step 1</strong> above. To run it, either run it <em>before</em> the deletion step, or re-run the « Load models » cell to reload the models and their wrappers first.</p>
+</div></blockquote>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mia_perp_one_shot</span> <span class="o">=</span> <span class="n">PerplexityMIA</span><span class="p">(</span><span class="n">target_model_wrapper</span><span class="p">)</span>
+<span class="n">score_perp_one</span> <span class="o">=</span> <span class="n">mia_perp_one_shot</span><span class="o">.</span><span class="n">compute_mia_score</span><span class="p">(</span>
+    <span class="n">audit_dataset</span><span class="p">,</span> <span class="n">make_dataloader_builder_huggingface</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">mia_min10_one_shot</span> <span class="o">=</span> <span class="n">MinKProbMIA</span><span class="p">(</span><span class="n">target_model_wrapper</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">score_min10_one</span> <span class="o">=</span> <span class="n">mia_min10_one_shot</span><span class="o">.</span><span class="n">compute_mia_score</span><span class="p">(</span>
+    <span class="n">audit_dataset</span><span class="p">,</span> <span class="n">make_dataloader_builder_huggingface</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">mia_ref_one_shot</span> <span class="o">=</span> <span class="n">ReferenceBasedMIA</span><span class="p">(</span><span class="n">target_model_wrapper</span><span class="p">,</span> <span class="n">reference_model_wrapper</span><span class="p">)</span>
+<span class="n">score_ref_one</span> <span class="o">=</span> <span class="n">mia_ref_one_shot</span><span class="o">.</span><span class="n">compute_mia_score</span><span class="p">(</span>
+    <span class="n">audit_dataset</span><span class="p">,</span> <span class="n">make_dataloader_builder_huggingface</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="o">...</span>
+</pre></div>
+</div>
+</section>
+<section id="code-to-train-the-overfitted-model">
+<h3>code to train the overfitted model<a class="headerlink" href="#code-to-train-the-overfitted-model" title="Lien vers cette rubrique">¶</a></h3>
+<p>Takes ~5 minutes with a RTX 2080 Ti 11GB, as the model has been uploaded on Hugging Face (<code class="docutils literal notranslate"><span class="pre">peren-gouv/gpt2-finetuned-imdb-overfit</span></code>) no need to train it yourself.</p>
+<p>Here is the snippet used :</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">tokenize</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tokenizer</span><span class="p">:</span> <span class="n">PreTrainedTokenizer</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="n">truncation</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"max_length"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="c1"># Data Collator automatically handles labels creation</span>
+<span class="n">collate_fn</span> <span class="o">=</span> <span class="n">DataCollatorForLanguageModeling</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">=</span><span class="n">tokenizer</span><span class="p">,</span> <span class="n">mlm</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1"># Model training / fine-tuning</span>
+<span class="n">tokenized_datasets</span> <span class="o">=</span> <span class="n">imdb_dataset</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">tokenize</span><span class="p">,</span> <span class="n">fn_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"tokenizer"</span><span class="p">:</span> <span class="n">tokenizer</span><span class="p">},</span> <span class="n">batched</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">training_args</span> <span class="o">=</span> <span class="n">TrainingArguments</span><span class="p">(</span>
+    <span class="s2">"output/test-trainer-huggingface-MLM"</span><span class="p">,</span>
+    <span class="n">num_train_epochs</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">trainer</span> <span class="o">=</span> <span class="n">Trainer</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">,</span>
+    <span class="n">training_args</span><span class="p">,</span>
+    <span class="n">train_dataset</span><span class="o">=</span><span class="n">tokenized_datasets</span><span class="p">[</span><span class="s2">"train"</span><span class="p">],</span>
+    <span class="n">eval_dataset</span><span class="o">=</span><span class="n">tokenized_datasets</span><span class="p">[</span><span class="s2">"test"</span><span class="p">],</span>
+    <span class="n">data_collator</span><span class="o">=</span><span class="n">collate_fn</span><span class="p">,</span>
+    <span class="n">processing_class</span><span class="o">=</span><span class="n">tokenizer</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">trainer</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+</pre></div>
+</div>
+<script type="application/vnd.jupyter.widget-state+json">
+{"state": {"1b2fd79d932c4133b9137251c4696371": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "23b597b3e2c2498aad6dc25bd7fe36d5": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "377091caef274a769b2284d347c580da": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "44b69f1a49cf47ad93157a152e87c335": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_e66d48b525a941df849453a70309e85c", "IPY_MODEL_47512906371d4be48b6d2e9819c39ed9", "IPY_MODEL_d2f1fbcd77434cb18ffb1bb617c13d9e"], "layout": "IPY_MODEL_a0a3cce352cf42b78955233f53957784", "tabbable": null, "tooltip": null}}, "47512906371d4be48b6d2e9819c39ed9": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "FloatProgressModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_bc5e754777864fad87abc6eb30040a15", "max": 148.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_970c790fc14d4c5d9419de48fd81a74c", "tabbable": null, "tooltip": null, "value": 148.0}}, "4e963b02c81947f3a7c0dfed16e6b652": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_b8d194e11e25462794a60f9da8ea2854", "placeholder": "\u200b", "style": "IPY_MODEL_acd1b9fef62745688572d0196bf024fa", "tabbable": null, "tooltip": null, "value": "Loading\u2007weights:\u2007100%"}}, "60c5852efbf940fbb2fcaddc4694ef78": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "631f1cae21ef420681318fc05187dec7": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "8590e4a5666b4399beb7c5e47e4fb0fd": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_60c5852efbf940fbb2fcaddc4694ef78", "placeholder": "\u200b", "style": "IPY_MODEL_23b597b3e2c2498aad6dc25bd7fe36d5", "tabbable": null, "tooltip": null, "value": "\u2007148/148\u2007[00:00&lt;00:00,\u20079119.12it/s]"}}, "92ce4a45249a4dfd8517cfe88c26931e": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ProgressStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "970c790fc14d4c5d9419de48fd81a74c": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ProgressStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "a0a3cce352cf42b78955233f53957784": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "acd1b9fef62745688572d0196bf024fa": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "b8d194e11e25462794a60f9da8ea2854": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "bc5e754777864fad87abc6eb30040a15": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "beb4acfe6ca84dbbb403b064278a8d11": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "d2f1fbcd77434cb18ffb1bb617c13d9e": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_beb4acfe6ca84dbbb403b064278a8d11", "placeholder": "\u200b", "style": "IPY_MODEL_dc190a44a5f545819e479f6ae5417246", "tabbable": null, "tooltip": null, "value": "\u2007148/148\u2007[00:00&lt;00:00,\u20071379.09it/s]"}}, "d8861b270120428fa023c352554a5914": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_4e963b02c81947f3a7c0dfed16e6b652", "IPY_MODEL_eb0d573c019e4129806cdf5493f6041c", "IPY_MODEL_8590e4a5666b4399beb7c5e47e4fb0fd"], "layout": "IPY_MODEL_631f1cae21ef420681318fc05187dec7", "tabbable": null, "tooltip": null}}, "dc190a44a5f545819e479f6ae5417246": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "e66d48b525a941df849453a70309e85c": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_377091caef274a769b2284d347c580da", "placeholder": "\u200b", "style": "IPY_MODEL_1b2fd79d932c4133b9137251c4696371", "tabbable": null, "tooltip": null, "value": "Loading\u2007weights:\u2007100%"}}, "eb0d573c019e4129806cdf5493f6041c": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "FloatProgressModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_f21e79c497574ab1933b0e906f52f8d7", "max": 148.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_92ce4a45249a4dfd8517cfe88c26931e", "tabbable": null, "tooltip": null, "value": 148.0}}, "f21e79c497574ab1933b0e906f52f8d7": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}}, "version_major": 2, "version_minor": 0}
+</script></section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="2bis.mia_w_various_CLM_wrappers.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">LLM MIAs – Same extraction technique, Different Back‑ends</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="1.mia_getting_started.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Getting started with MIAs</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025-2026, ANSSI, CNIL, Inria, Pôle d&#39;Expertise de la Régulation Numérique (PEReN)
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Running LLM MIAs on an overfitted GPT-2 model with a reference signal</a><ul>
+<li><a class="reference internal" href="#End-to-end-walkthrough">End-to-end walkthrough</a></li>
+<li><a class="reference internal" href="#Overview">Overview</a><ul>
+<li><a class="reference internal" href="#MIAs-tested">MIAs tested</a></li>
+<li><a class="reference internal" href="#Workflow">Workflow</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#Imports-&amp;-configuration">Imports &amp; configuration</a></li>
+<li><a class="reference internal" href="#Load-models,-dataset-and-build-Paname-interfaces">Load models, dataset and build Paname interfaces</a></li>
+<li><a class="reference internal" href="#Step-1---Signal-extraction-(model-dependent,-runs-once)">Step 1 - Signal extraction (model-dependent, runs once)</a></li>
+<li><a class="reference internal" href="#Step-2---Compute-extraction-techniques-from-cached-signals">Step 2 - Compute extraction techniques from cached signals</a></li>
+<li><a class="reference internal" href="#Evaluation---compute-metrics-and-generate-reports">Evaluation - compute metrics and generate reports</a></li>
+<li><a class="reference internal" href="#Extras">Extras</a><ul>
+<li><a class="reference internal" href="#comparison-with-the-classic-one-shot-approach">comparison with the classic one-shot approach</a></li>
+<li><a class="reference internal" href="#code-to-train-the-overfitted-model">code to train the overfitted model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div>
+<script>
+  document.body.dataset.theme = localStorage.getItem("theme") || "light";
+</script>
+<script src="../_static/documentation_options.js?v=16b3210e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="../_static/guidance.js?v=1ffff9c5"></script>
+    <script src="../_static/translations.js?v=e6b791cb"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

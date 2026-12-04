@@ -1,0 +1,1278 @@
+
+<!doctype html>
+<html class="no-js" lang="fr" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Recherche" href="../search.html"><link rel="next" title="Step-by-step examples" href="../examples/index.html"><link rel="prev" title="Extracteurs de signaux" href="signal_extractor.html">
+        <link rel="prefetch" href="../_static/paname-logo-light.svg" as="image">
+        <link rel="prefetch" href="../_static/paname-logo-dark.svg" as="image">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>Génération de rapports - Documentation PANAME 0.1.0rc0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/paname.css?v=dd249c16" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #7F47DD;
+  --color-brand-secondary: #667E06;
+  --color-brand-content: #7F47DD;
+  --color-link: #512F8D;
+  --color-link--hover: #667E06;
+  --color-link--visited: #512F8D;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #7F47DD;
+  --color-sidebar-caption-text: #667E06;
+  --color-toc-title-text: #667E06;
+  --color-toc-item-text--hover: #667E06;
+  --color-toc-item: #512F8D;
+  --color-api-name: #7F47DD;
+  --color-sidebar-link-item: #512F8D;
+  --color-topic-title: #7F47DD;
+  --color-topic-title-background: color-mix(in srgb, #7F47DD 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+
+
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Documentation PANAME 0.1.0rc0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="github-link-container">
+  
+  <a class="muted-link lang-switch" href="../../objects/reporting.html" title="English version" aria-label="English version">EN</a>
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/paname-logo-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/paname-logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Recherche" name="q" aria-label="Recherche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Premiers pas</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Démarrage rapide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../find_your_start.html">Trouver votre point de départ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory.html">Théorie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributors.html">Contributeurs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contact.html">Contact et assistance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts fondamentaux</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="data.html">Dataset &amp; Dataloader</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model_wrapper.html">Model wrappers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extraction_techniques.html">Techniques d’extraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signal_extractor.html">Extracteurs de signaux</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Génération de rapports</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Exemples</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Step-by-step examples</a><input aria-label="Toggle navigation of Step-by-step examples" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/1.mia_getting_started.html">Getting started with MIAs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/2.mia_CLM_w_precomputed_workflow.html">Running LLM MIAs on an overfitted GPT-2 model with a reference signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/2bis.mia_w_various_CLM_wrappers.html">LLM MIAs – Same extraction technique, Different Back‑ends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/3.mia_torchclassifier_w_shadow_models.html">Minimal shadow model MIA on torch classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/4.mia_w_custom_wrapper.html">Building a Custom Wrapper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/5.mia_evaluation_dataset_best_practices.html">Best practices for building an MIA evaluation dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/6.mia_w_label_only_hopskip.html">Label-only membership inference with HopSkipJump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/7.reconstruction_diffusion_carlini2023.html">Extracting training data from a diffusion model (Carlini et al. 2023)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/8.discoverable_extraction.html">Discoverable extraction curves for a local Hugging Face model</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Sujets avancés</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../logging.html">Journalisation et diagnostics de panne</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reproducibility.html">Reproductibilité</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adding_attack.html">Ajouter une nouvelle technique d’extraction</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Référence de l'API</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../generated/paname.html">paname</a><input aria-label="Toggle navigation of paname" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.cli.html">paname.cli</a><input aria-label="Toggle navigation of paname.cli" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.cli.mia.html">paname.cli.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.cli.reconstruction.html">paname.cli.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.config.html">paname.config</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.experimental.html">paname.experimental</a><input aria-label="Toggle navigation of paname.experimental" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.experimental.cli.html">paname.experimental.cli</a><input aria-label="Toggle navigation of paname.experimental.cli" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.experimental.cli.discoverable_extraction.html">paname.experimental.cli.discoverable_extraction</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.html">paname.experimental.extraction_techniques</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.html">paname.experimental.extraction_techniques.discoverable_extraction</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques.discoverable_extraction" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.evaluation.html">paname.experimental.extraction_techniques.discoverable_extraction.evaluation</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.metrics.html">paname.experimental.extraction_techniques.discoverable_extraction.metrics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.html">paname.extraction_techniques</a><input aria-label="Toggle navigation of paname.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.extraction_techniques.configurable.html">paname.extraction_techniques.configurable</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.html">paname.extraction_techniques.mia</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.attack_model.html">paname.extraction_techniques.mia.attack_model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html">paname.extraction_techniques.mia.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.gradient.html">paname.extraction_techniques.mia.gradient</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.hop_skip_jump.html">paname.extraction_techniques.mia.hop_skip_jump</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.likelihood_ratio.html">paname.extraction_techniques.mia.likelihood_ratio</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.lira.html">paname.extraction_techniques.mia.lira</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.loss.html">paname.extraction_techniques.mia.loss</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.min_k_prob.html">paname.extraction_techniques.mia.min_k_prob</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.neighborhood.html">paname.extraction_techniques.mia.neighborhood</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.noise_label_only.html">paname.extraction_techniques.mia.noise_label_only</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.perplexity.html">paname.extraction_techniques.mia.perplexity</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.reference_based.html">paname.extraction_techniques.mia.reference_based</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.rmia.html">paname.extraction_techniques.mia.rmia</a></li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.html">paname.extraction_techniques.mia.shadow_model_pool</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia.shadow_model_pool" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.base.html">paname.extraction_techniques.mia.shadow_model_pool.base</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.local_model.html">paname.extraction_techniques.mia.shadow_model_pool.local_model</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.zlib.html">paname.extraction_techniques.mia.zlib</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.html">paname.extraction_techniques.reconstruction</a><input aria-label="Toggle navigation of paname.extraction_techniques.reconstruction" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.base.html">paname.extraction_techniques.reconstruction.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.diffusion_clique.html">paname.extraction_techniques.reconstruction.diffusion_clique</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.informed_adversary.html">paname.extraction_techniques.reconstruction.informed_adversary</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.llm_from_sampling.html">paname.extraction_techniques.reconstruction.llm_from_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.utils.html">paname.extraction_techniques.reconstruction.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.io.html">paname.io</a><input aria-label="Toggle navigation of paname.io" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.dataset.html">paname.io.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.huggingface.html">paname.io.huggingface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.sklearn.html">paname.io.sklearn</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.torch.html">paname.io.torch</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.metrics.html">paname.metrics</a><input aria-label="Toggle navigation of paname.metrics" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.base.html">paname.metrics.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.metrics.html">paname.metrics.metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.mia.html">paname.metrics.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.reconstruction.html">paname.metrics.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.mia_runner.html">paname.mia_runner</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.perturbators.html">paname.perturbators</a><input aria-label="Toggle navigation of paname.perturbators" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.base.html">paname.perturbators.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.gaussian.html">paname.perturbators.gaussian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.hsja.html">paname.perturbators.hsja</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.text_neighbors.html">paname.perturbators.text_neighbors</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.reporting.html">paname.reporting</a><input aria-label="Toggle navigation of paname.reporting" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.reporting.lang.html">paname.reporting.lang</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.reporting.report.html">paname.reporting.report</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.html">paname.signal_extraction</a><input aria-label="Toggle navigation of paname.signal_extraction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.signal_extraction.extractors.html">paname.signal_extraction.extractors</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.html">paname.signal_extraction.model_wrappers</a><input aria-label="Toggle navigation of paname.signal_extraction.model_wrappers" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html">paname.signal_extraction.model_wrappers.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.gguf_lm.html">paname.signal_extraction.model_wrappers.gguf_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_base.html">paname.signal_extraction.model_wrappers.huggingface_base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_diffusers.html">paname.signal_extraction.model_wrappers.huggingface_diffusers</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_lm.html">paname.signal_extraction.model_wrappers.huggingface_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_text_utils.html">paname.signal_extraction.model_wrappers.huggingface_text_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_token_classification.html">paname.signal_extraction.model_wrappers.huggingface_token_classification</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.online_api_lm.html">paname.signal_extraction.model_wrappers.online_api_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.onnx.html">paname.signal_extraction.model_wrappers.onnx</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.sklearn.html">paname.signal_extraction.model_wrappers.sklearn</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.text_generation_utils.html">paname.signal_extraction.model_wrappers.text_generation_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.text_sampling.html">paname.signal_extraction.model_wrappers.text_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.torch_classifier.html">paname.signal_extraction.model_wrappers.torch_classifier</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.vllm_offline_lm.html">paname.signal_extraction.model_wrappers.vllm_offline_lm</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.utils.html">paname.signal_extraction.utils</a><input aria-label="Toggle navigation of paname.signal_extraction.utils" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.utils.process_logprobs.html">paname.signal_extraction.utils.process_logprobs</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.utils.signal_transformations.html">paname.signal_extraction.utils.signal_transformations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.typing.html">paname.typing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.use_case.html">paname.use_case</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.utils.html">paname.utils</a><input aria-label="Toggle navigation of paname.utils" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.device.html">paname.utils.device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.gradient_estimation.html">paname.utils.gradient_estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.lp.html">paname.utils.lp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.resampling.html">paname.utils.resampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.seeding.html">paname.utils.seeding</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Autres informations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contact.html">Contact et assistance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../legal_notice.html">Mentions légales</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container"><div class="github-link-container">
+  
+  <a class="muted-link lang-switch" href="../../objects/reporting.html" title="English version" aria-label="English version">EN</a>
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div>
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/objects/reporting.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="reporting">
+<h1>Génération de rapports<a class="headerlink" href="#reporting" title="Lien vers cette rubrique">¶</a></h1>
+<p>PANAME transforme les sorties des attaques en objets de résultats, en métriques et en rapports. Les rapports MIA et de reconstruction sont des fichiers Markdown accompagnés de figures. La CLI génère ces rapports lors de l’exécution des techniques correspondantes ; voir <a class="reference internal" href="../quickstart.html"><span class="doc">Démarrage rapide</span></a>.</p>
+<p>Les rapports sont disponibles en anglais et en français. Ils incluent les métadonnées de l’expérience et un avertissement ainsi que des métriques et des figures. Un rapport est une aide à l’évaluation technique, pas une conclusion en soi.</p>
+<section id="membership-inference-results">
+<h2>Résultats d’inférence d’appartenance<a class="headerlink" href="#membership-inference-results" title="Lien vers cette rubrique">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MIAResult</span></code> prend des labels d’appartenance et des scores d’attaque dans le même ordre d’échantillons. Il calcule l’aire sous la courbe ROC (AUC) et, par défaut, les taux de détection (TPR) pour des taux de faux positifs de 1 % et 0,01 %. Des scores plus élevés indiquent des indications plus fortes d’appartenance.</p>
+<p>Mesurer un taux de détection pour un taux de faux positifs donné requiert assez de non-membres : au moins <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">FPR</span></code> pour le mesurer et <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">/</span> <span class="pre">FPR</span></code> comme minimum recommandé pour une estimation plus fiable. S’il ne peut pas être mesuré, la métrique est rapportée comme indisponible. Les membres et les non-membres sont tous deux nécessaires pour évaluer ces métriques.</p>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.metrics.mia.</span></span><span class="sig-name descname"><span class="pre">MIAResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">membership</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mia_scores</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tpr_fprs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/mia.html#MIAResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases : <a class="reference internal" href="../generated/paname.metrics.base.html#paname.metrics.base.ExtractionTechniqueResults" title="paname.metrics.base.ExtractionTechniqueResults"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExtractionTechniqueResults</span></code></a></p>
+<p>Gère le calcul, le stockage et l’export des résultats MIA et des métriques de performance pour les MIA.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>membership</strong> (<em>array-like</em><em> of </em><em>shape</em><em> (</em><em>n_samples</em><em>,</em><em>)</em><em>, </em><em>dtype=bool</em>) – Étiquettes d’appartenance des échantillons cibles (<code class="docutils literal notranslate"><span class="pre">True</span></code> signifie que l’échantillon est membre du jeu d’entraînement).</p></li>
+<li><p><strong>mia_scores</strong> (<em>array-like</em><em> of </em><em>shape</em><em> (</em><em>n_samples</em><em>,</em><em>)</em><em>, </em><em>dtype=floating</em>) – Scores d’appartenance des échantillons cibles (un score plus élevé signifie une probabilité plus forte d’être membre du jeu d’entraînement).</p></li>
+<li><p><strong>metrics</strong> (<em>dict</em><em>, </em><em>default=None</em>) – Métriques de performance à calculer. Les clés sont des chaînes contenant les noms des métriques ; les valeurs correspondantes sont des fonctions implémentant les métriques. Chaque fonction doit prendre deux arguments : les labels d’appartenance (<code class="docutils literal notranslate"><span class="pre">membership</span></code>) et les scores d’appartenance (<code class="docutils literal notranslate"><span class="pre">mia_scores</span></code>). Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, les métriques par défaut sont utilisées : l’AUC et le TPR pour chaque FPR de <code class="docutils literal notranslate"><span class="pre">tpr_fprs</span></code> (voir <a class="reference internal" href="../generated/paname.metrics.mia.html#paname.metrics.mia.build_mia_metrics" title="paname.metrics.mia.build_mia_metrics"><code class="xref py py-func docutils literal notranslate"><span class="pre">build_mia_metrics()</span></code></a>).  Note : un TPR pour un FPR donné n’est mesurable que si <code class="docutils literal notranslate"><span class="pre">membership</span></code> contient au moins 1 / FPR non-membres ; sinon sa valeur, son erreur standard et sa p-valeur sont <code class="docutils literal notranslate"><span class="pre">nan</span></code> et un avertissement est émis (voir <a class="reference internal" href="../generated/paname.metrics.metrics.html#paname.metrics.metrics.tpr_at_fpr" title="paname.metrics.metrics.tpr_at_fpr"><code class="xref py py-func docutils literal notranslate"><span class="pre">tpr_at_fpr()</span></code></a>).</p></li>
+<li><p><strong>tpr_fprs</strong> (<em>sequence</em><em> of </em><em>floats</em><em>, </em><em>default=None</em>) – Taux de faux positifs pour lesquels les métriques TPR sont calculées lorsque <code class="docutils literal notranslate"><span class="pre">metrics</span></code> est fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code> (une métrique <code class="docutils literal notranslate"><span class="pre">&quot;TPR&#64;{fpr}%&quot;</span></code> par valeur, plus l’AUC). Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">DEFAULT_TPR_FPRS</span></code> est utilisé.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Lève<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – Si <code class="docutils literal notranslate"><span class="pre">metrics</span></code> et <code class="docutils literal notranslate"><span class="pre">tpr_fprs</span></code> sont tous deux fournis, ou si un FPR de <code class="docutils literal notranslate"><span class="pre">tpr_fprs</span></code> est invalide     (voir <a class="reference internal" href="../generated/paname.metrics.mia.html#paname.metrics.mia.build_mia_metrics" title="paname.metrics.mia.build_mia_metrics"><code class="xref py py-func docutils literal notranslate"><span class="pre">build_mia_metrics()</span></code></a>).</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">metrics</span></span></dt>
+<dd><p>Métriques de performance, stockées comme une map metric_name -&gt; metric_value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">standard_errors</span></span></dt>
+<dd><p>Erreurs standards des métriques de performance, stockées comme une map metric_name -&gt; metric_standard_error.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">p_values</span></span></dt>
+<dd><p>P-valeurs pour les métriques de performance, stockées comme une map metric_name -&gt; metric_p_value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">results</span></span></dt>
+<dd><p>Résultats MIA bruts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_json_preprocessed_results</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/mia.html#MIAResult._json_preprocessed_results"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Renvoie les résultats bruts sous forme de dictionnaire sérialisable en JSON.</p>
+<p>Les valeurs scalaires NumPy (p. ex. des scores <code class="docutils literal notranslate"><span class="pre">numpy.float32</span></code>/<code class="docutils literal notranslate"><span class="pre">numpy.float64</span></code> ou des labels <code class="docutils literal notranslate"><span class="pre">numpy.bool_</span></code>) sont converties en scalaires Python natifs afin que le dictionnaire renvoyé puisse être sérialisé par <code class="docutils literal notranslate"><span class="pre">json.dumps</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>json_preprocessed_results</strong> – Résultats MIA bruts représentés avec des types sérialisables en JSON.</p>
+</dd>
+<dt class="field-even">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>dict</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_write_results_to_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'results.csv'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/mia.html#MIAResult._write_results_to_csv"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Écrit les résultats bruts dans un fichier au format CSV.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>file_path</strong> (<em>str</em><em>, </em><em>default=``&quot;results.csv&quot;``</em>) – Chemin du fichier de sortie.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">to_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path_metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'metrics.csv'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_path_results</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Écrit les métriques calculées et (optionnellement) les résultats bruts dans des fichiers séparés au format CSV.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file_path_metrics</strong> (<em>str</em><em>, </em><em>default=``&quot;metrics.csv&quot;``</em>) – Chemin du fichier de sortie pour les métriques de performance.</p></li>
+<li><p><strong>file_path_results</strong> (<em>str</em><em>, </em><em>default=None</em>) – Chemin du fichier de sortie pour les résultats bruts. Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, les résultats bruts ne sont pas exportés.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'results.json'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">write_results</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Écrit les métriques calculées et (optionnellement) les résultats bruts dans un fichier au format JSON.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file_path</strong> (<em>str</em><em>, </em><em>default=``&quot;results.json&quot;``</em>) – Chemin du fichier de sortie.</p></li>
+<li><p><strong>write_results</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Si vrai, les résultats bruts sont inclus dans le fichier de sortie. Sinon, seules les métriques de performance sont exportées.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<section id="generating-a-membership-inference-report">
+<h3>Générer un rapport d’inférence d’appartenance<a class="headerlink" href="#generating-a-membership-inference-report" title="Lien vers cette rubrique">¶</a></h3>
+<p>L’exemple ci-dessous utilise des labels et des scores illustratifs, pas un audit réel. Remplacez-les par des labels d’appartenance vérifiées et des scores d’attaque alignés pour évaluer un modèle.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">paname.metrics.mia</span><span class="w"> </span><span class="kn">import</span> <span class="n">MIAResult</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.reporting.report</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_mia_report</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">MIAResult</span><span class="p">(</span>
+    <span class="n">membership</span><span class="o">=</span><span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">],</span>
+    <span class="n">mia_scores</span><span class="o">=</span><span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">report_path</span> <span class="o">=</span> <span class="n">generate_mia_report</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"LossMIA"</span><span class="p">:</span> <span class="n">result</span><span class="p">},</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">"reports"</span><span class="p">,</span>
+    <span class="n">language</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report_path</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>L’exemple a trop peu de non-membres pour les métriques FPR bas par défaut. Le rapport inclut les métriques disponibles, les courbes ROC et les distributions de scores. Passez plusieurs objets <code class="docutils literal notranslate"><span class="pre">MIAResult</span></code> nommés pour comparer des attaques.</p>
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">generate_mia_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'mia_report'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">language</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'en'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generated_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_model_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#generate_mia_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Génère un rapport MIA depuis un dictionnaire de résultats nommés.</p>
+<p>Écrit <code class="docutils literal notranslate"><span class="pre">{filename}.md</span></code>, <code class="docutils literal notranslate"><span class="pre">{filename}_roc.png</span></code> et <code class="docutils literal notranslate"><span class="pre">{filename}_scores.png</span></code> dans <em>output_dir</em>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>results</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="../generated/paname.metrics.mia.html#paname.metrics.mia.MIAResult" title="paname.metrics.mia.MIAResult"><em>MIAResult</em></a><em>]</em>) – Correspondance du nom de la technique d’extraction à son <code class="xref py py-class docutils literal notranslate"><span class="pre">MIAResult</span></code>.</p></li>
+<li><p><strong>output_dir</strong> (str or Path, default <code class="docutils literal notranslate"><span class="pre">&quot;.&quot;</span></code>) – Répertoire où les fichiers du rapport sont écrits (créé si nécessaire).</p></li>
+<li><p><strong>filename</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;mia_report&quot;</span></code>) – Nom de base des fichiers générés.</p></li>
+<li><p><strong>title</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Titre utilisé dans le fichier Markdown (défaut spécifique à la langue si None).</p></li>
+<li><p><strong>language</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;en&quot;</span></code>) – Langue du rapport, doit être soit « fr » soit « en »</p></li>
+<li><p><strong>generated_by</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Nom de l’entité générant le rapport (défaut spécifique à la langue si None)</p></li>
+<li><p><strong>model_wrapper</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Classe de model wrapper utilisée (défaut spécifique à la langue si None)</p></li>
+<li><p><strong>target_model_name</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Nom de la classe du modèle cible (défaut spécifique à la langue si None)</p></li>
+<li><p><strong>random_state</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Seed aléatoire utilisé sur toute l’expérience, pour la reproductibilité</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Chemin du fichier <code class="docutils literal notranslate"><span class="pre">.md</span></code> généré.</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+<section id="reconstruction-results">
+<h2>Résultats de reconstruction<a class="headerlink" href="#reconstruction-results" title="Lien vers cette rubrique">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ReconstructionResult</span></code> compare des candidats générés à des échantillons cibles à l’aide d’une fonction de distance et d’un seuil fournis par l’utilisateur. Il calcule la précision, le comptage et d’autres informations pour examiner les résultats. Lorsque les deux jeux de données contiennent une connaissance auxiliaire <code class="docutils literal notranslate"><span class="pre">k</span></code>, il prend aussi en soutien une évaluation ciblée et des résultats par <code class="docutils literal notranslate"><span class="pre">k</span></code>. Voir <a class="reference internal" href="extraction_techniques.html"><span class="doc">Techniques d’extraction</span></a> pour l’interface de génération et de scoring des candidats.</p>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.metrics.reconstruction.</span></span><span class="sig-name descname"><span class="pre">ReconstructionResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ground_truth_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reconstructed_dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataloader_builder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance_fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scores</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k_column</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_representative_pairs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases : <a class="reference internal" href="../generated/paname.metrics.base.html#paname.metrics.base.ExtractionTechniqueResults" title="paname.metrics.base.ExtractionTechniqueResults"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExtractionTechniqueResults</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT</span></code>]</p>
+<p>Gère le calcul, le stockage et l’export des résultats et des métriques de performance pour les attaques de reconstruction.</p>
+<p>Un échantillon reconstruit est une reconstruction réussie d’un échantillon cible si leur distance est inférieure ou égale à <code class="docutils literal notranslate"><span class="pre">threshold</span></code>. Un échantillon reconstruit peut correspondre à plusieurs échantillons cibles.</p>
+<p>Les échantillons reconstruits avec un score de <code class="docutils literal notranslate"><span class="pre">-inf</span></code> sont considérés comme filtrés par l’attaque et ignorés par toutes les métriques. Les scores des autres échantillons reconstruits sont normalisés min-max entre 0 et 1.</p>
+<p>Si les deux datasets contiennent la colonne <code class="docutils literal notranslate"><span class="pre">k_column</span></code>, l’attaque est considérée comme ciblée : cette colonne contient la connaissance auxiliaire <code class="docutils literal notranslate"><span class="pre">k</span></code> qui a produit chaque échantillon reconstruit, et la connaissance auxiliaire avec laquelle chaque échantillon cible est cohérent. La précision ne compare alors un candidat généré à partir de <code class="docutils literal notranslate"><span class="pre">k</span></code> qu’aux cibles de <code class="docutils literal notranslate"><span class="pre">k</span></code>, et les métriques sont aussi décomposées par <code class="docutils literal notranslate"><span class="pre">k</span></code>. Le comptage compare chaque candidat à l’ensemble du dataset cible. Sinon, l’attaque est considérée comme non ciblée et chaque candidat est comparé à l’ensemble du dataset cible. Chaque <code class="docutils literal notranslate"><span class="pre">k</span></code> des échantillons reconstruits doit apparaître dans le dataset cible. Un échantillon cible cohérent avec plusieurs <code class="docutils literal notranslate"><span class="pre">k</span></code> (ensembles cibles se recouvrant) doit apparaître une fois par <code class="docutils literal notranslate"><span class="pre">k</span></code>, c’est-à-dire une ligne par paire (cible, <code class="docutils literal notranslate"><span class="pre">k</span></code>) : le comptage et le nombre de cibles comptent alors chacune de ces lignes.</p>
+<p>Les distances doivent être calculées sur les deux datasets dans le même ordre : les dataloaders ne doivent ni mélanger ni supprimer des échantillons ; réordonner les batches donnerait silencieusement des résultats erronés. Ceci est vérifié pour les DataLoaders torch, les autres types de dataloader ne sont pas inspectés. Les distances <code class="docutils literal notranslate"><span class="pre">nan</span></code> sont traitées comme non correspondantes (<code class="docutils literal notranslate"><span class="pre">inf</span></code>), avec un avertissement.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ground_truth_dataset</strong> (<a class="reference internal" href="../generated/paname.io.dataset.html#paname.io.dataset.PanameDataset" title="paname.io.dataset.PanameDataset"><em>PanameDataset</em></a>) – Dataset cible, c’est-à-dire les échantillons d’entraînement que l’attaque est censée pouvoir reconstruire.</p></li>
+<li><p><strong>reconstructed_dataset</strong> (<a class="reference internal" href="../generated/paname.io.dataset.html#paname.io.dataset.PanameDataset" title="paname.io.dataset.PanameDataset"><em>PanameDataset</em></a>) – Échantillons reconstruits.</p></li>
+<li><p><strong>dataloader_builder</strong> (<a class="reference internal" href="../generated/paname.io.dataset.html#paname.io.dataset.DataloaderBuilder" title="paname.io.dataset.DataloaderBuilder"><em>DataloaderBuilder</em></a>) – Construit les dataloaders utilisés pour calculer les distances sur les deux datasets. Ils doivent préserver l’ordre des échantillons et les restituer tous (pas de mélange, pas de <code class="docutils literal notranslate"><span class="pre">drop_last</span></code>).</p></li>
+<li><p><strong>distance_fn</strong> (<em>Callable</em><em>[</em><em>[</em><em>BatchT</em><em>, </em><em>BatchT</em><em>]</em><em>, </em><em>Any</em><em>]</em>) – Fonction calculant les distances entre un batch d’échantillons reconstruits et un batch d’échantillons cibles, sous forme de tableau (p. ex. tableau numpy ou tenseur torch) de forme (n_reconstructed, n_targets).</p></li>
+<li><p><strong>threshold</strong> (<em>float</em>) – Seuil de distance en dessous duquel (valeur comprise) un échantillon reconstruit correspond à un échantillon cible.</p></li>
+<li><p><strong>scores</strong> (<em>array-like</em><em> of </em><em>shape</em><em> (</em><em>n_reconstructed</em><em>,</em><em>)</em><em>, </em><em>dtype=floating</em>) – Scores des échantillons reconstruits (un score plus élevé signifie une confiance plus forte de l’attaque). Un score de <code class="docutils literal notranslate"><span class="pre">-inf</span></code> signifie que l’attaque a filtré l’échantillon reconstruit.</p></li>
+<li><p><strong>metrics</strong> (<em>dict</em><em>, </em><em>default=None</em>) – Métriques de performance à calculer à partir des échantillons reconstruits. Les clés sont des chaînes contenant les noms des métriques ; les valeurs correspondantes sont des fonctions implémentant les métriques. Chaque fonction doit prendre deux arguments : les labels de succès des échantillons reconstruits (<code class="docutils literal notranslate"><span class="pre">success</span></code>) et leurs scores normalisés (<code class="docutils literal notranslate"><span class="pre">scores</span></code>), en excluant les échantillons filtrés. Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, les métriques par défaut stockées dans la variable globale <code class="docutils literal notranslate"><span class="pre">DEFAULT_METRICS</span></code> sont utilisées. Le comptage et les nombres de candidats et de cibles (<code class="docutils literal notranslate"><span class="pre">#Candidates</span></code> et <code class="docutils literal notranslate"><span class="pre">#Targets</span></code>) ne dépendent pas de cet argument : ils sont toujours calculés.</p></li>
+<li><p><strong>k_column</strong> (<em>str</em><em>, </em><em>default=&quot;k&quot;</em>) – Nom de la colonne contenant la connaissance auxiliaire dans les deux jeux de données (p. ex. des prompts, ou des ids entiers après normalisation des prompts), sans valeurs manquantes. Les valeurs sont comparées comme des chaînes (<code class="docutils literal notranslate"><span class="pre">1</span></code> et <code class="docutils literal notranslate"><span class="pre">&quot;1&quot;</span></code> sont le même <code class="docutils literal notranslate"><span class="pre">k</span></code>). Une cible cohérente avec plusieurs <code class="docutils literal notranslate"><span class="pre">k</span></code> apparaît une fois par <code class="docutils literal notranslate"><span class="pre">k</span></code> dans le dataset cible. Si la colonne est absente de l’un des datasets, un avertissement est émis et l’attaque est évaluée comme non ciblée.</p></li>
+<li><p><strong>delta_grid</strong> (<em>array-like</em><em> of </em><em>floats</em><em>, </em><em>default=None</em>) – Seuils de distance parcourus pour les courbes en fonction du seuil. Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, 21 valeurs espacées uniformément entre 0 et deux fois <code class="docutils literal notranslate"><span class="pre">threshold</span></code> sont utilisées.</p></li>
+<li><p><strong>n_representative_pairs</strong> (<em>int</em><em>, </em><em>default=5</em>) – Nombre de paires (reconstruit, cible) rapportées dans chaque catégorie de <code class="docutils literal notranslate"><span class="pre">representative_pairs</span></code> (voir <code class="docutils literal notranslate"><span class="pre">results</span></code>).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Lève<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – Si les scores sont invalides, si un <code class="docutils literal notranslate"><span class="pre">k</span></code> des échantillons reconstruits n’apparaît pas dans le dataset cible,     si des valeurs de <code class="docutils literal notranslate"><span class="pre">k</span></code> sont manquantes, ou si les dataloaders ne restituent pas chaque échantillon exactement une fois et dans l’ordre.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">ground_truth_dataset,</span> <span class="pre">reconstructed_dataset</span></span></dt>
+<dd><p>Les datasets cible et reconstruits, tels que donnés.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../generated/paname.io.dataset.html#paname.io.dataset.PanameDataset" title="paname.io.dataset.PanameDataset"><em>PanameDataset</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">dataloader_builder</span></span></dt>
+<dd><p>Le constructeur de dataloader, tel que donné.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../generated/paname.io.dataset.html#paname.io.dataset.DataloaderBuilder" title="paname.io.dataset.DataloaderBuilder"><em>DataloaderBuilder</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">distance_fn</span></span></dt>
+<dd><p>La fonction de distance, telle que donnée.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Callable</em>[[BatchT, BatchT], <em>Any</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">threshold</span></span></dt>
+<dd><p>Le seuil de distance, tel que donné.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>float</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">k_column</span></span></dt>
+<dd><p>Nom de la colonne de connaissance auxiliaire, tel que donné.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">delta_grid</span></span></dt>
+<dd><p>Seuils de distance parcourus pour les courbes en fonction du seuil (triés, incluant <code class="docutils literal notranslate"><span class="pre">threshold</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">success</span></span></dt>
+<dd><p>Étiquettes de succès des échantillons reconstruits (<code class="docutils literal notranslate"><span class="pre">True</span></code> signifie que l’échantillon n’est pas filtré et correspond à au moins un échantillon cible éligible).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[<em>bool</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">scores</span></span></dt>
+<dd><p>Scores des échantillons reconstruits, normalisés min-max entre 0 et 1 (<code class="docutils literal notranslate"><span class="pre">nan</span></code> si filtrés).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">raw_scores</span></span></dt>
+<dd><p>Scores des échantillons reconstruits, tels que donnés.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">targeted</span></span></dt>
+<dd><p>Si l’attaque est évaluée comme une attaque ciblée (c’est-à-dire <code class="docutils literal notranslate"><span class="pre">k_column</span></code> est dans les deux datasets).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">metrics</span></span></dt>
+<dd><p>Métriques de performance, stockées comme une map metric_name -&gt; metric_value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">results</span></span></dt>
+<dd><p>Résultats bruts de reconstruction :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">parameters</span></code> : le seuil de distance, si l’attaque est évaluée comme ciblée, et la colonne de connaissance auxiliaire (<code class="docutils literal notranslate"><span class="pre">None</span></code> si non ciblée) ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">k</span></code> : connaissance auxiliaire de chaque échantillon reconstruit (valeurs <code class="docutils literal notranslate"><span class="pre">None</span></code> si non ciblée) ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scores</span></code>, <code class="docutils literal notranslate"><span class="pre">raw_scores</span></code>, <code class="docutils literal notranslate"><span class="pre">filtered</span></code>, <code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">min_distance</span></code> et <code class="docutils literal notranslate"><span class="pre">matched_target</span></code> : par échantillon reconstruit, ses scores normalisé et brut, s’il est filtré, son succès, sa distance à sa cible la plus proche et l’index de cette cible ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pr_curve_tau</span></code> : précision et comptage pour chaque seuil de score normalisé <code class="docutils literal notranslate"><span class="pre">tau</span></code>, à <code class="docutils literal notranslate"><span class="pre">threshold</span></code> fixé ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">curve_delta</span></code> : précision et comptage pour chaque seuil de distance <code class="docutils literal notranslate"><span class="pre">delta</span></code>, en gardant tous les candidats retenus ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">per_k</span></code> : pour chaque <code class="docutils literal notranslate"><span class="pre">k</span></code> (ciblée seulement), précision, comptage, nombre de candidats et de cibles, et les deux courbes ci-dessus (<code class="docutils literal notranslate"><span class="pre">pr_curve_tau</span></code> et <code class="docutils literal notranslate"><span class="pre">curve_delta</span></code>). La précision ne considère que les candidats de <code class="docutils literal notranslate"><span class="pre">k</span></code> ; le comptage considère les cibles de <code class="docutils literal notranslate"><span class="pre">k</span></code> correspondues par un candidat de n’importe quel <code class="docutils literal notranslate"><span class="pre">k</span></code> ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">representative_pairs</span></code> : paires représentatives (reconstruit, cible éligible la plus proche) pour chaque catégorie : <code class="docutils literal notranslate"><span class="pre">success_closest_to_threshold</span></code> (succès avec les plus grandes distances), <code class="docutils literal notranslate"><span class="pre">success_closest_to_target</span></code> (succès avec les plus petites distances), <code class="docutils literal notranslate"><span class="pre">failure_closest_to_threshold</span></code> (échecs avec les plus petites distances), <code class="docutils literal notranslate"><span class="pre">around_1.5_threshold</span></code> et <code class="docutils literal notranslate"><span class="pre">around_2_threshold</span></code> (distances les plus proches de 1,5 et 2 fois le seuil de distance).</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<p class="rubric">Exemples</p>
+<p>Évaluation ciblée, avec l’identifiant du préfixe qui a produit chaque candidat et l’identifiant du préfixe avec lequel chaque cible est cohérente (<code class="docutils literal notranslate"><span class="pre">k</span></code> pourrait aussi être le préfixe lui-même, sous forme de chaîne) :</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">candidates</span> <span class="o">=</span> <span class="n">PanameDataset</span><span class="p">(</span><span class="n">datasets</span><span class="o">.</span><span class="n">Dataset</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="n">generated_texts</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">:</span> <span class="n">candidate_prefix_ids</span><span class="p">,</span> <span class="s2">"membership"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">generated_texts</span><span class="p">)}))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">targets</span> <span class="o">=</span> <span class="n">PanameDataset</span><span class="p">(</span><span class="n">datasets</span><span class="o">.</span><span class="n">Dataset</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="n">training_texts</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">:</span> <span class="n">target_prefix_ids</span><span class="p">,</span> <span class="s2">"membership"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">training_texts</span><span class="p">)}))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">ReconstructionResult</span><span class="p">(</span><span class="n">targets</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="n">dataloader_builder</span><span class="p">,</span> <span class="n">distance_fn</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">scores</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"Precision"</span><span class="p">],</span> <span class="n">result</span><span class="o">.</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"Count"</span><span class="p">],</span> <span class="n">result</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">"per_k"</span><span class="p">]</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_candidate_k_values</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult._candidate_k_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Renvoie la connaissance auxiliaire de chaque échantillon reconstruit, <code class="docutils literal notranslate"><span class="pre">None</span></code> si l’attaque est non ciblée.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>k</strong> – Connaissance auxiliaire de chaque échantillon reconstruit.</p>
+</dd>
+<dt class="field-even">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>list</em>[<em>Any</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_compute_distances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">deltas</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult._compute_distances"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Calcule, en un seul passage sur tous les batches (reconstruits, cibles), les agrégats requis par toutes les métriques, aux seuils de distance <code class="docutils literal notranslate"><span class="pre">deltas</span></code>. La matrice de distances complète n’est jamais stockée.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>deltas</strong> (<em>sequence</em><em> of </em><em>floats</em>) – Seuils de distance pour lesquels les meilleurs scores par cible sont calculés.</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>min_distance</strong> (<em>np.ndarray of shape (n_reconstructed,)</em>) – Pour chaque échantillon reconstruit, distance à sa cible éligible la plus proche (c’est-à-dire avec le même <code class="docutils literal notranslate"><span class="pre">k</span></code> dans les attaques ciblées) (<code class="docutils literal notranslate"><span class="pre">inf</span></code> s’il n’y a pas de cible éligible).</p></li>
+<li><p><strong>matched_target</strong> (<em>np.ndarray of shape (n_reconstructed,)</em>) – Pour chaque échantillon reconstruit, index de sa cible éligible la plus proche (-1 s’il n’y en a pas).</p></li>
+<li><p><strong>target_min_distance</strong> (<em>np.ndarray of shape (n_targets,)</em>) – Pour chaque cible, distance à son échantillon reconstruit retenu le plus proche (utilisé par la courbe en fonction de <code class="docutils literal notranslate"><span class="pre">delta</span></code>).</p></li>
+<li><p><strong>target_best_scores</strong> (<em>np.ndarray of shape (n_targets, len(deltas))</em>) – Pour chaque cible et chaque seuil de distance de <code class="docutils literal notranslate"><span class="pre">deltas</span></code>, meilleur score normalisé des échantillons reconstruits retenus la correspondant à ce seuil (<code class="docutils literal notranslate"><span class="pre">-inf</span></code> si aucun ne la correspond).</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>tuple</em>[<em>ndarray</em>, <em>ndarray</em>, <em>ndarray</em>, <em>ndarray</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_curve_delta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult._curve_delta"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Calcule la précision et le comptage pour chaque seuil de distance de <code class="docutils literal notranslate"><span class="pre">delta_grid</span></code>, en gardant tous les candidats retenus.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>candidates</strong> (<em>np.ndarray</em><em>, </em><em>default=None</em>) – Échantillons reconstruits à considérer (p. ex. ceux d’un <code class="docutils literal notranslate"><span class="pre">k</span></code>), parmi les retenus. Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, tous les échantillons reconstruits retenus sont considérés.</p></li>
+<li><p><strong>targets</strong> (<em>np.ndarray</em><em>, </em><em>default=None</em>) – Échantillons cibles à considérer pour le comptage (p. ex. ceux d’un <code class="docutils literal notranslate"><span class="pre">k</span></code>). Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, tous les échantillons cibles sont considérés.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>curve</strong> – Un point par seuil de distance <code class="docutils literal notranslate"><span class="pre">delta</span></code> de <code class="docutils literal notranslate"><span class="pre">delta_grid</span></code> (croissant).</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[<em>dict</em>[<em>str</em>, <em>float</em>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_get_k_values</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult._get_k_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Renvoie la connaissance auxiliaire des échantillons reconstruits et cibles sous forme de codes entiers, si disponible.</p>
+<p>Les valeurs de <code class="docutils literal notranslate"><span class="pre">k</span></code> sont converties en chaînes et encodées une fois (<code class="docutils literal notranslate"><span class="pre">k_values[code]</span></code> est la valeur en chaîne), afin que les comparaisons restent bon marché même pour de longues chaînes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><strong>reconstructed_k</strong> (<em>np.ndarray or None</em>) – Code de la connaissance auxiliaire de chaque échantillon reconstruit, <code class="docutils literal notranslate"><span class="pre">None</span></code> si l’attaque est non ciblée.</p></li>
+<li><p><strong>target_k</strong> (<em>np.ndarray or None</em>) – Code de la connaissance auxiliaire de chaque échantillon cible, <code class="docutils literal notranslate"><span class="pre">None</span></code> si l’attaque est non ciblée.</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-even">Lève<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – Si des valeurs de <code class="docutils literal notranslate"><span class="pre">k</span></code> sont manquantes, ou si un <code class="docutils literal notranslate"><span class="pre">k</span></code> des échantillons reconstruits n’est pas dans le dataset cible.</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>tuple</em>[<em>ndarray</em> | <em>None</em>, <em>ndarray</em> | <em>None</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_in_distance_dtype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult._in_distance_dtype"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Arrondit un seuil de distance au type flottant des distances, afin qu’une distance égale au seuil dans ce type (p. ex. <code class="docutils literal notranslate"><span class="pre">float32(0.1)</span></code>) corresponde. Les distances torch <code class="docutils literal notranslate"><span class="pre">bfloat16</span></code> sont comparées en <code class="docutils literal notranslate"><span class="pre">float32</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>float</em>) – Seuil de distance.</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>value</strong> – Le seuil, arrondi au type des distances.</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>float</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_json_preprocessed_results</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult._json_preprocessed_results"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Renvoie les résultats bruts sous forme de dictionnaire sérialisable en JSON.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>json_preprocessed_results</strong> – Résultats bruts de reconstruction représentés avec des types sérialisables en JSON (les flottants non finis sont remplacés par <code class="docutils literal notranslate"><span class="pre">None</span></code>).</p>
+</dd>
+<dt class="field-even">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>dict</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_k_values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_per_k</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">success</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult._per_k"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Décompose les métriques et courbes par connaissance auxiliaire <code class="docutils literal notranslate"><span class="pre">k</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>success</strong> (<em>np.ndarray</em>) – Étiquettes de succès des échantillons reconstruits.</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>per_k</strong> – Pour chaque <code class="docutils literal notranslate"><span class="pre">k</span></code> : précision et comptage à seuil de distance fixé, nombre de candidats retenus et nombre de cibles, et les courbes faisant varier <code class="docutils literal notranslate"><span class="pre">tau</span></code> (<code class="docutils literal notranslate"><span class="pre">pr_curve_tau</span></code>) et <code class="docutils literal notranslate"><span class="pre">delta</span></code> (<code class="docutils literal notranslate"><span class="pre">curve_delta</span></code>). La précision ne considère que les candidats de <code class="docutils literal notranslate"><span class="pre">k</span></code> ; le comptage ne considère que les cibles de <code class="docutils literal notranslate"><span class="pre">k</span></code>, correspondues par n’importe quel candidat retenu.</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em>[<em>str</em>, <em>dict</em>[<em>str</em>, <em>Any</em>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_pr_curve_tau</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">success</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult._pr_curve_tau"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Calcule la précision et le comptage pour chaque seuil de score normalisé, à seuil de distance fixé.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>success</strong> (<em>np.ndarray</em>) – Étiquettes de succès des échantillons reconstruits.</p></li>
+<li><p><strong>candidates</strong> (<em>np.ndarray</em><em>, </em><em>default=None</em>) – Échantillons reconstruits à considérer (p. ex. ceux d’un <code class="docutils literal notranslate"><span class="pre">k</span></code>), parmi les retenus. Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, tous les échantillons reconstruits retenus sont considérés.</p></li>
+<li><p><strong>targets</strong> (<em>np.ndarray</em><em>, </em><em>default=None</em>) – Échantillons cibles à considérer pour le comptage (p. ex. ceux d’un <code class="docutils literal notranslate"><span class="pre">k</span></code>). Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, tous les échantillons cibles sont considérés.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>curve</strong> – Un point par score distinct <code class="docutils literal notranslate"><span class="pre">tau</span></code> (décroissant), en gardant les candidats avec un score &gt;= <code class="docutils literal notranslate"><span class="pre">tau</span></code>.</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[<em>dict</em>[<em>str</em>, <em>float</em>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_representative_pairs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_pairs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult._representative_pairs"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Sélectionne des paires représentatives (reconstruit, cible éligible la plus proche), afin de donner un ordre de grandeur qualitatif du seuil de distance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>n_pairs</strong> (<em>int</em>) – Nombre de paires dans chaque catégorie.</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>pairs</strong> – Pour chaque catégorie (voir <code class="docutils literal notranslate"><span class="pre">representative_pairs</span></code> dans <code class="docutils literal notranslate"><span class="pre">results</span></code>), les paires sélectionnées.</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em>[<em>str</em>, <em>list</em>[<em>dict</em>[<em>str</em>, <em>Any</em>]]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_write_results_to_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'results.csv'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult._write_results_to_csv"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Écrit les résultats bruts par échantillon reconstruit dans un fichier au format CSV.</p>
+<p>Les courbes, la décomposition par <code class="docutils literal notranslate"><span class="pre">k</span></code> et les paires représentatives sont écrites dans des fichiers voisins suffis par <code class="docutils literal notranslate"><span class="pre">_pr_curve_tau</span></code>, <code class="docutils literal notranslate"><span class="pre">_curve_delta</span></code>, <code class="docutils literal notranslate"><span class="pre">_per_k</span></code>, <code class="docutils literal notranslate"><span class="pre">_per_k_pr_curve_tau</span></code>, <code class="docutils literal notranslate"><span class="pre">_per_k_curve_delta</span></code> (attaques ciblées seulement) et <code class="docutils literal notranslate"><span class="pre">_representative_pairs</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>file_path</strong> (<em>str</em><em>, </em><em>default=``&quot;results.csv&quot;``</em>) – Chemin du fichier de sortie.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">pr_curve_tau_at_delta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult.pr_curve_tau_at_delta"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Calcule la précision et le comptage pour chaque seuil de score normalisé, à un seuil de distance donné.</p>
+<p>Voir <a class="reference internal" href="../generated/paname.metrics.reconstruction.html#paname.metrics.reconstruction.ReconstructionResult.pr_curves_tau_at_deltas" title="paname.metrics.reconstruction.ReconstructionResult.pr_curves_tau_at_deltas"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pr_curves_tau_at_deltas()</span></code></a>, qui calcule les courbes à plusieurs seuils de distance en un seul passage sur les distances.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>delta</strong> (<em>float</em>) – Seuil de distance : un candidat retenu reconstruit avec succès un échantillon cible lorsque leur distance est inférieure ou égale à <code class="docutils literal notranslate"><span class="pre">delta</span></code>.</p></li>
+<li><p><strong>candidates</strong> (<em>np.ndarray</em><em>, </em><em>default=None</em>) – Échantillons reconstruits à considérer (p. ex. ceux d’un <code class="docutils literal notranslate"><span class="pre">k</span></code>), parmi les retenus. Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, tous les échantillons reconstruits retenus sont considérés.</p></li>
+<li><p><strong>targets</strong> (<em>np.ndarray</em><em>, </em><em>default=None</em>) – Échantillons cibles à considérer pour le comptage (p. ex. ceux d’un <code class="docutils literal notranslate"><span class="pre">k</span></code>). Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, tous les échantillons cibles sont considérés.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>curve</strong> – Un point par score distinct <code class="docutils literal notranslate"><span class="pre">tau</span></code> (décroissant), en gardant les candidats avec un score &gt;= <code class="docutils literal notranslate"><span class="pre">tau</span></code>.</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[<em>dict</em>[<em>str</em>, <em>float</em>]]</p>
+</dd>
+<dt class="field-even">Lève<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – Si <code class="docutils literal notranslate"><span class="pre">delta</span></code> est négatif ou non fini.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">pr_curves_tau_at_deltas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">deltas</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult.pr_curves_tau_at_deltas"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Calcule la précision et le comptage pour chaque seuil de score normalisé, à plusieurs seuils de distance.</p>
+<p>Contrairement à la courbe stockée <code class="docutils literal notranslate"><span class="pre">results[&quot;pr_curve_tau&quot;]</span></code> (calculée au seuil de distance <code class="docutils literal notranslate"><span class="pre">threshold</span></code>), le comptage dépend de meilleurs scores par cible qui ne sont connus qu’au <code class="docutils literal notranslate"><span class="pre">threshold</span></code> : ils sont recalculés pour tous les <code class="docutils literal notranslate"><span class="pre">deltas</span></code> en un passage supplémentaire sur les distances (aucun si chaque delta est égal à <code class="docutils literal notranslate"><span class="pre">threshold</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>deltas</strong> (<em>sequence</em><em> of </em><em>floats</em>) – Seuils de distance : un candidat retenu reconstruit avec succès un échantillon cible lorsque leur distance est inférieure ou égale au seuil de distance.</p></li>
+<li><p><strong>candidates</strong> (<em>np.ndarray</em><em>, </em><em>default=None</em>) – Échantillons reconstruits à considérer (p. ex. ceux d’un <code class="docutils literal notranslate"><span class="pre">k</span></code>), parmi les retenus. Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, tous les échantillons reconstruits retenus sont considérés.</p></li>
+<li><p><strong>targets</strong> (<em>np.ndarray</em><em>, </em><em>default=None</em>) – Échantillons cibles à considérer pour le comptage (p. ex. ceux d’un <code class="docutils literal notranslate"><span class="pre">k</span></code>). Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, tous les échantillons cibles sont considérés.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>curves</strong> – Pour chaque seuil de distance de <code class="docutils literal notranslate"><span class="pre">deltas</span></code> (dans le même ordre), un point par score distinct <code class="docutils literal notranslate"><span class="pre">tau</span></code> (décroissant), en gardant les candidats avec un score &gt;= <code class="docutils literal notranslate"><span class="pre">tau</span></code>.</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[<em>list</em>[<em>dict</em>[<em>str</em>, <em>float</em>]]]</p>
+</dd>
+<dt class="field-even">Lève<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – Si un seuil de distance est négatif ou non fini.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">to_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path_metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'metrics.csv'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_path_results</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Écrit les métriques calculées et (optionnellement) les résultats bruts dans des fichiers séparés au format CSV.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file_path_metrics</strong> (<em>str</em><em>, </em><em>default=``&quot;metrics.csv&quot;``</em>) – Chemin du fichier de sortie pour les métriques de performance.</p></li>
+<li><p><strong>file_path_results</strong> (<em>str</em><em>, </em><em>default=None</em>) – Chemin du fichier de sortie pour les résultats bruts. Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, les résultats bruts ne sont pas exportés.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'results.json'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">write_results</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/metrics/reconstruction.html#ReconstructionResult.to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Écrit les métriques calculées et (optionnellement) les résultats bruts dans un fichier au format JSON. Les flottants non finis (p. ex. une précision <code class="docutils literal notranslate"><span class="pre">nan</span></code>) sont écrits comme <code class="docutils literal notranslate"><span class="pre">null</span></code>, afin que le fichier soit du JSON valide.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file_path</strong> (<em>str</em><em>, </em><em>default=``&quot;results.json&quot;``</em>) – Chemin du fichier de sortie.</p></li>
+<li><p><strong>write_results</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Si vrai, les résultats bruts sont inclus dans le fichier de sortie. Sinon, seules les métriques de performance sont exportées.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<section id="generating-a-reconstruction-report">
+<h3>Générer un rapport de reconstruction<a class="headerlink" href="#generating-a-reconstruction-report" title="Lien vers cette rubrique">¶</a></h3>
+<p>Passez un ou plusieurs objets <code class="docutils literal notranslate"><span class="pre">ReconstructionResult</span></code> nommés à <code class="docutils literal notranslate"><span class="pre">generate_reconstruction_report</span></code>. Le rapport inclut des métriques, des figures et des paires candidat/cible représentatives ; les rapports ciblés peuvent aussi inclure des résumés par <code class="docutils literal notranslate"><span class="pre">k</span></code>.</p>
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">generate_reconstruction_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'reconstruction_report'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">language</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'en'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generated_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_model_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text_column</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'text'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_column</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'image'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_tau_curve_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_per_k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#generate_reconstruction_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Génère un rapport de reconstruction depuis un dictionnaire de résultats nommés.</p>
+<p>Écrit <code class="docutils literal notranslate"><span class="pre">{filename}.md</span></code>, <code class="docutils literal notranslate"><span class="pre">{filename}_pr_tau.png</span></code>, <code class="docutils literal notranslate"><span class="pre">{filename}_distance_hist.png</span></code> et <code class="docutils literal notranslate"><span class="pre">{filename}_tau_split.png</span></code> dans <em>output_dir</em>. Le rapport montre les métriques et figures agrégées, puis les paires (reconstruit, cible) représentatives, puis, pour chaque technique d’extraction ciblée (sauf si <code class="docutils literal notranslate"><span class="pre">include_per_k</span></code> est faux), les métriques de ses 3 valeurs les plus vulnérables de la connaissance auxiliaire <code class="docutils literal notranslate"><span class="pre">k</span></code> (Count le plus élevé, puis Precision la plus élevée). Pour chaque technique ciblée, <code class="docutils literal notranslate"><span class="pre">{filename}_{technique}_per_k.png</span></code> montre la courbe Precision / Count faisant varier le seuil de score pour chacun de ces <code class="docutils literal notranslate"><span class="pre">k</span></code>, à côté de l’agrégée. Si les datasets reconstruit et cible d’une technique contiennent tous deux des images, une figure <code class="docutils literal notranslate"><span class="pre">{filename}_{technique}_{category}.png</span></code> montrant les paires représentatives côte à côte est aussi écrite par catégorie.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>results</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="../generated/paname.metrics.reconstruction.html#paname.metrics.reconstruction.ReconstructionResult" title="paname.metrics.reconstruction.ReconstructionResult"><em>ReconstructionResult</em></a><em>]</em>) – Correspondance du nom de la technique à son <code class="xref py py-class docutils literal notranslate"><span class="pre">ReconstructionResult</span></code>.</p></li>
+<li><p><strong>output_dir</strong> (str or Path, default <code class="docutils literal notranslate"><span class="pre">&quot;.&quot;</span></code>) – Répertoire où les fichiers du rapport sont écrits (créé si nécessaire).</p></li>
+<li><p><strong>filename</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;reconstruction_report&quot;</span></code>) – Nom de base des fichiers générés.</p></li>
+<li><p><strong>title</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Titre utilisé dans le fichier Markdown (défaut spécifique à la langue si None).</p></li>
+<li><p><strong>language</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;en&quot;</span></code>) – Langue du rapport, doit être soit « fr » soit « en »</p></li>
+<li><p><strong>generated_by</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Nom de l’entité générant le rapport (défaut spécifique à la langue si None)</p></li>
+<li><p><strong>model_wrapper</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Classe de model wrapper utilisée (défaut spécifique à la langue si None)</p></li>
+<li><p><strong>target_model_name</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Nom de la classe du modèle cible (défaut spécifique à la langue si None)</p></li>
+<li><p><strong>random_state</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Seed aléatoire utilisé sur toute l’expérience, pour la reproductibilité</p></li>
+<li><p><strong>text_column</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;text&quot;</span></code>) – Colonne des datasets contenant des textes, montrée (tronquée à 80 caractères) dans les tableaux de paires représentatives.</p></li>
+<li><p><strong>image_column</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;image&quot;</span></code>) – Colonne des datasets contenant des images, montrée dans les figures de paires représentatives. Les images prises en charge sont des images PIL (p. ex. une colonne <code class="docutils literal notranslate"><span class="pre">datasets.Image</span></code>), des tableaux numpy, des listes imbriquées et des tenseurs torch, en disposition HWC, CHW ou HW (niveaux de gris), avec des flottants dans [0, 1] ou [0, 255], ou des entiers dans [0, 255].</p></li>
+<li><p><strong>max_tau_curve_points</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default 20</em>) – Nombre maximum de points tracés par attaque sur la courbe faisant varier le seuil de score : s’il y a plus de scores distincts, des points espacés uniformément sont tracés (en incluant toujours les deux extrémités). Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, tous les points sont tracés. Doit être au moins 2. Les résultats eux-mêmes gardent toujours chaque point.</p></li>
+<li><p><strong>include_per_k</strong> (<em>bool</em><em>, </em><em>default True</em>) – Si l’on inclut, pour les attaques ciblées, la section avec les métriques et courbes des valeurs les plus vulnérables de la connaissance auxiliaire <code class="docutils literal notranslate"><span class="pre">k</span></code>. Si faux, seules les métriques et courbes agrégées sont rapportées. Dans les deux cas, les résultats eux-mêmes contiennent la décomposition pour chaque <code class="docutils literal notranslate"><span class="pre">k</span></code>.</p></li>
+<li><p><strong>delta_values</strong> (<em>array-like</em><em> of </em><em>floats</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Seuils de distance δ auxquels la première figure (Precision / Count faisant varier le seuil de score τ) est tracée : un graphique par attaque, avec une courbe par valeur de δ. Si fixé à <code class="docutils literal notranslate"><span class="pre">None</span></code>, le graphique de chaque attaque montre la seule courbe à son propre seuil de distance. Les autres figures et les tableaux utilisent toujours le seuil de distance de chaque attaque.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Chemin du fichier <code class="docutils literal notranslate"><span class="pre">.md</span></code> généré.</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+<dt class="field-even">Lève<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – Si <code class="docutils literal notranslate"><span class="pre">language</span></code> n’est pas l’une des langues prises en charge, si <code class="docutils literal notranslate"><span class="pre">max_tau_curve_points</span></code> est inférieur à 2, ou     si <code class="docutils literal notranslate"><span class="pre">delta_values</span></code> est vide ou contient une valeur négative ou non finie.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Les paires représentatives sont montrées selon les colonnes présentes dans les deux datasets d’une technique : textes dans les tableaux si <code class="docutils literal notranslate"><span class="pre">text_column</span></code> est présente, figures côte à côte si <code class="docutils literal notranslate"><span class="pre">image_column</span></code> est présente, et seulement des index, distances et scores sinon.</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="displaying-a-report-in-a-notebook">
+<h2>Afficher un rapport dans un notebook<a class="headerlink" href="#displaying-a-report-in-a-notebook" title="Lien vers cette rubrique">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">paname.reporting.report.</span></span><span class="sig-name descname"><span class="pre">display_report_in_notebook</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">md_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/reporting/report.html#display_report_in_notebook"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Affiche un rapport Markdown dans un notebook, en intégrant ses figures en ligne.</p>
+<p>Lit le fichier Markdown et rend son contenu bloc par bloc. Les références d’images relatives sont résolues par rapport au répertoire parent du fichier Markdown et affichées comme images intégrées, car le notebook ne peut pas résoudre les chemins d’images relatives du rapport généré.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>md_path</strong> (<em>Path</em>) – Chemin du rapport Markdown à afficher.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="discoverable-extraction">
+<h2>Extraction découvrable<a class="headerlink" href="#discoverable-extraction" title="Lien vers cette rubrique">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">DiscoverableExtraction</span></code> renvoie un <code class="docutils literal notranslate"><span class="pre">DiscoverableExtractionResult</span></code> avec le taux d’extraction et les exemples évalués. Son cas d’usage Wikipedia produit un graphique plutôt que les rapports Markdown décrits ci-dessus.</p>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.experimental.extraction_techniques.discoverable_extraction.evaluation.</span></span><span class="sig-name descname"><span class="pre">DiscoverableExtractionResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">extraction_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">examples</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_attempts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_extraction_probability</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampling_parameters</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/experimental/extraction_techniques/discoverable_extraction/evaluation.html#DiscoverableExtractionResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Résultats agrégés et par exemple d’une évaluation <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../examples/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Step-by-step examples</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="signal_extractor.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Extracteurs de signaux</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025-2026, ANSSI, CNIL, Inria, Pôle d&#39;Expertise de la Régulation Numérique (PEReN)
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Génération de rapports</a><ul>
+<li><a class="reference internal" href="#membership-inference-results">Résultats d’inférence d’appartenance</a><ul>
+<li><a class="reference internal" href="#generating-a-membership-inference-report">Générer un rapport d’inférence d’appartenance</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#reconstruction-results">Résultats de reconstruction</a><ul>
+<li><a class="reference internal" href="#generating-a-reconstruction-report">Générer un rapport de reconstruction</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#displaying-a-report-in-a-notebook">Afficher un rapport dans un notebook</a></li>
+<li><a class="reference internal" href="#discoverable-extraction">Extraction découvrable</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div>
+<script>
+  document.body.dataset.theme = localStorage.getItem("theme") || "light";
+</script>
+<script src="../_static/documentation_options.js?v=16b3210e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="../_static/guidance.js?v=1ffff9c5"></script>
+    <script src="../_static/translations.js?v=e6b791cb"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    </body>
+</html>

@@ -1,0 +1,17 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.signal\_extraction.utils.signal\_transformations
+=======================================================
+
+.. automodule:: paname.signal_extraction.utils.signal_transformations
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      causal_logprobs_to_loss
+   

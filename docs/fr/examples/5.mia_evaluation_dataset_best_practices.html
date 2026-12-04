@@ -1,0 +1,1734 @@
+
+<!doctype html>
+<html class="no-js" lang="fr" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Recherche" href="../search.html"><link rel="next" title="Label-only membership inference with HopSkipJump" href="6.mia_w_label_only_hopskip.html"><link rel="prev" title="Building a Custom Wrapper" href="4.mia_w_custom_wrapper.html">
+        <link rel="prefetch" href="../_static/paname-logo-light.svg" as="image">
+        <link rel="prefetch" href="../_static/paname-logo-dark.svg" as="image">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>Best practices for building an MIA evaluation dataset - Documentation PANAME 0.1.0rc0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/paname.css?v=dd249c16" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #7F47DD;
+  --color-brand-secondary: #667E06;
+  --color-brand-content: #7F47DD;
+  --color-link: #512F8D;
+  --color-link--hover: #667E06;
+  --color-link--visited: #512F8D;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #7F47DD;
+  --color-sidebar-caption-text: #667E06;
+  --color-toc-title-text: #667E06;
+  --color-toc-item-text--hover: #667E06;
+  --color-toc-item: #512F8D;
+  --color-api-name: #7F47DD;
+  --color-sidebar-link-item: #512F8D;
+  --color-topic-title: #7F47DD;
+  --color-topic-title-background: color-mix(in srgb, #7F47DD 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #7F47DD 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #CBB0FF;
+  --color-brand-secondary: #BEDB67;
+  --color-brand-content: #CBB0FF;
+  --color-link: #CBB0FF;
+  --color-link--hover: #BEDB67;
+  --color-link--visited: #CBB0FF;
+  --color-announcement-background: #FBAE17;
+  --color-announcement-text: #1A1A1A;
+  --color-sidebar-brand-text: #CBB0FF;
+  --color-sidebar-caption-text: #BEDB67;
+  --color-toc-title-text: #BEDB67;
+  --color-toc-item-text--hover: #BEDB67;
+  --color-toc-item: #CBB0FF;
+  --color-api-name: #CBB0FF;
+  --color-sidebar-link-item: #CBB0FF;
+  --color-topic-title: #CBB0FF;
+  --color-topic-title-background: color-mix(in srgb, #CBB0FF 15%, transparent);
+  --color-inline-code-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-table-header-background: color-mix(in srgb, #CBB0FF 10%, transparent);
+  --color-highlighted-background: color-mix(in srgb, #FBAE17 25%, transparent);
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+
+
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Documentation PANAME 0.1.0rc0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="github-link-container">
+  
+  <a class="muted-link lang-switch" href="../../examples/5.mia_evaluation_dataset_best_practices.html" title="English version" aria-label="English version">EN</a>
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/paname-logo-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/paname-logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Recherche" name="q" aria-label="Recherche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Premiers pas</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Démarrage rapide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../find_your_start.html">Trouver votre point de départ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory.html">Théorie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributors.html">Contributeurs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contact.html">Contact et assistance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts fondamentaux</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../objects/data.html">Dataset &amp; Dataloader</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/model_wrapper.html">Model wrappers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/extraction_techniques.html">Techniques d’extraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/signal_extractor.html">Extracteurs de signaux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../objects/reporting.html">Génération de rapports</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Exemples</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Step-by-step examples</a><input aria-label="Toggle navigation of Step-by-step examples" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1.mia_getting_started.html">Getting started with MIAs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2.mia_CLM_w_precomputed_workflow.html">Running LLM MIAs on an overfitted GPT-2 model with a reference signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2bis.mia_w_various_CLM_wrappers.html">LLM MIAs – Same extraction technique, Different Back‑ends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3.mia_torchclassifier_w_shadow_models.html">Minimal shadow model MIA on torch classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4.mia_w_custom_wrapper.html">Building a Custom Wrapper</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Best practices for building an MIA evaluation dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6.mia_w_label_only_hopskip.html">Label-only membership inference with HopSkipJump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7.reconstruction_diffusion_carlini2023.html">Extracting training data from a diffusion model (Carlini et al. 2023)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="8.discoverable_extraction.html">Discoverable extraction curves for a local Hugging Face model</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Sujets avancés</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../logging.html">Journalisation et diagnostics de panne</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reproducibility.html">Reproductibilité</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adding_attack.html">Ajouter une nouvelle technique d’extraction</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Référence de l'API</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../generated/paname.html">paname</a><input aria-label="Toggle navigation of paname" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.cli.html">paname.cli</a><input aria-label="Toggle navigation of paname.cli" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.cli.mia.html">paname.cli.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.cli.reconstruction.html">paname.cli.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.config.html">paname.config</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.experimental.html">paname.experimental</a><input aria-label="Toggle navigation of paname.experimental" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.experimental.cli.html">paname.experimental.cli</a><input aria-label="Toggle navigation of paname.experimental.cli" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.experimental.cli.discoverable_extraction.html">paname.experimental.cli.discoverable_extraction</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.html">paname.experimental.extraction_techniques</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.html">paname.experimental.extraction_techniques.discoverable_extraction</a><input aria-label="Toggle navigation of paname.experimental.extraction_techniques.discoverable_extraction" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.evaluation.html">paname.experimental.extraction_techniques.discoverable_extraction.evaluation</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.experimental.extraction_techniques.discoverable_extraction.metrics.html">paname.experimental.extraction_techniques.discoverable_extraction.metrics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.html">paname.extraction_techniques</a><input aria-label="Toggle navigation of paname.extraction_techniques" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.extraction_techniques.configurable.html">paname.extraction_techniques.configurable</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.html">paname.extraction_techniques.mia</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.attack_model.html">paname.extraction_techniques.mia.attack_model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.base.html">paname.extraction_techniques.mia.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.gradient.html">paname.extraction_techniques.mia.gradient</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.hop_skip_jump.html">paname.extraction_techniques.mia.hop_skip_jump</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.likelihood_ratio.html">paname.extraction_techniques.mia.likelihood_ratio</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.lira.html">paname.extraction_techniques.mia.lira</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.loss.html">paname.extraction_techniques.mia.loss</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.min_k_prob.html">paname.extraction_techniques.mia.min_k_prob</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.neighborhood.html">paname.extraction_techniques.mia.neighborhood</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.noise_label_only.html">paname.extraction_techniques.mia.noise_label_only</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.perplexity.html">paname.extraction_techniques.mia.perplexity</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.reference_based.html">paname.extraction_techniques.mia.reference_based</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.rmia.html">paname.extraction_techniques.mia.rmia</a></li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.html">paname.extraction_techniques.mia.shadow_model_pool</a><input aria-label="Toggle navigation of paname.extraction_techniques.mia.shadow_model_pool" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.base.html">paname.extraction_techniques.mia.shadow_model_pool.base</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.local_model.html">paname.extraction_techniques.mia.shadow_model_pool.local_model</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.mia.zlib.html">paname.extraction_techniques.mia.zlib</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.html">paname.extraction_techniques.reconstruction</a><input aria-label="Toggle navigation of paname.extraction_techniques.reconstruction" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.base.html">paname.extraction_techniques.reconstruction.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.diffusion_clique.html">paname.extraction_techniques.reconstruction.diffusion_clique</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.informed_adversary.html">paname.extraction_techniques.reconstruction.informed_adversary</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.llm_from_sampling.html">paname.extraction_techniques.reconstruction.llm_from_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.extraction_techniques.reconstruction.utils.html">paname.extraction_techniques.reconstruction.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.io.html">paname.io</a><input aria-label="Toggle navigation of paname.io" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.dataset.html">paname.io.dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.huggingface.html">paname.io.huggingface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.sklearn.html">paname.io.sklearn</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.io.torch.html">paname.io.torch</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.metrics.html">paname.metrics</a><input aria-label="Toggle navigation of paname.metrics" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.base.html">paname.metrics.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.metrics.html">paname.metrics.metrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.mia.html">paname.metrics.mia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.metrics.reconstruction.html">paname.metrics.reconstruction</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.mia_runner.html">paname.mia_runner</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.perturbators.html">paname.perturbators</a><input aria-label="Toggle navigation of paname.perturbators" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.base.html">paname.perturbators.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.gaussian.html">paname.perturbators.gaussian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.hsja.html">paname.perturbators.hsja</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.perturbators.text_neighbors.html">paname.perturbators.text_neighbors</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.reporting.html">paname.reporting</a><input aria-label="Toggle navigation of paname.reporting" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.reporting.lang.html">paname.reporting.lang</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.reporting.report.html">paname.reporting.report</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.html">paname.signal_extraction</a><input aria-label="Toggle navigation of paname.signal_extraction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.signal_extraction.extractors.html">paname.signal_extraction.extractors</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.html">paname.signal_extraction.model_wrappers</a><input aria-label="Toggle navigation of paname.signal_extraction.model_wrappers" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.base.html">paname.signal_extraction.model_wrappers.base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.gguf_lm.html">paname.signal_extraction.model_wrappers.gguf_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_base.html">paname.signal_extraction.model_wrappers.huggingface_base</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_diffusers.html">paname.signal_extraction.model_wrappers.huggingface_diffusers</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_lm.html">paname.signal_extraction.model_wrappers.huggingface_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_text_utils.html">paname.signal_extraction.model_wrappers.huggingface_text_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.huggingface_token_classification.html">paname.signal_extraction.model_wrappers.huggingface_token_classification</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.online_api_lm.html">paname.signal_extraction.model_wrappers.online_api_lm</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.onnx.html">paname.signal_extraction.model_wrappers.onnx</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.sklearn.html">paname.signal_extraction.model_wrappers.sklearn</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.text_generation_utils.html">paname.signal_extraction.model_wrappers.text_generation_utils</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.text_sampling.html">paname.signal_extraction.model_wrappers.text_sampling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.torch_classifier.html">paname.signal_extraction.model_wrappers.torch_classifier</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.model_wrappers.vllm_offline_lm.html">paname.signal_extraction.model_wrappers.vllm_offline_lm</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../generated/paname.signal_extraction.utils.html">paname.signal_extraction.utils</a><input aria-label="Toggle navigation of paname.signal_extraction.utils" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.utils.process_logprobs.html">paname.signal_extraction.utils.process_logprobs</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generated/paname.signal_extraction.utils.signal_transformations.html">paname.signal_extraction.utils.signal_transformations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.typing.html">paname.typing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/paname.use_case.html">paname.use_case</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../generated/paname.utils.html">paname.utils</a><input aria-label="Toggle navigation of paname.utils" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.device.html">paname.utils.device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.gradient_estimation.html">paname.utils.gradient_estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.lp.html">paname.utils.lp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.resampling.html">paname.utils.resampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../generated/paname.utils.seeding.html">paname.utils.seeding</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Autres informations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contact.html">Contact et assistance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../legal_notice.html">Mentions légales</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container"><div class="github-link-container">
+  
+  <a class="muted-link lang-switch" href="../../examples/5.mia_evaluation_dataset_best_practices.html" title="English version" aria-label="English version">EN</a>
+  <a class="muted-link github-link" href="https://github.com/paname-lib/paname" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </a>
+</div>
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/paname-lib/paname/blob/main/examples/cookbook/5.mia_evaluation_dataset_best_practices.ipynb" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="Best-practices-for-building-an-MIA-evaluation-dataset">
+<h1>Best practices for building an MIA evaluation dataset<a class="headerlink" href="#Best-practices-for-building-an-MIA-evaluation-dataset" title="Lien vers cette rubrique">¶</a></h1>
+<section id="Context">
+<h2>Context<a class="headerlink" href="#Context" title="Lien vers cette rubrique">¶</a></h2>
+<p>Evaluating a membership inference attack (MIA) requires an <strong>evaluation dataset</strong>: a set of <em>members</em> (samples used to train the target model) and <em>non-members</em> (samples that were not). The MIA assigns a score to every sample, and its performance (AUC, <a class="reference external" href="mailto:TPR&#37;&#52;&#48;low">TPR<span>&#64;</span>low</a> FPR, …) measures how well these scores separate members from non-members.</p>
+<p>This performance is only meaningful if the <em>only</em> systematic difference between members and non-members is membership itself. How the evaluation dataset is built is therefore as important as the extraction technique. This notebook illustrates common pitfalls and the corresponding good practices.</p>
+<section id="MIA-evaluation-regimes">
+<h3>MIA evaluation regimes<a class="headerlink" href="#MIA-evaluation-regimes" title="Lien vers cette rubrique">¶</a></h3>
+<p>MIA evaluation typically follows one of three regimes [Even et al., 2026]:</p>
+<ul class="simple">
+<li><p><strong>multi-run</strong>: the attack is evaluated on several target models, each trained with or without given samples [Zarifzadeh et al., 2024]. This is the most statistically robust setting, at the cost of training many models.</p></li>
+<li><p><strong>one-run</strong>: the attack is evaluated on a single target model, trained for the evaluation with a known training set.</p></li>
+<li><p><strong>zero-run</strong>: the attack is evaluated post-hoc on an already trained model, without training a new model for the evaluation, using a fixed pair of member / non-member sets.</p></li>
+</ul>
+<p>When the auditor controls training (multi-run, one-run), members and non-members can (and should) be <strong>randomly drawn from the same pool of data before training</strong> (i.e. independently and identically distributed, or <em>i.i.d.</em>). This guarantees that they differ only by their membership, hence an unbiased evaluation.</p>
+<p>A model provider auditing its own model is in the same situation, provided that the audit is planned before training: to perform an unbiased MIA evaluation, the provider should <strong>set aside, before training, a held-out set of non-members randomly drawn from the training data pool</strong>, which is never used for training (nor for model selection). This amounts to the one-run setting and costs nothing, but cannot be done once the model is trained.</p>
+<p>Otherwise, typically when a third party audits an already trained model (zero-run), non-members have to be collected <em>after the fact</em> (post-hoc). This is where most pitfalls arise.</p>
+</section>
+<section id="Main-take-aways-of-this-notebook">
+<h3>Main take-aways of this notebook<a class="headerlink" href="#Main-take-aways-of-this-notebook" title="Lien vers cette rubrique">¶</a></h3>
+<ul class="simple">
+<li><p>When they intend to perform an MIA audit, it is recommended that model providers <strong>randomly draw members and non-members from the same pool before training</strong> to avoid bias. This is the only construction that guarantees an unbiased evaluation.</p></li>
+<li><p><strong>Non-members collected post-hoc (e.g. published after a cutoff date) are often biased</strong>: MIAs may then detect this bias rather than membership. Keep the shift as small as possible, and check the evaluation dataset with blind classifiers of several model classes, which never query the model. A blind classifier clearly better than random undermines the evaluation: report its AUC next to the MIA results and interpret them with care. A random-level one does not prove the absence of bias (section
+1).</p></li>
+<li><p><strong>Non-members very similar to members raise the question of what counts as membership</strong> (strict membership or privacy leakage). Choose consistently with the goal of the audit and document it. Filtering non-members by similarity (e.g. n-gram overlap) is not neutral and can itself introduce a bias. For audits on personal data, the same personal data or individual should ideally not appear among both members and non-members (section 2).</p></li>
+<li><p><strong>Use metrics that do not depend on the proportion of members</strong>, namely the AUC and the TPR at low FPR. Make sure there are enough members and non-members for a reliable estimation (in particular at least 10 / FPR non-members), and report confidence intervals (section 3).</p></li>
+<li><p><strong>Document how the evaluation dataset was built.</strong></p></li>
+</ul>
+</section>
+<section id="Outline">
+<h3>Outline<a class="headerlink" href="#Outline" title="Lien vers cette rubrique">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Distribution shift between members and non-members (bias)</p></li>
+<li><p>Similarity between individual members and non-members: what counts as membership?</p></li>
+<li><p>Choice of metrics and size of the evaluation dataset</p></li>
+<li><p>Checklist</p></li>
+</ol>
+<p>Sections 1 and 2 illustrate these pitfalls on real data: the <a class="reference external" href="https://huggingface.co/datasets/iamgroot42/mimir">MIMIR</a> benchmark [Duan et al., 2024], built from The Pile, and <a class="reference external" href="https://huggingface.co/EleutherAI/pythia-160m">Pythia-160m</a>, a small open-source LLM trained on The Pile. Section 3 relies on synthetic scores.</p>
+</section>
+</section>
+<section id="0.-Prerequisites-and-imports">
+<h2>0. Prerequisites and imports<a class="headerlink" href="#0.-Prerequisites-and-imports" title="Lien vers cette rubrique">¶</a></h2>
+<p>This notebook uses the <a class="reference external" href="https://huggingface.co/datasets/iamgroot42/mimir">MIMIR</a> benchmark [Duan et al., 2024], which is a <strong>gated</strong> dataset on Hugging Face. Before running it:</p>
+<ol class="arabic simple">
+<li><p>accept the access conditions on the <a class="reference external" href="https://huggingface.co/datasets/iamgroot42/mimir">dataset page</a>;</p></li>
+<li><p>log in with a token that has read access (<code class="docutils literal notranslate"><span class="pre">hf</span> <span class="pre">auth</span> <span class="pre">login</span></code>).</p></li>
+</ol>
+<p>MIMIR is distributed under the MIT license and Pythia under the Apache-2.0 license. The texts of MIMIR (excerpts of The Pile) remain subject to the rights of their authors: this notebook downloads them at run time and does not redistribute them.</p>
+<p>The target model, <a class="reference external" href="https://huggingface.co/EleutherAI/pythia-160m">Pythia-160m</a>, is small enough to run on CPU: the whole notebook takes about 20 minutes on a laptop CPU.</p>
+<p>The dataset and model revisions are pinned and all random generators are seeded, so that re-running the notebook (or any of its cells) gives the same results. Only the last decimals of the scores may differ across hardware (CPU vs GPU) or library versions.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">huggingface_hub</span><span class="w"> </span><span class="kn">import</span> <span class="n">hf_hub_download</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TfidfVectorizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">roc_curve</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">StratifiedKFold</span><span class="p">,</span> <span class="n">cross_val_predict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForCausalLM</span><span class="p">,</span> <span class="n">AutoTokenizer</span><span class="p">,</span> <span class="n">set_seed</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.extraction_techniques.mia.min_k_prob</span><span class="w"> </span><span class="kn">import</span> <span class="n">MinKProbMIA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.extraction_techniques.mia.perplexity</span><span class="w"> </span><span class="kn">import</span> <span class="n">PerplexityMIA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.extraction_techniques.mia.zlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZlibMIA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.io.dataset</span><span class="w"> </span><span class="kn">import</span> <span class="n">PanameDataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.io.huggingface</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_dataloader_builder_huggingface</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.metrics.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">roc_auc</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.metrics.mia</span><span class="w"> </span><span class="kn">import</span> <span class="n">MIAResult</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.extractors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActualCausalLogProbsExtractor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.model_wrappers.huggingface_lm</span><span class="w"> </span><span class="kn">import</span> <span class="n">HuggingfaceCausalLMWrapper</span>
+
+
+<span class="n">RANDOM_SEED</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="n">set_seed</span><span class="p">(</span><span class="n">RANDOM_SEED</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="1.-Distribution-shift-between-members-and-non-members">
+<h2>1. Distribution shift between members and non-members<a class="headerlink" href="#1.-Distribution-shift-between-members-and-non-members" title="Lien vers cette rubrique">¶</a></h2>
+<section id="1.1-The-problem">
+<h3>1.1 The problem<a class="headerlink" href="#1.1-The-problem" title="Lien vers cette rubrique">¶</a></h3>
+<p>When non-members are collected post-hoc, nothing guarantees that they follow the same distribution as the members. Any systematic difference between the two sets, other than membership itself, is a <strong>bias</strong>: an MIA can then separate members from non-members by detecting this difference rather than membership. Such an evaluation does not measure the actual privacy leakage: depending on the bias, it can over- or under-estimate the attack, although in practice (e.g. with a temporal shift) it
+usually inflates it [Duan et al., 2024; Meeus et al., 2025; Eichler et al., 2024].</p>
+<p>Many construction choices can introduce such a bias, for instance:</p>
+<ul class="simple">
+<li><p><strong>time</strong>: non-members collected after the training cutoff of the model, so that they cannot have been seen during training. Data collected at different times differ in many ways: for text, topics (e.g. <em>COVID-19</em>, <em>ChatGPT</em>), vocabulary, dates and references, formatting conventions…;</p></li>
+<li><p><strong>source</strong>: non-members taken from another dataset, website or platform than the members, or acquired differently (e.g. images taken with another device, or exhibiting different levels of noise);</p></li>
+<li><p><strong>pre-processing</strong>: members went through the cleaning, deduplication or formatting pipeline of the training data (e.g. text normalization, image resizing or compression), while non-members did not;</p></li>
+<li><p><strong>synthetic data</strong>: non-members generated or rephrased by a model, whose characteristics differ from those of real data (e.g. the style of generated text).</p></li>
+</ul>
+<p>This section uses the temporal shift, the most common and most studied of these biases, as an example. The method used to exhibit it (section 1.4) applies to the others as well.</p>
+</section>
+<section id="1.2-Data:-near-i.i.d.-split-vs-temporal-split">
+<h3>1.2 Data: near-i.i.d. split vs temporal split<a class="headerlink" href="#1.2-Data:-near-i.i.d.-split-vs-temporal-split" title="Lien vers cette rubrique">¶</a></h3>
+<p>MIMIR provides, for several domains of <a class="reference external" href="https://pile.eleuther.ai/">The Pile</a> (the training set of the Pythia models), member and non-member samples built in different ways. We use the arXiv domain:</p>
+<ul class="simple">
+<li><p><strong>members</strong>: arXiv papers from the training split of The Pile;</p></li>
+<li><p><strong>near-i.i.d. non-members</strong> (<code class="docutils literal notranslate"><span class="pre">arxiv_ngram_13_0.8</span></code>): arXiv papers from the test split of The Pile. The train/test split of The Pile was random, so members and non-members follow the same distribution, up to one filtering step: as the subset name indicates, MIMIR removed the non-members that share more than 80% of their 13-grams with the training data [Duan et al., 2024]. This mild deduplication departs from a strictly i.i.d. split, since it enforces some dissimilarity between members and
+non-members (see section 2);</p></li>
+<li><p><strong>temporal non-members</strong> (<code class="docutils literal notranslate"><span class="pre">temporal_arxiv_&lt;YYYY_MM&gt;</span></code>): arXiv papers from the given month, i.e. published after the collection of The Pile (2020). The later the month, the larger the distribution shift.</p></li>
+</ul>
+<p>The members are the same in all subsets: only the non-members change. For each subset, we take the first <code class="docutils literal notranslate"><span class="pre">N_SAMPLES</span></code> samples of the member and non-member files.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">MIMIR_REPO</span> <span class="o">=</span> <span class="s2">"iamgroot42/mimir"</span>
+<span class="n">MIMIR_REVISION</span> <span class="o">=</span> <span class="s2">"02500d3b7cece0cb7628e939ba9fc93fdb6362ae"</span>  <span class="c1"># pinned for reproducibility</span>
+<span class="n">MIMIR_CACHE_DIR</span> <span class="o">=</span> <span class="s2">"cache_100_200_1000_512"</span>
+<span class="n">N_SAMPLES</span> <span class="o">=</span> <span class="mi">200</span>  <span class="c1"># per class and per subset (MIMIR provides up to 1000)</span>
+
+<span class="n">IID_SUBSET</span> <span class="o">=</span> <span class="s2">"arxiv_ngram_13_0.8"</span>
+<span class="c1"># MIMIR also provides 2021_01, 2022_01, 2022_06 and 2023_01 (more points, but longer to run)</span>
+<span class="n">TEMPORAL_SUBSETS</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"temporal_arxiv_</span><span class="si">{</span><span class="n">date</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">date</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"2020_08"</span><span class="p">,</span> <span class="s2">"2021_06"</span><span class="p">,</span> <span class="s2">"2023_06"</span><span class="p">]]</span>
+<span class="n">SUBSETS</span> <span class="o">=</span> <span class="p">[</span><span class="n">IID_SUBSET</span><span class="p">,</span> <span class="o">*</span><span class="n">TEMPORAL_SUBSETS</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_mimir_texts</span><span class="p">(</span><span class="n">split</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">subset</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Load the first `n_samples` texts of a MIMIR subset (split "train" = members, "test" = non-members)."""</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">hf_hub_download</span><span class="p">(</span>
+        <span class="n">MIMIR_REPO</span><span class="p">,</span>
+        <span class="n">repo_type</span><span class="o">=</span><span class="s2">"dataset"</span><span class="p">,</span>
+        <span class="n">filename</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">MIMIR_CACHE_DIR</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">split</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">subset</span><span class="si">}</span><span class="s2">.jsonl"</span><span class="p">,</span>
+        <span class="n">revision</span><span class="o">=</span><span class="n">MIMIR_REVISION</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">file</span><span class="p">][:</span><span class="n">n_samples</span><span class="p">]</span>
+
+
+<span class="n">members</span> <span class="o">=</span> <span class="n">load_mimir_texts</span><span class="p">(</span><span class="s2">"train"</span><span class="p">,</span> <span class="n">IID_SUBSET</span><span class="p">,</span> <span class="n">N_SAMPLES</span><span class="p">)</span>
+<span class="n">nonmembers</span> <span class="o">=</span> <span class="p">{</span><span class="n">subset</span><span class="p">:</span> <span class="n">load_mimir_texts</span><span class="p">(</span><span class="s2">"test"</span><span class="p">,</span> <span class="n">subset</span><span class="p">,</span> <span class="n">N_SAMPLES</span><span class="p">)</span> <span class="k">for</span> <span class="n">subset</span> <span class="ow">in</span> <span class="n">SUBSETS</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>A quick look at one member and one non-member of each kind (the output of this cell is not stored in the repository, as the texts are subject to the rights of their authors):</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">text</span> <span class="ow">in</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"member"</span><span class="p">,</span> <span class="n">members</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">"near-i.i.d. non-member"</span><span class="p">,</span> <span class="n">nonmembers</span><span class="p">[</span><span class="n">IID_SUBSET</span><span class="p">][</span><span class="mi">1</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">"temporal non-member (2023_06)"</span><span class="p">,</span> <span class="n">nonmembers</span><span class="p">[</span><span class="s2">"temporal_arxiv_2023_06"</span><span class="p">][</span><span class="mi">10</span><span class="p">]),</span>
+<span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"--- </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> ---</span><span class="se">\n</span><span class="si">{</span><span class="n">text</span><span class="p">[:</span><span class="mi">300</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="1.3-Running-MIAs-on-both-kinds-of-evaluation-datasets">
+<h3>1.3 Running MIAs on both kinds of evaluation datasets<a class="headerlink" href="#1.3-Running-MIAs-on-both-kinds-of-evaluation-datasets" title="Lien vers cette rubrique">¶</a></h3>
+<p>The target model is <a class="reference external" href="https://huggingface.co/EleutherAI/pythia-160m">Pythia-160m</a>, trained on The Pile. We run three reference-free MIAs (<code class="docutils literal notranslate"><span class="pre">PerplexityMIA</span></code>, <code class="docutils literal notranslate"><span class="pre">MinKProbMIA</span></code>, <code class="docutils literal notranslate"><span class="pre">ZlibMIA</span></code>; see notebook 1 for details).</p>
+<p>All three extraction techniques rely on the same signal: the log-probability of each token given the previous ones. Rather than calling <code class="docutils literal notranslate"><span class="pre">compute_mia_score</span></code> on each technique (which would query the model three times), we extract this signal once with <code class="docutils literal notranslate"><span class="pre">ActualCausalLogProbsExtractor</span></code>, and derive the three scores with <code class="docutils literal notranslate"><span class="pre">compute_mia_score_from_signals</span></code>.</p>
+<p>Moreover, since the members are shared by all subsets, every distinct text only needs to be processed once: we gather all texts in a single <code class="docutils literal notranslate"><span class="pre">PanameDataset</span></code>, compute the scores, and then evaluate each subset on its own slice of the scores. This takes about ten minutes on a laptop CPU.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">MODEL_NAME</span> <span class="o">=</span> <span class="s2">"EleutherAI/pythia-160m"</span>
+<span class="n">MODEL_REVISION</span> <span class="o">=</span> <span class="s2">"50f5173d932e8e61f858120bcb800b97af589f46"</span>  <span class="c1"># pinned for reproducibility</span>
+
+<span class="c1"># The checkpoint is stored in float16, which is very slow on CPU: we convert it to float32</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">MODEL_NAME</span><span class="p">,</span> <span class="n">revision</span><span class="o">=</span><span class="n">MODEL_REVISION</span><span class="p">,</span> <span class="n">device_map</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">MODEL_NAME</span><span class="p">,</span> <span class="n">revision</span><span class="o">=</span><span class="n">MODEL_REVISION</span><span class="p">)</span>
+<span class="n">tokenizer</span><span class="o">.</span><span class="n">pad_token</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">eos_token</span>
+<span class="n">model</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">pad_token_id</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">eos_token_id</span>
+
+<span class="n">wrapper</span> <span class="o">=</span> <span class="n">HuggingfaceCausalLMWrapper</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tokenizer</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dataloader_builder</span> <span class="o">=</span> <span class="n">make_dataloader_builder_huggingface</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">extractor</span> <span class="o">=</span> <span class="n">ActualCausalLogProbsExtractor</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_mia_scores</span><span class="p">(</span><span class="n">texts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">membership</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">bool</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Scores of the three MIAs, computed from a single extraction of the causal log-probabilities."""</span>
+    <span class="n">dataset</span> <span class="o">=</span> <span class="n">PanameDataset</span><span class="p">(</span><span class="n">Dataset</span><span class="o">.</span><span class="n">from_dict</span><span class="p">({</span><span class="s2">"text"</span><span class="p">:</span> <span class="n">texts</span><span class="p">,</span> <span class="s2">"membership"</span><span class="p">:</span> <span class="n">membership</span><span class="p">}))</span>
+    <span class="n">causal_logprobs</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">logprobs</span> <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">dataloader_builder</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span> <span class="k">for</span> <span class="n">logprobs</span> <span class="ow">in</span> <span class="n">extractor</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="n">batch</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="n">zlib_entropy</span> <span class="o">=</span> <span class="n">ZlibMIA</span><span class="o">.</span><span class="n">compute_zlib_entropy</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"Perplexity"</span><span class="p">:</span> <span class="n">PerplexityMIA</span><span class="o">.</span><span class="n">compute_mia_score_from_signals</span><span class="p">(</span><span class="n">target_model_causal_logprobs</span><span class="o">=</span><span class="n">causal_logprobs</span><span class="p">),</span>
+        <span class="s2">"MinKProb"</span><span class="p">:</span> <span class="n">MinKProbMIA</span><span class="o">.</span><span class="n">compute_mia_score_from_signals</span><span class="p">(</span><span class="n">target_model_causal_logprobs</span><span class="o">=</span><span class="n">causal_logprobs</span><span class="p">),</span>
+        <span class="s2">"Zlib"</span><span class="p">:</span> <span class="n">ZlibMIA</span><span class="o">.</span><span class="n">compute_mia_score_from_signals</span><span class="p">(</span>
+            <span class="n">target_model_causal_logprobs</span><span class="o">=</span><span class="n">causal_logprobs</span><span class="p">,</span> <span class="n">zlib_entropy</span><span class="o">=</span><span class="n">zlib_entropy</span>
+        <span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="n">all_texts</span> <span class="o">=</span> <span class="n">members</span> <span class="o">+</span> <span class="p">[</span><span class="n">text</span> <span class="k">for</span> <span class="n">subset</span> <span class="ow">in</span> <span class="n">SUBSETS</span> <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">nonmembers</span><span class="p">[</span><span class="n">subset</span><span class="p">]]</span>
+<span class="n">all_membership</span> <span class="o">=</span> <span class="p">[</span><span class="kc">True</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">members</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">all_texts</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">members</span><span class="p">))</span>
+<span class="n">all_scores</span> <span class="o">=</span> <span class="n">compute_mia_scores</span><span class="p">(</span><span class="n">all_texts</span><span class="p">,</span> <span class="n">all_membership</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 1000/1000 [10:37&lt;00:00,  1.57it/s]
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">subset_scores</span><span class="p">(</span><span class="n">scores</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">subset</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the scores of the members followed by those of the non-members of `subset`."""</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">members</span><span class="p">)</span> <span class="o">+</span> <span class="n">SUBSETS</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">subset</span><span class="p">)</span> <span class="o">*</span> <span class="n">N_SAMPLES</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">scores</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">members</span><span class="p">)],</span> <span class="n">scores</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="n">N_SAMPLES</span><span class="p">]])</span>
+
+
+<span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="kc">True</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">members</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="n">N_SAMPLES</span><span class="p">)</span>
+<span class="c1"># `roc_auc` returns the AUC, its standard error and a p-value: we only keep the AUC here (see section 3.3)</span>
+<span class="n">mia_auc</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="n">name</span><span class="p">:</span> <span class="p">[</span><span class="n">roc_auc</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">subset_scores</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">subset</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">subset</span> <span class="ow">in</span> <span class="n">SUBSETS</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">scores</span> <span class="ow">in</span> <span class="n">all_scores</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">},</span>
+    <span class="n">index</span><span class="o">=</span><span class="n">SUBSETS</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">mia_auc</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Perplexity</th>
+      <th>MinKProb</th>
+      <th>Zlib</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>arxiv_ngram_13_0.8</th>
+      <td>0.505</td>
+      <td>0.495</td>
+      <td>0.504</td>
+    </tr>
+    <tr>
+      <th>temporal_arxiv_2020_08</th>
+      <td>0.654</td>
+      <td>0.614</td>
+      <td>0.647</td>
+    </tr>
+    <tr>
+      <th>temporal_arxiv_2021_06</th>
+      <td>0.701</td>
+      <td>0.641</td>
+      <td>0.696</td>
+    </tr>
+    <tr>
+      <th>temporal_arxiv_2023_06</th>
+      <td>0.669</td>
+      <td>0.650</td>
+      <td>0.646</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<p>On the near-i.i.d. split, the three MIAs are at random level (AUC ≈ 0.50): for a model trained on a corpus as large as The Pile, the membership of a single arXiv paper leaves almost no trace in its outputs, consistently with the findings of [Duan et al., 2024].</p>
+<p>On the temporal splits, the <strong>same extraction techniques</strong> on the <strong>same model</strong> with the <strong>same members</strong> reach an AUC up to 0.70. Only the non-members changed: the techniques do not detect membership better, they detect that the non-members are different texts. (The AUC does not increase strictly with the time gap, but with 200 samples per class the differences between dates are within the statistical uncertainty, see section 3.3.)</p>
+</section>
+<section id="1.4-Exhibiting-the-bias-with-a-blind-classifier">
+<h3>1.4 Exhibiting the bias with a blind classifier<a class="headerlink" href="#1.4-Exhibiting-the-bias-with-a-blind-classifier" title="Lien vers cette rubrique">¶</a></h3>
+<p>How can an auditor tell whether an evaluation dataset is biased, without knowing the ground truth? A simple test [Das et al., 2024; Meeus et al., 2025; Eichler et al., 2024] is to train a <strong>blind classifier</strong>: a classifier that tries to separate members from non-members <strong>using only the texts, without any access to the target model</strong>.</p>
+<p>If such a classifier performs better than random, members and non-members can be told apart without the model: the evaluation dataset is biased, and an MIA evaluated on it may be exploiting this bias rather than detecting membership.</p>
+<p>We use a bag-of-words classifier (TF-IDF + logistic regression), evaluated by 5-fold cross-validation so that every sample is scored by a classifier that did not see it during training.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">blind_classifier_scores</span><span class="p">(</span><span class="n">member_texts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">nonmember_texts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Out-of-fold membership scores of a bag-of-words classifier that has no access to the target model."""</span>
+    <span class="n">classifier</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span>
+        <span class="n">TfidfVectorizer</span><span class="p">(</span><span class="n">ngram_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">min_df</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">sublinear_tf</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">texts</span> <span class="o">=</span> <span class="n">member_texts</span> <span class="o">+</span> <span class="n">nonmember_texts</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">member_texts</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">nonmember_texts</span><span class="p">)</span>
+    <span class="n">cv</span> <span class="o">=</span> <span class="n">StratifiedKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_SEED</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">cross_val_predict</span><span class="p">(</span><span class="n">classifier</span><span class="p">,</span> <span class="n">texts</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"predict_proba"</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
+
+
+<span class="n">blind_auc</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">roc_auc</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">blind_classifier_scores</span><span class="p">(</span><span class="n">members</span><span class="p">,</span> <span class="n">nonmembers</span><span class="p">[</span><span class="n">subset</span><span class="p">]))[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">subset</span> <span class="ow">in</span> <span class="n">SUBSETS</span><span class="p">],</span>
+    <span class="n">index</span><span class="o">=</span><span class="n">SUBSETS</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Blind classifier"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">mia_auc</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">blind_auc</span><span class="p">)</span>
+<span class="n">results</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Perplexity</th>
+      <th>MinKProb</th>
+      <th>Zlib</th>
+      <th>Blind classifier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>arxiv_ngram_13_0.8</th>
+      <td>0.505</td>
+      <td>0.495</td>
+      <td>0.504</td>
+      <td>0.482</td>
+    </tr>
+    <tr>
+      <th>temporal_arxiv_2020_08</th>
+      <td>0.654</td>
+      <td>0.614</td>
+      <td>0.647</td>
+      <td>0.714</td>
+    </tr>
+    <tr>
+      <th>temporal_arxiv_2021_06</th>
+      <td>0.701</td>
+      <td>0.641</td>
+      <td>0.696</td>
+      <td>0.733</td>
+    </tr>
+    <tr>
+      <th>temporal_arxiv_2023_06</th>
+      <td>0.669</td>
+      <td>0.650</td>
+      <td>0.646</td>
+      <td>0.774</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dates</span> <span class="o">=</span> <span class="p">[</span><span class="n">subset</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"temporal_arxiv_"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">)</span> <span class="k">for</span> <span class="n">subset</span> <span class="ow">in</span> <span class="n">TEMPORAL_SUBSETS</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">style</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"Perplexity"</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"MinKProb"</span><span class="p">,</span> <span class="s2">"s-"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Zlib"</span><span class="p">,</span> <span class="s2">"^-"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Blind classifier"</span><span class="p">,</span> <span class="s2">"k*--"</span><span class="p">)]:</span>
+    <span class="n">line</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">dates</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">TEMPORAL_SUBSETS</span><span class="p">,</span> <span class="n">column</span><span class="p">],</span> <span class="n">style</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">column</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">IID_SUBSET</span><span class="p">,</span> <span class="n">column</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">line</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get_color</span><span class="p">(),</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"grey"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Non-member subset (publication month)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"AUC"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"AUC on temporal splits (solid) vs near-i.i.d. split (dotted)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.01</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_5.mia_evaluation_dataset_best_practices_15_0.png" src="../_images/examples_5.mia_evaluation_dataset_best_practices_15_0.png" />
+</div>
+</div>
+<p>To understand <em>what</em> the blind classifier relies on, we can fit it on a whole temporal subset and look at the words with the largest weights.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">top_features</span><span class="p">(</span><span class="n">member_texts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">nonmember_texts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">n_features</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">15</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Words that are the most indicative of members and of non-members for the blind classifier."""</span>
+    <span class="n">vectorizer</span> <span class="o">=</span> <span class="n">TfidfVectorizer</span><span class="p">(</span><span class="n">ngram_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">min_df</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">sublinear_tf</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">features</span> <span class="o">=</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">member_texts</span> <span class="o">+</span> <span class="n">nonmember_texts</span><span class="p">)</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">member_texts</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">nonmember_texts</span><span class="p">)</span>
+    <span class="n">weights</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span><span class="o">.</span><span class="n">coef_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">vocabulary</span> <span class="o">=</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">get_feature_names_out</span><span class="p">()</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"indicative of non-members"</span><span class="p">:</span> <span class="n">vocabulary</span><span class="p">[</span><span class="n">order</span><span class="p">[:</span><span class="n">n_features</span><span class="p">]],</span>
+            <span class="s2">"indicative of members"</span><span class="p">:</span> <span class="n">vocabulary</span><span class="p">[</span><span class="n">order</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">][:</span><span class="n">n_features</span><span class="p">]],</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+
+
+<span class="n">top_features</span><span class="p">(</span><span class="n">members</span><span class="p">,</span> <span class="n">nonmembers</span><span class="p">[</span><span class="s2">"temporal_arxiv_2023_06"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>indicative of non-members</th>
+      <th>indicative of members</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>our</td>
+      <td>field</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>learning</td>
+      <td>abstract we</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>models</td>
+      <td>of the</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>we</td>
+      <td>magnetic</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>bibliography</td>
+      <td>introduction the</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>various</td>
+      <td>at</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>problems</td>
+      <td>gauge</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>bib</td>
+      <td>de</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>propose</td>
+      <td>points</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>framework</td>
+      <td>by the</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>task</td>
+      <td>some</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>such as</td>
+      <td>functions</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>from</td>
+      <td>heavy</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>approaches</td>
+      <td>was</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>algorithms</td>
+      <td>for the</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<p>The blind classifier does not need the target model to tell members from non-members:</p>
+<ul class="simple">
+<li><p>recent papers (non-members) are characterized by <strong>machine-learning-adjacent vocabulary</strong> (<em>learning</em>, <em>models</em>, <em>task</em>, <em>framework</em>…), reflecting the growth of this field on arXiv after 2020, while older papers (members) are characterized by <strong>physics vocabulary</strong> (<em>magnetic</em>, <em>gauge</em>, <em>field</em>…);</p></li>
+<li><p><strong>formatting artifacts</strong> also differ (<em>bibliography</em>, <em>bib</em> for non-members, <em>abstract we</em> for members): the format of the papers changed between the two collections.</p></li>
+</ul>
+<p>On the temporal splits, its AUC (0.71 to 0.77) is <strong>comparable to or higher than that of every MIA</strong>, while it is at random level on the near-i.i.d. split. On the temporal splits, the success of the MIAs therefore cannot be attributed to membership: a classifier that never queries the model does as well or better.</p>
+<p>Note that the blind classifier is <em>trained on the membership labels</em> of the evaluation dataset (with cross-validation), which an attacker does not have: it is a <strong>diagnostic of the evaluation dataset</strong>, not an attack.</p>
+</section>
+<section id="1.5-How-to-read-the-blind-classifier">
+<h3>1.5 How to read the blind classifier<a class="headerlink" href="#1.5-How-to-read-the-blind-classifier" title="Lien vers cette rubrique">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Blind classifier AUC clearly above 0.5 ⇒ the evaluation dataset is biased.</strong> MIA results on this dataset may over- or under-estimate the attack by an unknown amount, and must be interpreted with care. If the blind classifier is as good as (or better than) the MIA, the success of the MIA cannot be attributed to membership.</p></li>
+<li><p><strong>Blind classifier AUC ≈ 0.5 does not prove that the dataset is unbiased.</strong> It only means that <em>this</em> classifier, with <em>these</em> features and <em>this</em> amount of data, found no bias. A bag-of-words model ignores many signals (length, formatting, rare tokens, semantics…). Datasets built to match n-gram statistics have been shown to remain separable by other classifiers [Eichler et al., 2024].</p></li>
+<li><p><strong>The choice of the blind classifier matters.</strong> A model that is not expressive enough (e.g. a few hand-crafted features) may miss a bias, and wrongly suggest that the evaluation dataset is unbiased. Conversely, a model that is too expressive for the amount of data may overfit the training folds and generalize poorly, which also results in an AUC close to 0.5 under cross-validation. To make the diagnostic meaningful, <strong>try several model classes</strong> (e.g. linear models on bag-of-words, gradient
+boosting, classifiers on embeddings of a pre-trained model) and keep the highest cross-validated AUC. Even then, a high cross-validated AUC provides evidence of bias, but an AUC close to 0.5 does not establish its absence.</p></li>
+</ul>
+</section>
+<section id="1.6-Good-practices">
+<h3>1.6 Good practices<a class="headerlink" href="#1.6-Good-practices" title="Lien vers cette rubrique">¶</a></h3>
+<ul class="simple">
+<li><p>When they intend to perform an MIA audit, it is recommended that model providers <strong>draw members and non-members i.i.d. from the same pool before training</strong> (random train/test split). This is the only construction that guarantees the absence of distribution shift.</p></li>
+<li><p><strong>Keep the shift (e.g. the time gap) as small as possible.</strong> This reduces the bias but does not remove it: in section 1.4, even the earliest temporal subset (2020-08) gives a blind classifier AUC of 0.71.</p></li>
+<li><p>If non-members have to be collected post-hoc, <strong>run several blind classifiers of different model classes</strong> on the evaluation dataset and report their AUC next to the MIA results. A blind classifier clearly better than random undermines the evaluation: interpret the MIA results with care.</p></li>
+<li><p>Such biases can be addressed using bias-aware evaluation methods, e.g. causal estimators based on propensity scores [Even et al., 2026], which correct the metrics rather than the dataset. They are not (yet) available in PANAME.</p></li>
+</ul>
+</section>
+</section>
+<section id="2.-Similarity-between-individual-members-and-non-members:-what-counts-as-membership?">
+<h2>2. Similarity between individual members and non-members: what counts as membership?<a class="headerlink" href="#2.-Similarity-between-individual-members-and-non-members:-what-counts-as-membership?" title="Lien vers cette rubrique">¶</a></h2>
+<section id="2.1-The-problem">
+<h3>2.1 The problem<a class="headerlink" href="#2.1-The-problem" title="Lien vers cette rubrique">¶</a></h3>
+<p>Drawing members and non-members at random from the same pool makes them similar in distribution: the two sets are statistically indistinguishable. The pool itself may contain samples that are very similar to each other: exact or near duplicates, or different samples sharing a large part of their content (e.g. two photographs of the same scene taken from nearly the same viewpoint, overlapping windows extracted from the same time series). A random split places some of them on both sides, so that
+individual non-members can be very similar to individual members.</p>
+<p>This is especially common with text, which is frequently republished, quoted or slightly edited, and where different documents can share most of their content (e.g. two biographies of the same person, only one of which is a member). In web-scale text corpora, [Duan et al., 2024] found a high n-gram overlap between the members and the non-members of the random train/test split of The Pile.</p>
+<p>Should an MIA that flags such a non-member as a member be considered wrong? There are two views:</p>
+<ul class="simple">
+<li><p><strong>strict membership</strong> (the canonical definition): the question is whether <em>this exact sample</em> was used for training. A near-duplicate non-member is a non-member, and flagging it as a member is an error. Removing near-duplicates from the non-members enforces some dissimilarity between the two sets: it changes the task and makes it easier, hence <strong>inflates</strong> the performance of the MIA with respect to the canonical definition;</p></li>
+<li><p><strong>privacy leakage</strong>: the question is whether the model reveals information about its training data. If a non-member shares most of its content with a member (e.g. the same personal data), flagging it as a member reveals that this content was used for training: it is a leak, not an error. Keeping near-duplicates as non-members then <strong>penalizes</strong> the attack and underestimates the leakage. This is the same tolerance as in the evaluation of reconstruction attacks, where a reconstruction counts as
+a success if it is close enough to a training sample.</p></li>
+</ul>
+<p>Neither view is wrong: they answer different questions. What matters is to make a choice consistent with the goal of the audit, and to document it.</p>
+<p>Under the privacy leakage view, which similarities between members and non-members matter also depends on the task of the model. In face identification, where the identity of a person is the label, several photographs of the same person among both members and non-members are the normal setting: the model is trained precisely to recognize new photographs of known people. An MIA that flags a non-member photograph of a person seen during training detects what the model was designed to learn
+(generalization), not a privacy leakage. Conversely, for a model whose task does not involve identity (e.g. facial expression recognition), two photographs of the same person share information that the model is not meant to learn, and an MIA that exploits it does reveal that this person was in the training data.</p>
+</section>
+<section id="2.2-Example:-filtering-non-members-by-n-gram-overlap">
+<h3>2.2 Example: filtering non-members by n-gram overlap<a class="headerlink" href="#2.2-Example:-filtering-non-members-by-n-gram-overlap" title="Lien vers cette rubrique">¶</a></h3>
+<p>For text, a common way to identify near-duplicates is the <strong>n-gram overlap</strong>: the fraction of the n-grams (sequences of <span class="math notranslate nohighlight">\(n\)</span> consecutive tokens) of a non-member that also appear in the training data. MIMIR provides the arXiv non-members of section 1 filtered at several thresholds of n-gram overlap with the training data of The Pile [Duan et al., 2024]:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">arxiv_ngram_13_0.8</span></code>: non-members with less than 80% 13-gram overlap (light filtering, used in section 1);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">arxiv_ngram_13_0.2</span></code>: less than 20% 13-gram overlap;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">arxiv_ngram_7_0.2</span></code>: less than 20% 7-gram overlap (the strictest filter, since short n-grams are more often shared).</p></li>
+</ul>
+<p>The members are the same as in section 1. We score the non-members of the two stricter subsets with the same MIAs, and compute the AUC of the MIAs and of the blind classifier (section 1.4) for each level of filtering (about five more minutes on a laptop CPU).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">FILTERED_SUBSETS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"arxiv_ngram_13_0.2"</span><span class="p">,</span> <span class="s2">"arxiv_ngram_7_0.2"</span><span class="p">]</span>
+
+<span class="n">filtered_nonmembers</span> <span class="o">=</span> <span class="p">{</span><span class="n">subset</span><span class="p">:</span> <span class="n">load_mimir_texts</span><span class="p">(</span><span class="s2">"test"</span><span class="p">,</span> <span class="n">subset</span><span class="p">,</span> <span class="n">N_SAMPLES</span><span class="p">)</span> <span class="k">for</span> <span class="n">subset</span> <span class="ow">in</span> <span class="n">FILTERED_SUBSETS</span><span class="p">}</span>
+<span class="n">filtered_scores</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">subset</span><span class="p">:</span> <span class="n">compute_mia_scores</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">texts</span><span class="p">))</span> <span class="k">for</span> <span class="n">subset</span><span class="p">,</span> <span class="n">texts</span> <span class="ow">in</span> <span class="n">filtered_nonmembers</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 200/200 [02:16&lt;00:00,  1.47it/s]
+100%|██████████| 200/200 [01:55&lt;00:00,  1.73it/s]
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">filtering_results</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="n">name</span><span class="p">:</span> <span class="p">[</span><span class="n">roc_auc</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">subset_scores</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">IID_SUBSET</span><span class="p">))[</span><span class="mi">0</span><span class="p">]]</span>
+        <span class="o">+</span> <span class="p">[</span>
+            <span class="n">roc_auc</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">scores</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">members</span><span class="p">)],</span> <span class="n">filtered_scores</span><span class="p">[</span><span class="n">subset</span><span class="p">][</span><span class="n">name</span><span class="p">]]))[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">subset</span> <span class="ow">in</span> <span class="n">FILTERED_SUBSETS</span>
+        <span class="p">]</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">scores</span> <span class="ow">in</span> <span class="n">all_scores</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">},</span>
+    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="n">IID_SUBSET</span><span class="p">,</span> <span class="o">*</span><span class="n">FILTERED_SUBSETS</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">filtering_results</span><span class="p">[</span><span class="s2">"Blind classifier"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">results</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">IID_SUBSET</span><span class="p">,</span> <span class="s2">"Blind classifier"</span><span class="p">]]</span> <span class="o">+</span> <span class="p">[</span>
+    <span class="n">roc_auc</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">blind_classifier_scores</span><span class="p">(</span><span class="n">members</span><span class="p">,</span> <span class="n">filtered_nonmembers</span><span class="p">[</span><span class="n">subset</span><span class="p">]))[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">subset</span> <span class="ow">in</span> <span class="n">FILTERED_SUBSETS</span>
+<span class="p">]</span>
+<span class="n">filtering_results</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Perplexity</th>
+      <th>MinKProb</th>
+      <th>Zlib</th>
+      <th>Blind classifier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>arxiv_ngram_13_0.8</th>
+      <td>0.505</td>
+      <td>0.495</td>
+      <td>0.504</td>
+      <td>0.482</td>
+    </tr>
+    <tr>
+      <th>arxiv_ngram_13_0.2</th>
+      <td>0.537</td>
+      <td>0.508</td>
+      <td>0.537</td>
+      <td>0.466</td>
+    </tr>
+    <tr>
+      <th>arxiv_ngram_7_0.2</th>
+      <td>0.771</td>
+      <td>0.661</td>
+      <td>0.776</td>
+      <td>0.748</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<p>With the light filtering of section 1 (<code class="docutils literal notranslate"><span class="pre">13_0.8</span></code>) and the intermediate one (<code class="docutils literal notranslate"><span class="pre">13_0.2</span></code>), the MIAs remain close to random level: the small increase on <code class="docutils literal notranslate"><span class="pre">13_0.2</span></code> is within the statistical uncertainty (about ±0.06, see section 3.3).</p>
+<p>With the strictest filtering (<code class="docutils literal notranslate"><span class="pre">7_0.2</span></code>), the AUC of the MIAs jumps to about 0.77. Under the strict definition of membership, this is the expected inflation. But the blind classifier also reaches 0.75: <strong>the filtering itself created a distribution shift</strong>. Removing the non-members that share many 7-grams with the training data preferentially removes the papers that use a lot of common phrases and notations, such as LaTeX formulas: only about a quarter of the remaining non-members contain many
+<code class="docutils literal notranslate"><span class="pre">$</span></code> signs, against about half of the members, and their vocabulary is more applied (<em>data</em>, <em>models</em>, <em>algorithm</em>) than that of the members (<em>mathbb</em>, <em>mathrm</em>, <em>physics</em>). The non-members that survive a strict filter are atypical, and the MIAs partly detect this rather than membership.</p>
+<p>Filtering near-duplicates is therefore not neutral: whatever the view adopted, a filtered evaluation dataset is a post-hoc construction, and should be checked for bias like any other (section 1.4).</p>
+</section>
+<section id="2.3-Good-practices">
+<h3>2.3 Good practices<a class="headerlink" href="#2.3-Good-practices" title="Lien vers cette rubrique">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Look for exact and near duplicates</strong> between members and non-members, with a similarity measure suited to the data and the task, and <strong>choose how to handle them according to the goal of the audit</strong>.</p></li>
+<li><p><strong>Filtering by a generic similarity measure, such as n-gram overlap, is not necessarily the right approach.</strong> As shown above, it can itself introduce a distribution shift, and the similarity it captures (shared phrasing or notations) is not necessarily the one that matters for privacy. If non-members are filtered, check the filtered evaluation dataset with a blind classifier.</p></li>
+<li><p><strong>If the audit aims at assessing the risk of leakage of personal data</strong>, the evaluation dataset should ideally be built so that <strong>the same personal data, or the same individual, does not appear both among members and non-members</strong> (e.g. by splitting members and non-members by individual). An MIA then cannot flag a non-member because of personal data it shares with a member, and the ambiguity between the two views disappears for the personal data at stake. This does not apply when this
+information is what the model is meant to learn, e.g. the identity in face identification: non-members are then new samples of individuals seen during training, and only their near-duplicates need to be handled.</p></li>
+<li><p><strong>Document how near-duplicates were handled</strong>, together with the construction of the evaluation dataset in general: results obtained with different constructions measure different things and are not directly comparable.</p></li>
+</ul>
+</section>
+</section>
+<section id="3.-Choice-of-metrics-and-size-of-the-evaluation-dataset">
+<h2>3. Choice of metrics and size of the evaluation dataset<a class="headerlink" href="#3.-Choice-of-metrics-and-size-of-the-evaluation-dataset" title="Lien vers cette rubrique">¶</a></h2>
+<section id="3.1-The-problem">
+<h3>3.1 The problem<a class="headerlink" href="#3.1-The-problem" title="Lien vers cette rubrique">¶</a></h3>
+<p>The composition of the evaluation dataset (how many members, how many non-members) changes what the metrics mean:</p>
+<ul class="simple">
+<li><p>some metrics, such as accuracy or precision, depend on the <strong>proportion of members</strong> in the evaluation dataset, which is arbitrary;</p></li>
+<li><p>the metrics recommended for MIAs, AUC and TPR at low FPR [Carlini et al., 2022], do not depend on this proportion, but how precisely they can be estimated depends on the <strong>number of members and non-members</strong>: TPR at low FPR in particular requires many non-members.</p></li>
+</ul>
+</section>
+<section id="3.2-TPR-at-low-FPR-requires-many-non-members">
+<h3>3.2 TPR at low FPR requires many non-members<a class="headerlink" href="#3.2-TPR-at-low-FPR-requires-many-non-members" title="Lien vers cette rubrique">¶</a></h3>
+<p>The recommended metric for MIAs is the TPR at a low FPR [Carlini et al., 2022], which measures whether the attack can identify <em>some</em> members with high confidence. PANAME reports TPR&#64;1% and TPR&#64;0.01% by default.</p>
+<p>With <span class="math notranslate nohighlight">\(n\)</span> non-members, the FPR can only take the values <span class="math notranslate nohighlight">\(0, 1/n, 2/n, \dots\)</span>: <strong>an FPR lower than :math:`1/n` cannot be measured</strong>. With fewer than 10,000 non-members, TPR&#64;0.01% is in fact the TPR at FPR = 0, i.e. the fraction of members scored above the <em>highest</em> non-member, which depends on a single sample. PANAME therefore reports such a metric as <em>n/a</em>, with an explanatory note, rather than this uninformative value.</p>
+<p>To illustrate this, we use <strong>synthetic MIA scores</strong> whose distributions are known: member scores follow <span class="math notranslate nohighlight">\(\mathcal{N}(1, 1)\)</span> and non-member scores <span class="math notranslate nohighlight">\(\mathcal{N}(0, 1)\)</span>, i.e. a moderately successful attack. This choice is deliberate and its motivation is twofold:</p>
+<ul class="simple">
+<li><p><strong>the true value of every metric is known.</strong> Showing that a metric is badly estimated requires comparing it to its true value, which is never available with real data (any measurement on real data is itself an estimate);</p></li>
+<li><p><strong>samples are free.</strong> We draw 50 evaluation datasets of up to 100,000 members and 100,000 non-members, far more than MIMIR provides and than can be scored on a CPU in reasonable time.</p></li>
+</ul>
+<p>Synthetic scores thus isolate the effect of the <em>composition of the evaluation dataset</em> from any particular attack or model. Equal-variance Gaussian scores are however a simplification: the behaviour of real attacks at low FPR depends on the tails of their score distributions, which are often skewed or heavy-tailed. The orders of magnitude below are illustrative, not universal.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">synthetic_scores</span><span class="p">(</span><span class="n">n_members</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_nonmembers</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Membership labels and scores of a synthetic MIA (members ~ N(1, 1), non-members ~ N(0, 1))."""</span>
+    <span class="n">synthetic_labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="kc">True</span><span class="p">]</span> <span class="o">*</span> <span class="n">n_members</span> <span class="o">+</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="n">n_nonmembers</span><span class="p">)</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n_members</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n_nonmembers</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="n">synthetic_labels</span><span class="p">,</span> <span class="n">scores</span>
+
+
+<span class="n">synthetic_labels</span><span class="p">,</span> <span class="n">synthetic_mia_scores</span> <span class="o">=</span> <span class="n">synthetic_scores</span><span class="p">(</span><span class="mi">10_000</span><span class="p">,</span> <span class="mi">10_000</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">RANDOM_SEED</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AUC of the synthetic attack: </span><span class="si">{</span><span class="n">roc_auc</span><span class="p">(</span><span class="n">synthetic_labels</span><span class="p">,</span><span class="w"> </span><span class="n">synthetic_mia_scores</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+AUC of the synthetic attack: 0.753
+</pre></div></div>
+</div>
+<p>We draw several evaluation datasets of the synthetic attack with different numbers of non-members, and look at the spread of the metrics over 50 draws.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">measured_tpr_at_fpr</span><span class="p">(</span><span class="n">draw_labels</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">scores</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fpr</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""TPR at the given FPR, as measured on a finite sample.</span>
+
+<span class="sd">    PANAME's `tpr_at_fpr` computes the same value, together with a bootstrap standard error (see section 3.3), which</span>
+<span class="sd">    would be too slow for the hundreds of evaluations below.</span>
+<span class="sd">    """</span>
+    <span class="n">fprs</span><span class="p">,</span> <span class="n">tprs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">roc_curve</span><span class="p">(</span><span class="n">draw_labels</span><span class="p">,</span> <span class="n">scores</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">tprs</span><span class="p">[</span><span class="n">fprs</span> <span class="o">&lt;=</span> <span class="n">fpr</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+
+<span class="n">N_DRAWS</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="n">draws_rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">RANDOM_SEED</span><span class="p">)</span>
+<span class="n">spread</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">n_samples</span> <span class="ow">in</span> <span class="p">[</span><span class="n">N_SAMPLES</span><span class="p">,</span> <span class="mi">1_000</span><span class="p">,</span> <span class="mi">10_000</span><span class="p">,</span> <span class="mi">100_000</span><span class="p">]:</span>
+    <span class="n">draws</span> <span class="o">=</span> <span class="p">[</span><span class="n">synthetic_scores</span><span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">,</span> <span class="n">draws_rng</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N_DRAWS</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">metric_name</span><span class="p">,</span> <span class="n">metric_fpr</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"TPR@1%"</span><span class="p">,</span> <span class="mf">1e-2</span><span class="p">),</span> <span class="p">(</span><span class="s2">"TPR@0.01%"</span><span class="p">,</span> <span class="mf">1e-4</span><span class="p">)]:</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="n">measured_tpr_at_fpr</span><span class="p">(</span><span class="n">draw_labels</span><span class="p">,</span> <span class="n">draw_scores</span><span class="p">,</span> <span class="n">metric_fpr</span><span class="p">)</span> <span class="k">for</span> <span class="n">draw_labels</span><span class="p">,</span> <span class="n">draw_scores</span> <span class="ow">in</span> <span class="n">draws</span><span class="p">]</span>
+        <span class="n">spread</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"members = non-members"</span><span class="p">:</span> <span class="n">n_samples</span><span class="p">,</span>
+                <span class="s2">"smallest measurable FPR (%)"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">/</span> <span class="n">n_samples</span><span class="p">,</span>
+                <span class="s2">"metric"</span><span class="p">:</span> <span class="n">metric_name</span><span class="p">,</span>
+                <span class="s2">"mean"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">values</span><span class="p">),</span>
+                <span class="s2">"5th percentile"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+                <span class="s2">"95th percentile"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="mi">95</span><span class="p">),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">spread</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"metric"</span><span class="p">,</span> <span class="s2">"members = non-members"</span><span class="p">])</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th>smallest measurable FPR (%)</th>
+      <th>mean</th>
+      <th>5th percentile</th>
+      <th>95th percentile</th>
+    </tr>
+    <tr>
+      <th>metric</th>
+      <th>members = non-members</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="4" valign="top">TPR@0.01%</th>
+      <th>200</th>
+      <td>0.500</td>
+      <td>0.0490</td>
+      <td>0.0073</td>
+      <td>0.1087</td>
+    </tr>
+    <tr>
+      <th>1000</th>
+      <td>0.100</td>
+      <td>0.0149</td>
+      <td>0.0020</td>
+      <td>0.0362</td>
+    </tr>
+    <tr>
+      <th>10000</th>
+      <td>0.010</td>
+      <td>0.0055</td>
+      <td>0.0011</td>
+      <td>0.0127</td>
+    </tr>
+    <tr>
+      <th>100000</th>
+      <td>0.001</td>
+      <td>0.0034</td>
+      <td>0.0024</td>
+      <td>0.0047</td>
+    </tr>
+    <tr>
+      <th rowspan="4" valign="top">TPR@1%</th>
+      <th>200</th>
+      <td>0.500</td>
+      <td>0.1139</td>
+      <td>0.0518</td>
+      <td>0.1927</td>
+    </tr>
+    <tr>
+      <th>1000</th>
+      <td>0.100</td>
+      <td>0.0938</td>
+      <td>0.0587</td>
+      <td>0.1318</td>
+    </tr>
+    <tr>
+      <th>10000</th>
+      <td>0.010</td>
+      <td>0.0933</td>
+      <td>0.0849</td>
+      <td>0.1032</td>
+    </tr>
+    <tr>
+      <th>100000</th>
+      <td>0.001</td>
+      <td>0.0918</td>
+      <td>0.0896</td>
+      <td>0.0949</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<p>The same results as a figure: for each number of samples, the line shows the mean of the measured TPR over the 50 draws, the band its 5th–95th percentile range, and the dashed line the true TPR of the synthetic attack (which can be computed exactly for Gaussian scores). The grey area is where there are fewer than <span class="math notranslate nohighlight">\(10 / \text{FPR}\)</span> non-members.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spread_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">spread</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">metric_name</span><span class="p">,</span> <span class="n">metric_fpr</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">[(</span><span class="s2">"TPR@1%"</span><span class="p">,</span> <span class="mf">1e-2</span><span class="p">),</span> <span class="p">(</span><span class="s2">"TPR@0.01%"</span><span class="p">,</span> <span class="mf">1e-4</span><span class="p">)],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">spread_df</span><span class="p">[</span><span class="n">spread_df</span><span class="p">[</span><span class="s2">"metric"</span><span class="p">]</span> <span class="o">==</span> <span class="n">metric_name</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"members = non-members"</span><span class="p">)</span>
+    <span class="n">n_samples</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"members = non-members"</span><span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">n_samples</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">10</span> <span class="o">/</span> <span class="n">metric_fpr</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"grey"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"fewer than 10 / FPR non-members"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"5th percentile"</span><span class="p">],</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"95th percentile"</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"5th–95th percentile"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">],</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"mean over draws"</span><span class="p">)</span>
+    <span class="c1"># True TPR: members ~ N(1, 1) above the threshold that gives the target FPR for non-members ~ N(0, 1)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">norm</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">norm</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="n">metric_fpr</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"true TPR"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">n_samples</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">n_samples</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Number of members = number of non-members"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">metric_name</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">metric_name</span><span class="si">}</span><span class="s2"> measured on the synthetic attack"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_5.mia_evaluation_dataset_best_practices_31_0.png" src="../_images/examples_5.mia_evaluation_dataset_best_practices_31_0.png" />
+</div>
+</div>
+<p>For the synthetic attack, the true TPR&#64;1% is about 0.09 and the true TPR&#64;0.01% about 0.003. With a few hundred samples, TPR&#64;1% varies a lot from one draw to another. TPR&#64;0.01% is not only noisy but also <strong>strongly overestimated</strong> (about 0.05 on average, 15 times the true value): the decision threshold is set by the highest of a few hundred non-member scores, which is much lower than the true 0.01% quantile of the non-member scores.</p>
+<p>A reasonable rule of thumb is to have <strong>at least :math:`10 / text{FPR}` non-members</strong> to report a TPR at a given FPR, e.g. 1,000 non-members for TPR&#64;1% and 100,000 for TPR&#64;0.01%. This is a minimum, not a guarantee of precision: with 1,000 samples, the TPR&#64;1% of the synthetic attack still varies between about 0.06 and 0.13 from one draw to another. The number of members matters too: at low FPR, the TPR is estimated from the few members above the threshold, so it is noisy unless there are many
+members.</p>
+</section>
+<section id="3.3-Standard-errors,-confidence-intervals-and-p-values">
+<h3>3.3 Standard errors, confidence intervals and p-values<a class="headerlink" href="#3.3-Standard-errors,-confidence-intervals-and-p-values" title="Lien vers cette rubrique">¶</a></h3>
+<p>Even metrics that do not depend on the proportion of members, like the AUC, are estimated from a finite sample, and should be reported with their uncertainty. PANAME computes, together with each metric, a <strong>standard error</strong> and a <strong>p-value</strong> (attributes <code class="docutils literal notranslate"><span class="pre">standard_errors</span></code> and <code class="docutils literal notranslate"><span class="pre">p_values</span></code> of <code class="docutils literal notranslate"><span class="pre">MIAResult</span></code>):</p>
+<ul class="simple">
+<li><p>for the AUC, the standard error is given by the closed-form formula of [Hanley and McNeil, 1982], without resampling, and the p-value is that of the Mann-Whitney U test [Mann and Whitney, 1947], whose null hypothesis is that members and non-members have the same score distribution, i.e. that the attack is no better than random;</p></li>
+<li><p>for the TPR at a given FPR (and the average precision), the standard error is estimated by <strong>bootstrap</strong>: the evaluation dataset is resampled with replacement, the metric is recomputed on each resample, and the standard deviation of the resulting values is taken. The p-value comes from a one-sided Z-test against a random attack (TPR = FPR).</p></li>
+</ul>
+<p>A 95% confidence interval can then be approximated by the metric ± 1.96 standard errors. Unlike section 3.2, this does not require knowing the true value of the metric: we apply it to the real MIA scores of section 1.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">confidence_intervals</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">subset</span> <span class="ow">in</span> <span class="p">[</span><span class="n">IID_SUBSET</span><span class="p">,</span> <span class="s2">"temporal_arxiv_2023_06"</span><span class="p">]:</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">scores</span> <span class="ow">in</span> <span class="n">all_scores</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">mia_result</span> <span class="o">=</span> <span class="n">MIAResult</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">subset_scores</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">subset</span><span class="p">),</span> <span class="n">metrics</span><span class="o">=</span><span class="p">{</span><span class="s2">"AUC"</span><span class="p">:</span> <span class="n">roc_auc</span><span class="p">})</span>
+        <span class="n">auc</span><span class="p">,</span> <span class="n">std_error</span> <span class="o">=</span> <span class="n">mia_result</span><span class="o">.</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"AUC"</span><span class="p">],</span> <span class="n">mia_result</span><span class="o">.</span><span class="n">standard_errors</span><span class="p">[</span><span class="s2">"AUC"</span><span class="p">]</span>
+        <span class="n">confidence_intervals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"subset"</span><span class="p">:</span> <span class="n">subset</span><span class="p">,</span>
+                <span class="s2">"MIA"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+                <span class="s2">"AUC"</span><span class="p">:</span> <span class="n">auc</span><span class="p">,</span>
+                <span class="s2">"std. error"</span><span class="p">:</span> <span class="n">std_error</span><span class="p">,</span>
+                <span class="s2">"95% CI low"</span><span class="p">:</span> <span class="n">auc</span> <span class="o">-</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">std_error</span><span class="p">,</span>
+                <span class="s2">"95% CI high"</span><span class="p">:</span> <span class="n">auc</span> <span class="o">+</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">std_error</span><span class="p">,</span>
+                <span class="s2">"p-value"</span><span class="p">:</span> <span class="n">mia_result</span><span class="o">.</span><span class="n">p_values</span><span class="p">[</span><span class="s2">"AUC"</span><span class="p">],</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">confidence_intervals</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"subset"</span><span class="p">,</span> <span class="s2">"MIA"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th>AUC</th>
+      <th>std. error</th>
+      <th>95% CI low</th>
+      <th>95% CI high</th>
+      <th>p-value</th>
+    </tr>
+    <tr>
+      <th>subset</th>
+      <th>MIA</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="3" valign="top">arxiv_ngram_13_0.8</th>
+      <th>Perplexity</th>
+      <td>0.505</td>
+      <td>0.029</td>
+      <td>0.449</td>
+      <td>0.562</td>
+      <td>0.425</td>
+    </tr>
+    <tr>
+      <th>MinKProb</th>
+      <td>0.495</td>
+      <td>0.029</td>
+      <td>0.438</td>
+      <td>0.552</td>
+      <td>0.567</td>
+    </tr>
+    <tr>
+      <th>Zlib</th>
+      <td>0.504</td>
+      <td>0.029</td>
+      <td>0.447</td>
+      <td>0.560</td>
+      <td>0.447</td>
+    </tr>
+    <tr>
+      <th rowspan="3" valign="top">temporal_arxiv_2023_06</th>
+      <th>Perplexity</th>
+      <td>0.669</td>
+      <td>0.027</td>
+      <td>0.616</td>
+      <td>0.721</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <th>MinKProb</th>
+      <td>0.650</td>
+      <td>0.027</td>
+      <td>0.597</td>
+      <td>0.704</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <th>Zlib</th>
+      <td>0.646</td>
+      <td>0.027</td>
+      <td>0.592</td>
+      <td>0.700</td>
+      <td>0.000</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<p>On the near-i.i.d. split, the confidence intervals of the three extraction techniques contain 0.5 and their p-values are large (between 0.43 and 0.57): with 200 members and 200 non-members, they cannot be distinguished from random guessing. The standard error of the AUC is about 0.03, i.e. intervals about ±0.06 wide, so differences of a few hundredths between techniques, or between the dates of section 1.3, are not significant.</p>
+<p>On the temporal split, the intervals exclude 0.5 and the p-values are below 0.001, but section 1 showed that this reflects the bias, not membership.</p>
+<p>These estimates have limits:</p>
+<ul class="simple">
+<li><p><strong>they quantify the sampling noise, not the bias</strong>: on a biased evaluation dataset, a narrow confidence interval is a precise estimate of the wrong quantity, and a small p-value only shows that members and non-members can be told apart, not that the attack detects membership;</p></li>
+<li><p>the bootstrap is unreliable for TPR at an FPR close to <span class="math notranslate nohighlight">\(1/n\)</span>: most resamples share the same few highest non-member scores, and the estimate inherits the overestimation shown in section 3.2;</p></li>
+<li><p>they only capture the randomness of the <em>evaluation sample</em>, not that of the <em>training</em> of the target model, which only the multi-run regime can measure.</p></li>
+</ul>
+</section>
+<section id="3.4-Good-practices">
+<h3>3.4 Good practices<a class="headerlink" href="#3.4-Good-practices" title="Lien vers cette rubrique">¶</a></h3>
+<ul class="simple">
+<li><p>Evaluate MIAs with <strong>metrics that do not depend on the proportion of members</strong> (ROC curve, AUC, TPR at low FPR). Do not report accuracy or precision: they depend on the proportion of members in the evaluation dataset, which is arbitrary.</p></li>
+<li><p>Make sure there are <strong>enough members and non-members</strong> for a reliable estimation of every reported metric. The evaluation dataset does not need to be balanced, since these metrics do not depend on the proportion of members, but the smaller class limits the precision: check with the standard errors and confidence intervals computed by PANAME (section 3.3) that the dataset is large enough for the conclusions drawn.</p></li>
+<li><p>Only report TPR at an FPR that the number of non-members allows to measure (rule of thumb: <span class="math notranslate nohighlight">\(n_{\text{non-members}} \geq 10 / \text{FPR}\)</span>). In particular, the default TPR&#64;0.01% of PANAME requires about 100,000 non-members: the <code class="docutils literal notranslate"><span class="pre">paname</span> <span class="pre">mia</span> <span class="pre">run</span> <span class="pre">--tpr-fprs</span></code> option lets the auditor choose the FPRs that are reported.</p></li>
+<li><p>Report <strong>standard errors or confidence intervals</strong> (computed by PANAME) for all metrics, and do not interpret differences that fall within them as meaningful. Keep in mind that they do not account for bias, nor for the randomness of training.</p></li>
+</ul>
+</section>
+</section>
+<section id="4.-Checklist">
+<h2>4. Checklist<a class="headerlink" href="#4.-Checklist" title="Lien vers cette rubrique">¶</a></h2>
+<p>The checklist below summarizes the good practices covered in this notebook, together with other common pitfalls in building MIA evaluation datasets.</p>
+<p><strong>Building the evaluation dataset</strong></p>
+<ul class="simple">
+<li><p>☐ <strong>Members were actually used for training.</strong> Check that the training pipeline did not drop them (deduplication, quality filtering…) and that they were not truncated: for an LLM, tokens beyond the context length are never seen. When the model went through several training stages (pre-training, fine-tuning), state which one the members belong to.</p></li>
+<li><p>☐ <strong>Members and non-members follow the same distribution.</strong> Ideally, they are an i.i.d. split of a common pool, made before training: if you are the model provider, set aside a held-out set of non-members before training. Non-members taken from another dataset (e.g. CIFAR-100 images as non-members of a CIFAR-10 model) or from another period introduce a distribution shift (section 1).</p></li>
+<li><p>☐ <strong>Members and non-members went through the same preprocessing</strong> (formatting, cleaning, normalization…). Any difference is a signal that an attack can exploit without detecting membership.</p></li>
+<li><p>☐ <strong>If non-members were collected post-hoc, blind baselines of several model classes were run</strong> on the evaluation dataset, and their AUC is reported next to the MIA results. An AUC clearly above 0.5 undermines the evaluation, and the MIA results are interpreted with care; an AUC close to 0.5 does not prove the absence of bias (section 1.5).</p></li>
+<li><p>☐ <strong>Duplicates and near-duplicates between members and non-members were identified</strong>, and the way they are handled is stated. Keeping them as non-members follows the strict definition of membership; excluding them (e.g. by filtering non-members with a high n-gram overlap with members [Duan et al., 2024]) does not penalize an attack that flags a near-copy of a training sample, which does reveal training data. The choice depends on the goal of the audit (section 2). A filtered dataset is checked
+with a blind classifier, since filtering can itself introduce a bias.</p></li>
+<li><p>☐ <strong>The unit of membership matches the privacy question.</strong> If a person can contribute several samples (several records, texts, or images), split members and non-members by person rather than by sample; otherwise, samples of the same person end up on both sides. This does not apply when the identity is the label of the task (e.g. face identification). When the audit targets personal data, the same personal data should ideally not appear among both members and non-members (section 2.3).</p></li>
+<li><p>☐ <strong>Data used to calibrate the attack is disjoint from the evaluation dataset</strong>: decision thresholds, shadow or reference models, and population data must not be fitted on the samples used for evaluation.</p></li>
+</ul>
+<p><strong>Size and composition</strong></p>
+<ul class="simple">
+<li><p>☐ <strong>There are enough members and non-members for a reliable estimation of the metrics</strong>: their confidence intervals (section 3.3) are narrow enough for the comparisons made. The dataset does not need to be balanced.</p></li>
+<li><p>☐ <strong>There are enough non-members for the reported FPR</strong>: at least <span class="math notranslate nohighlight">\(10 / \text{FPR}\)</span> non-members, e.g. 1,000 for TPR&#64;1% and 100,000 for TPR&#64;0.01% (section 3.2). This is a minimum: a TPR estimated from few members above the threshold remains noisy.</p></li>
+</ul>
+<p><strong>Reporting</strong></p>
+<ul class="simple">
+<li><p>☐ <strong>Metrics that do not depend on the proportion of members are reported</strong>: ROC curve, AUC, TPR at low FPR.</p></li>
+<li><p>☐ <strong>All metrics come with standard errors or confidence intervals</strong> (e.g. those computed by PANAME), and differences within these intervals are not interpreted as meaningful. These intervals reflect the sampling noise only, not the bias nor the randomness of training (section 3.3).</p></li>
+<li><p>☐ <strong>The evaluation setting is documented</strong>: evaluation regime (multi-run, one-run, zero-run), construction of the member and non-member sets (including the handling of near-duplicates), number of samples, results of the blind baseline, and versions of the model and data.</p></li>
+<li><p>☐ <strong>When the auditor can train models (multi-run regime), results are averaged over several target models</strong>, which removes the variance due to a single training run.</p></li>
+</ul>
+</section>
+<section id="References">
+<h2>References<a class="headerlink" href="#References" title="Lien vers cette rubrique">¶</a></h2>
+<ul class="simple">
+<li><p>[Carlini et al., 2022] Nicholas Carlini, Steve Chien, Milad Nasr, Shuang Song, Andreas Terzis, and Florian Tramèr. <a class="reference external" href="https://arxiv.org/abs/2112.03570">Membership inference attacks from first principles</a>. IEEE S&amp;P 2022.</p></li>
+<li><p>[Das et al., 2024] Debeshee Das, Jie Zhang, and Florian Tramèr. <a class="reference external" href="https://arxiv.org/abs/2406.16201">Blind Baselines Beat Membership Inference Attacks for Foundation Models</a>. IEEE Security and Privacy Workshops (SPW) 2025.</p></li>
+<li><p>[Duan et al., 2024] Michael Duan, Anshuman Suri, Niloofar Mireshghallah, Sewon Min, Weijia Shi, Luke Zettlemoyer, Yulia Tsvetkov, Yejin Choi, David Evans, and Hannaneh Hajishirzi. <a class="reference external" href="https://arxiv.org/abs/2402.07841">Do membership inference attacks work on large language models?</a> COLM 2024.</p></li>
+<li><p>[Eichler et al., 2024] Cédric Eichler, Nathan Champeil, Nicolas Anciaux, Alexandra Bensamoun, Héber H. Arcolezi, and José Maria De Fuentes. <a class="reference external" href="https://arxiv.org/abs/2408.05968">Nob-MIAs: Non-biased membership inference attacks assessment on large language models with ex-post dataset construction</a>. WISE 2024.</p></li>
+<li><p>[Even et al., 2026] Mathieu Even, Clément Berenfeld, Linus Bleistein, Tudor Cebere, Julie Josse, and Aurélien Bellet. <a class="reference external" href="https://arxiv.org/abs/2602.02819">Causal Evaluation of Membership Inference Attacks</a>. NeurIPS 2026.</p></li>
+<li><p>[Hanley and McNeil, 1982] James A. Hanley and Barbara J. McNeil. <a class="reference external" href="https://pubmed.ncbi.nlm.nih.gov/7063747/">The meaning and use of the area under a receiver operating characteristic (ROC) curve</a>. Radiology 1982.</p></li>
+<li><p>[Mann and Whitney, 1947] Henry B. Mann and Donald R. Whitney. <a class="reference external" href="https://doi.org/10.1214/aoms/1177730491">On a test of whether one of two random variables is stochastically larger than the other</a>. Annals of Mathematical Statistics</p>
+<ol class="arabic simple" start="1947">
+<li></li>
+</ol>
+</li>
+<li><p>[Meeus et al., 2025] Matthieu Meeus, Igor Shilov, Shubham Jain, Manuel Faysse, Marek Rei, and Yves-Alexandre de Montjoye. <a class="reference external" href="https://arxiv.org/abs/2406.17975">SoK: Membership inference attacks on LLMs are rushing nowhere (and how to fix it)</a>. SaTML 2025.</p></li>
+<li><p>[Zarifzadeh et al., 2024] Sajjad Zarifzadeh, Philippe Liu, and Reza Shokri. <a class="reference external" href="https://arxiv.org/abs/2312.03262">Low-cost high-power membership inference attacks</a>. ICML 2024.</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="6.mia_w_label_only_hopskip.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Label-only membership inference with HopSkipJump</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="4.mia_w_custom_wrapper.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Building a Custom Wrapper</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025-2026, ANSSI, CNIL, Inria, Pôle d&#39;Expertise de la Régulation Numérique (PEReN)
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Best practices for building an MIA evaluation dataset</a><ul>
+<li><a class="reference internal" href="#Context">Context</a><ul>
+<li><a class="reference internal" href="#MIA-evaluation-regimes">MIA evaluation regimes</a></li>
+<li><a class="reference internal" href="#Main-take-aways-of-this-notebook">Main take-aways of this notebook</a></li>
+<li><a class="reference internal" href="#Outline">Outline</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#0.-Prerequisites-and-imports">0. Prerequisites and imports</a></li>
+<li><a class="reference internal" href="#1.-Distribution-shift-between-members-and-non-members">1. Distribution shift between members and non-members</a><ul>
+<li><a class="reference internal" href="#1.1-The-problem">1.1 The problem</a></li>
+<li><a class="reference internal" href="#1.2-Data:-near-i.i.d.-split-vs-temporal-split">1.2 Data: near-i.i.d. split vs temporal split</a></li>
+<li><a class="reference internal" href="#1.3-Running-MIAs-on-both-kinds-of-evaluation-datasets">1.3 Running MIAs on both kinds of evaluation datasets</a></li>
+<li><a class="reference internal" href="#1.4-Exhibiting-the-bias-with-a-blind-classifier">1.4 Exhibiting the bias with a blind classifier</a></li>
+<li><a class="reference internal" href="#1.5-How-to-read-the-blind-classifier">1.5 How to read the blind classifier</a></li>
+<li><a class="reference internal" href="#1.6-Good-practices">1.6 Good practices</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#2.-Similarity-between-individual-members-and-non-members:-what-counts-as-membership?">2. Similarity between individual members and non-members: what counts as membership?</a><ul>
+<li><a class="reference internal" href="#2.1-The-problem">2.1 The problem</a></li>
+<li><a class="reference internal" href="#2.2-Example:-filtering-non-members-by-n-gram-overlap">2.2 Example: filtering non-members by n-gram overlap</a></li>
+<li><a class="reference internal" href="#2.3-Good-practices">2.3 Good practices</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#3.-Choice-of-metrics-and-size-of-the-evaluation-dataset">3. Choice of metrics and size of the evaluation dataset</a><ul>
+<li><a class="reference internal" href="#3.1-The-problem">3.1 The problem</a></li>
+<li><a class="reference internal" href="#3.2-TPR-at-low-FPR-requires-many-non-members">3.2 TPR at low FPR requires many non-members</a></li>
+<li><a class="reference internal" href="#3.3-Standard-errors,-confidence-intervals-and-p-values">3.3 Standard errors, confidence intervals and p-values</a></li>
+<li><a class="reference internal" href="#3.4-Good-practices">3.4 Good practices</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#4.-Checklist">4. Checklist</a></li>
+<li><a class="reference internal" href="#References">References</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div>
+<script>
+  document.body.dataset.theme = localStorage.getItem("theme") || "light";
+</script>
+<script src="../_static/documentation_options.js?v=16b3210e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="../_static/guidance.js?v=1ffff9c5"></script>
+    <script src="../_static/translations.js?v=e6b791cb"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

@@ -1,0 +1,18 @@
+..
+   SPDX-FileCopyrightText: 2026 PANAME Consortium (ANSSI, CNIL, Inria and PEReN)
+..
+   SPDX-License-Identifier: MIT
+
+paname.utils.resampling
+=======================
+
+.. automodule:: paname.utils.resampling
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      indices_to_mask
+      resampling_indices_strict_half
+   
