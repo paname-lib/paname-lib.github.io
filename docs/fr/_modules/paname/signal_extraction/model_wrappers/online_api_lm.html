@@ -495,6 +495,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.model_wrappers.base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ActualCausalLogProbsWrapper</span><span class="p">,</span>
     <span class="n">LossModelWrapper</span><span class="p">,</span>
+    <span class="n">ModelWrapperBase</span><span class="p">,</span>
     <span class="n">TopKCausalLogProbsWrapper</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.model_wrappers.text_generation_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_token_id_row</span>
@@ -520,6 +521,7 @@
 <div class="viewcode-block" id="OpenAICompatibleLLMWrapper">
 <a class="viewcode-back" href="../../../../objects/model_wrapper.html#paname.signal_extraction.model_wrappers.online_api_lm.OpenAICompatibleLLMWrapper">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">OpenAICompatibleLLMWrapper</span><span class="p">(</span>
+    <span class="n">ModelWrapperBase</span><span class="p">,</span>
     <span class="n">LossModelWrapper</span><span class="p">[</span><span class="n">TextBatch</span><span class="p">],</span>
     <span class="n">ActualCausalLogProbsWrapper</span><span class="p">[</span><span class="n">TextBatch</span><span class="p">],</span>
     <span class="n">TopKCausalLogProbsWrapper</span><span class="p">[</span><span class="n">TextBatch</span><span class="p">],</span>

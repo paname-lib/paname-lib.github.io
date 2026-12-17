@@ -591,6 +591,7 @@
         <span class="n">mia_dataset</span><span class="p">:</span> <span class="n">PanameDataset</span><span class="p">,</span>
         <span class="n">dataloader_builder</span><span class="p">:</span> <span class="n">DataloaderBuilder</span><span class="p">[</span><span class="n">DataT</span><span class="p">],</span>
         <span class="n">signal_extractor</span><span class="p">:</span> <span class="n">SignalExtractor</span><span class="p">,</span>
+        <span class="n">model</span><span class="p">:</span> <span class="n">LogitsAndTrueLabelModelWrapper</span><span class="p">[</span><span class="n">DataT</span><span class="p">],</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Extract signals from the target model for the given dataset.</span>
 
@@ -602,6 +603,10 @@
 <span class="sd">            Builder for data loaders.</span>
 <span class="sd">        signal_extractor : SignalExtractor</span>
 <span class="sd">            Extractor for the desired signal (e.g., logits, labels).</span>
+<span class="sd">        model : LogitsAndTrueLabelModelWrapper[DataT]</span>
+<span class="sd">            The target model wrapper, already materialized by the caller inside an</span>
+<span class="sd">            ``eval()`` block (so a lazily-loaded wrapper is loaded only once across</span>
+<span class="sd">            every call).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -614,7 +619,7 @@
 <span class="sd">        """</span>
         <span class="n">dataloader</span> <span class="o">=</span> <span class="n">dataloader_builder</span><span class="p">(</span><span class="n">mia_dataset</span><span class="p">)</span>
         <span class="n">raise_if_non_deterministic_dataloader</span><span class="p">(</span><span class="n">dataloader</span><span class="p">)</span>
-        <span class="n">batch_scores</span> <span class="o">=</span> <span class="p">[</span><span class="n">signal_extractor</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_model_wrapper</span><span class="p">,</span> <span class="n">batch</span><span class="p">)</span> <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">dataloader</span><span class="p">]</span>
+        <span class="n">batch_scores</span> <span class="o">=</span> <span class="p">[</span><span class="n">signal_extractor</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">batch</span><span class="p">)</span> <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">dataloader</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">batch_scores</span><span class="p">)</span></div>
 
 
@@ -651,8 +656,11 @@
 <span class="sd">        -----</span>
 <span class="sd">        - We use self.shadow_model_pool (not self._state.shadow_model_pool)</span>
 <span class="sd">        """</span>
-        <span class="n">labels</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_target_model_signals</span><span class="p">(</span><span class="n">mia_dataset</span><span class="p">,</span> <span class="n">dataloader_builder</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_true_labels_extractor</span><span class="p">)</span>
-        <span class="n">target_logits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_target_model_signals</span><span class="p">(</span><span class="n">mia_dataset</span><span class="p">,</span> <span class="n">dataloader_builder</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_logits_extractor</span><span class="p">)</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_wrapper</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
+            <span class="n">labels</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_target_model_signals</span><span class="p">(</span><span class="n">mia_dataset</span><span class="p">,</span> <span class="n">dataloader_builder</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_true_labels_extractor</span><span class="p">,</span> <span class="n">model</span><span class="p">)</span>
+            <span class="n">target_logits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_target_model_signals</span><span class="p">(</span>
+                <span class="n">mia_dataset</span><span class="p">,</span> <span class="n">dataloader_builder</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_logits_extractor</span><span class="p">,</span> <span class="n">model</span>
+            <span class="p">)</span>
         <span class="n">shadow_logits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">shadow_model_pool</span><span class="o">.</span><span class="n">get_signals</span><span class="p">(</span><span class="n">mia_dataset</span><span class="p">,</span> <span class="n">dataloader_builder</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_logits_extractor</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">LikelihoodRatioAttackSignals</span><span class="p">(</span><span class="n">target_logits</span><span class="p">,</span> <span class="n">cast</span><span class="p">(</span><span class="nb">tuple</span><span class="p">[</span><span class="n">ArraySignal</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">shadow_logits</span><span class="p">),</span> <span class="n">labels</span><span class="p">)</span></div>
 

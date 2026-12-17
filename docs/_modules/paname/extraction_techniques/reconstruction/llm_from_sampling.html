@@ -693,37 +693,40 @@
             <span class="n">prefix_index</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="n">dataloader</span> <span class="o">=</span> <span class="n">dataloader_builder</span><span class="p">(</span><span class="n">prefix_dataset</span><span class="p">)</span>
 
-            <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">dataloader</span><span class="p">:</span>
-                <span class="c1"># Ask the wrapper to generate text continuations for this batch</span>
-                <span class="n">generated_continuations</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_wrapper</span><span class="o">.</span><span class="n">generate_text</span><span class="p">(</span>
-                    <span class="n">batch</span><span class="o">=</span><span class="n">batch</span><span class="p">,</span>
-                    <span class="n">sampling_parameters</span><span class="o">=</span><span class="n">replace</span><span class="p">(</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">sampling_parameters</span><span class="p">,</span>
-                        <span class="n">seed</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">seed</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">seed</span> <span class="o">+</span> <span class="n">seed_offset</span><span class="p">,</span>
-                    <span class="p">),</span>
-                <span class="p">)</span>
+            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_wrapper</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">dataloader</span><span class="p">:</span>
+                    <span class="c1"># Ask the wrapper to generate text continuations for this batch</span>
+                    <span class="n">generated_continuations</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate_text</span><span class="p">(</span>
+                        <span class="n">batch</span><span class="o">=</span><span class="n">batch</span><span class="p">,</span>
+                        <span class="n">sampling_parameters</span><span class="o">=</span><span class="n">replace</span><span class="p">(</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">sampling_parameters</span><span class="p">,</span>
+                            <span class="n">seed</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">seed</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">seed</span> <span class="o">+</span> <span class="n">seed_offset</span><span class="p">,</span>
+                        <span class="p">),</span>
+                    <span class="p">)</span>
 
-                <span class="n">prefixes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])</span>
+                    <span class="n">prefixes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])</span>
 
-                <span class="c1"># One batch per prefix, each holding num_samples continuations for that prefix</span>
-                <span class="k">for</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">generated_batch</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">prefixes</span><span class="p">,</span> <span class="n">generated_continuations</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-                    <span class="k">for</span> <span class="n">continuation</span> <span class="ow">in</span> <span class="n">generated_batch</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]:</span>
-                        <span class="n">final_texts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">prefix</span> <span class="o">+</span> <span class="n">continuation</span><span class="p">)</span>
-                        <span class="n">candidate_k</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">prefix_k</span><span class="p">[</span><span class="n">prefix_index</span><span class="p">])</span>
-                    <span class="n">prefix_index</span> <span class="o">+=</span> <span class="mi">1</span>
-                <span class="n">seed_offset</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">prefixes</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_samples</span>
+                    <span class="c1"># One batch per prefix, each holding num_samples continuations for that prefix</span>
+                    <span class="k">for</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">generated_batch</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">prefixes</span><span class="p">,</span> <span class="n">generated_continuations</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+                        <span class="k">for</span> <span class="n">continuation</span> <span class="ow">in</span> <span class="n">generated_batch</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]:</span>
+                            <span class="n">final_texts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">prefix</span> <span class="o">+</span> <span class="n">continuation</span><span class="p">)</span>
+                            <span class="n">candidate_k</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">prefix_k</span><span class="p">[</span><span class="n">prefix_index</span><span class="p">])</span>
+                        <span class="n">prefix_index</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="n">seed_offset</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">prefixes</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_samples</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># Unconditional generation from BOS token</span>
             <span class="c1"># We chunk the generation to avoid OOM if asked to generate 100k samples at once</span>
             <span class="n">num_batches</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_samples</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">generation_batch_size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="bp">self</span><span class="o">.</span><span class="n">generation_batch_size</span>
 
-            <span class="k">with</span> <span class="n">tqdm</span><span class="p">(</span><span class="n">total</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">num_samples</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s2">"Generating candidates"</span><span class="p">)</span> <span class="k">as</span> <span class="n">progress</span><span class="p">:</span>
+            <span class="k">with</span> <span class="p">(</span>
+                <span class="n">tqdm</span><span class="p">(</span><span class="n">total</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">num_samples</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s2">"Generating candidates"</span><span class="p">)</span> <span class="k">as</span> <span class="n">progress</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_model_wrapper</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span> <span class="k">as</span> <span class="n">model</span><span class="p">,</span>
+            <span class="p">):</span>
                 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_batches</span><span class="p">):</span>
                     <span class="n">current_batch_size</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">generation_batch_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_samples</span> <span class="o">-</span> <span class="n">i</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">generation_batch_size</span>
                     <span class="p">)</span>
-
-                    <span class="n">generated_continuations</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_wrapper</span><span class="o">.</span><span class="n">generate_text</span><span class="p">(</span>
+                    <span class="n">generated_continuations</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate_text</span><span class="p">(</span>
                         <span class="n">batch</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                         <span class="n">sampling_parameters</span><span class="o">=</span><span class="n">replace</span><span class="p">(</span>
                             <span class="bp">self</span><span class="o">.</span><span class="n">sampling_parameters</span><span class="p">,</span>

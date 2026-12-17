@@ -508,17 +508,23 @@
 <tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EmbeddingsModelWrapper" title="paname.signal_extraction.model_wrappers.base.EmbeddingsModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EmbeddingsModelWrapper</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Protocol for embeddings model wrappers.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.FinishReasons" title="paname.signal_extraction.model_wrappers.base.FinishReasons"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FinishReasons</span></code></a>(*values)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Protocol for model wrappers that expose an <code class="docutils literal notranslate"><span class="pre">eval()</span></code> lifecycle context.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.FinishReasons" title="paname.signal_extraction.model_wrappers.base.FinishReasons"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FinishReasons</span></code></a>(*values)</p></td>
 <td><p>Why a generated sequence stopped.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper" title="paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ImageGenerationWrapper</span></code></a>(*args, **kwargs)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper" title="paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ImageGenerationWrapper</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Protocol for model wrappers that can generate images, from text or unconditionally.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.InformedAdversaryModelWrapper" title="paname.signal_extraction.model_wrappers.base.InformedAdversaryModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InformedAdversaryModelWrapper</span></code></a>(*args, **kwargs)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.InformedAdversaryModelWrapper" title="paname.signal_extraction.model_wrappers.base.InformedAdversaryModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InformedAdversaryModelWrapper</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Protocol for models supporting the informed adversary reconstruction attack.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.InputShapeModelWrapper" title="paname.signal_extraction.model_wrappers.base.InputShapeModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InputShapeModelWrapper</span></code></a>(*args, **kwargs)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.InputShapeModelWrapper" title="paname.signal_extraction.model_wrappers.base.InputShapeModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InputShapeModelWrapper</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Protocol for model wrappers that can report the shape of their input samples.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper" title="paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LazyLoadModelWrapper</span></code></a>(model_loader, model_wrapper)</p></td>
+<td><p>A model wrapper that materializes its underlying model on demand.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LogitsAndTrueLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.LogitsAndTrueLabelModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogitsAndTrueLabelModelWrapper</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Protocol for models providing access to both logits and ground truth labels.</p></td>
@@ -535,25 +541,28 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.MaskedLMEnergyModelWrapper" title="paname.signal_extraction.model_wrappers.base.MaskedLMEnergyModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MaskedLMEnergyModelWrapper</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Protocol for masked language model energy wrappers.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ParameterModelWrapper" title="paname.signal_extraction.model_wrappers.base.ParameterModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ParameterModelWrapper</span></code></a>(*args, **kwargs)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase" title="paname.signal_extraction.model_wrappers.base.ModelWrapperBase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ModelWrapperBase</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Base class for concrete model wrappers exposing an <code class="docutils literal notranslate"><span class="pre">eval()</span></code> lifecycle.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ParameterModelWrapper" title="paname.signal_extraction.model_wrappers.base.ParameterModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ParameterModelWrapper</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Protocol for model wrappers that can access model parameters.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.PredictedLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.PredictedLabelModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PredictedLabelModelWrapper</span></code></a>(*args, **kwargs)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.PredictedLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.PredictedLabelModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PredictedLabelModelWrapper</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Protocol for model wrappers that can return the predicted labels of a batch.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.TextGenerationWrapper" title="paname.signal_extraction.model_wrappers.base.TextGenerationWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TextGenerationWrapper</span></code></a>(*args, **kwargs)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.TextGenerationWrapper" title="paname.signal_extraction.model_wrappers.base.TextGenerationWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TextGenerationWrapper</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Protocol for model wrappers that can generate text, conditionally or unconditionally.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.TopKCausalLogProbsWrapper" title="paname.signal_extraction.model_wrappers.base.TopKCausalLogProbsWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TopKCausalLogProbsWrapper</span></code></a>(*args, **kwargs)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.TopKCausalLogProbsWrapper" title="paname.signal_extraction.model_wrappers.base.TopKCausalLogProbsWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TopKCausalLogProbsWrapper</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Protocol for per-position top-k log probabilities model wrappers.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.TrueAndPredictedLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.TrueAndPredictedLabelModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrueAndPredictedLabelModelWrapper</span></code></a>(*args, ...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.TrueAndPredictedLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.TrueAndPredictedLabelModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrueAndPredictedLabelModelWrapper</span></code></a>(*args, ...)</p></td>
 <td><p>Protocol for models providing access to both predicted labels and ground truth labels.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.TrueLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.TrueLabelModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrueLabelModelWrapper</span></code></a>(*args, **kwargs)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.TrueLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.TrueLabelModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrueLabelModelWrapper</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Protocol for model wrappers that can return the ground-truth labels of a batch.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.WhiteBoxPredictionModelWrapper" title="paname.signal_extraction.model_wrappers.base.WhiteBoxPredictionModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WhiteBoxPredictionModelWrapper</span></code></a>(*args, **kwargs)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.WhiteBoxPredictionModelWrapper" title="paname.signal_extraction.model_wrappers.base.WhiteBoxPredictionModelWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WhiteBoxPredictionModelWrapper</span></code></a>(*args, **kwargs)</p></td>
 <td><p>Protocol for models providing full access to their parameters and gradients.</p></td>
 </tr>
 </tbody>
@@ -579,7 +588,7 @@
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">ActualCausalLogProbsWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#ActualCausalLogProbsWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
 <p>Protocol for actual token log probabilities model wrappers.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper._abc_impl">
@@ -614,7 +623,7 @@ batch.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.AllParametersGradientModelWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">AllParametersGradientModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#AllParametersGradientModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.AllParametersGradientModelWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
 <p>Protocol for model wrappers that compute the loss gradient w.r.t. all parameters.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.AllParametersGradientModelWrapper._abc_impl">
@@ -648,7 +657,7 @@ batch.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.AllParametersGradientReconstructionErrorModelWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">AllParametersGradientReconstructionErrorModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#AllParametersGradientReconstructionErrorModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.AllParametersGradientReconstructionErrorModelWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
 <p>Protocol for wrappers exposing the gradient-reconstruction error w.r.t. all parameters.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.AllParametersGradientReconstructionErrorModelWrapper._abc_impl">
@@ -694,7 +703,7 @@ to the provided error function.</p></li>
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.CausalLogitsModelWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">CausalLogitsModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#CausalLogitsModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.CausalLogitsModelWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
 <p>Protocol for causal logits model wrappers.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.CausalLogitsModelWrapper._abc_impl">
@@ -729,7 +738,7 @@ batch.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.EmbeddingsModelWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">EmbeddingsModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#EmbeddingsModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.EmbeddingsModelWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
 <p>Protocol for embeddings model wrappers.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.EmbeddingsModelWrapper._abc_impl">
@@ -761,6 +770,34 @@ batch.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">EvaluableModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#EvaluableModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="Lien vers cette définition">¶</a></dt>
+<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></p>
+<p>Protocol for model wrappers that expose an <code class="docutils literal notranslate"><span class="pre">eval()</span></code> lifecycle context.</p>
+<p><code class="docutils literal notranslate"><span class="pre">eval()</span></code> yields the wrapped model (typed as <code class="docutils literal notranslate"><span class="pre">Self</span></code>) so callers keep full
+static knowledge of the wrapped model’s capabilities inside a
+<code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">...</span> <span class="pre">eval()</span> <span class="pre">as</span> <span class="pre">model:</span></code> block. Every capability Protocol and
+<a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase" title="paname.signal_extraction.model_wrappers.base.ModelWrapperBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModelWrapperBase</span></code></a> implement it.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper._abc_impl">
+<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper._abc_impl" title="Lien vers cette définition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper._is_protocol">
+<span class="sig-name descname"><span class="pre">_is_protocol</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper._is_protocol" title="Lien vers cette définition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#EvaluableModelWrapper.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper.eval" title="Lien vers cette définition">¶</a></dt>
+<dd><dl class="field-list simple">
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.FinishReasons">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">FinishReasons</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#FinishReasons"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.FinishReasons" title="Lien vers cette définition">¶</a></dt>
 <dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
@@ -781,7 +818,7 @@ batch.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">ImageGenerationWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#ImageGenerationWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">ImageBatchT</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">ImageBatchT</span></code>]</p>
 <p>Protocol for model wrappers that can generate images, from text or unconditionally.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper._abc_impl">
@@ -847,7 +884,7 @@ labels and to the per-sample input dimensions, all required by
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.InputShapeModelWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">InputShapeModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#InputShapeModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.InputShapeModelWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
 <p>Protocol for model wrappers that can report the shape of their input samples.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.InputShapeModelWrapper._abc_impl">
@@ -879,6 +916,65 @@ labels and to the per-sample input dimensions, all required by
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">LazyLoadModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_loader</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#LazyLoadModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper" title="Lien vers cette définition">¶</a></dt>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase" title="paname.signal_extraction.model_wrappers.base.ModelWrapperBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModelWrapperBase</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">LocalModelT</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">WrappedModelT</span></code>]</p>
+<p>A model wrapper that materializes its underlying model on demand.</p>
+<p>The raw model is loaded (via <code class="docutils literal notranslate"><span class="pre">model_loader</span></code>) and wrapped (via
+<code class="docutils literal notranslate"><span class="pre">model_wrapper</span></code>) the first time it is needed inside an <code class="docutils literal notranslate"><span class="pre">eval()</span></code> block, and
+released once the reference count returns to zero.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper._abc_impl">
+<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper._abc_impl" title="Lien vers cette définition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper._is_protocol">
+<span class="sig-name descname"><span class="pre">_is_protocol</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper._is_protocol" title="Lien vers cette définition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper._model">
+<span class="sig-name descname"><span class="pre">_model</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">WrappedModelT</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper._model" title="Lien vers cette définition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper._refcount">
+<span class="sig-name descname"><span class="pre">_refcount</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper._refcount" title="Lien vers cette définition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#LazyLoadModelWrapper.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.eval" title="Lien vers cette définition">¶</a></dt>
+<dd><p>Enter the evaluation lifecycle, yielding the materialized underlying model.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.post_evaluation">
+<span class="sig-name descname"><span class="pre">post_evaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#LazyLoadModelWrapper.post_evaluation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.post_evaluation" title="Lien vers cette définition">¶</a></dt>
+<dd><p>Hook run when leaving the <code class="docutils literal notranslate"><span class="pre">eval()</span></code> block, receiving the wrapper returned
+by <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.pre_evaluation" title="paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.pre_evaluation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pre_evaluation()</span></code></a>. The default is a no-op.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.pre_evaluation">
+<span class="sig-name descname"><span class="pre">pre_evaluation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#LazyLoadModelWrapper.pre_evaluation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.pre_evaluation" title="Lien vers cette définition">¶</a></dt>
+<dd><p>Hook run before entering the <code class="docutils literal notranslate"><span class="pre">eval()</span></code> block.</p>
+<p>Returns the model wrapper extraction code should use inside the block.
+The default returns <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LogitsAndTrueLabelModelWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">LogitsAndTrueLabelModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#LogitsAndTrueLabelModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.LogitsAndTrueLabelModelWrapper" title="Lien vers cette définition">¶</a></dt>
 <dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LogitsModelWrapper" title="paname.signal_extraction.model_wrappers.base.LogitsModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">LogitsModelWrapper</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>], <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.TrueLabelModelWrapper" title="paname.signal_extraction.model_wrappers.base.TrueLabelModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrueLabelModelWrapper</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>], <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
@@ -898,7 +994,7 @@ labels and to the per-sample input dimensions, all required by
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LogitsModelWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">LogitsModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#LogitsModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.LogitsModelWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
 <p>Protocol for logits model wrappers.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LogitsModelWrapper._abc_impl">
@@ -932,7 +1028,7 @@ labels and to the per-sample input dimensions, all required by
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LossGradientModelWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">LossGradientModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#LossGradientModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.LossGradientModelWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
 <p>Protocol for loss gradient model wrappers.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LossGradientModelWrapper._abc_impl">
@@ -966,7 +1062,7 @@ labels and to the per-sample input dimensions, all required by
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LossModelWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">LossModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#LossModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.LossModelWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
 <p>Protocol for loss model wrappers.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.LossModelWrapper._abc_impl">
@@ -1002,7 +1098,7 @@ Note that BatchT are required to incorporate both features &amp; labels to compu
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.MaskedLMEnergyModelWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">MaskedLMEnergyModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#MaskedLMEnergyModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.MaskedLMEnergyModelWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
 <p>Protocol for masked language model energy wrappers.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.MaskedLMEnergyModelWrapper._abc_impl">
@@ -1048,9 +1144,61 @@ under the model.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.ModelWrapperBase">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">ModelWrapperBase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#ModelWrapperBase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase" title="Lien vers cette définition">¶</a></dt>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a></p>
+<p>Base class for concrete model wrappers exposing an <code class="docutils literal notranslate"><span class="pre">eval()</span></code> lifecycle.</p>
+<p><code class="docutils literal notranslate"><span class="pre">eval()</span></code> yields the wrapper itself by default (so extraction code can run
+its <code class="docutils literal notranslate"><span class="pre">get_*</span></code> methods off the returned wrapper). Wrappers that defer
+materializing the underlying model (e.g. <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper" title="paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">LazyLoadModelWrapper</span></code></a>)
+override the pre/post hooks to load and release it around the <code class="docutils literal notranslate"><span class="pre">eval()</span></code>
+block.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.ModelWrapperBase._abc_impl">
+<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase._abc_impl" title="Lien vers cette définition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.ModelWrapperBase._is_protocol">
+<span class="sig-name descname"><span class="pre">_is_protocol</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase._is_protocol" title="Lien vers cette définition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.ModelWrapperBase.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#ModelWrapperBase.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase.eval" title="Lien vers cette définition">¶</a></dt>
+<dd><p>Enter the evaluation lifecycle of the wrapped model.</p>
+<p>Extraction code should call the model’s signal-extraction methods inside a
+<code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">wrapper.eval()</span> <span class="pre">as</span> <span class="pre">model:</span></code> block so lazily-loaded wrappers
+materialize their underlying model exactly when it is needed.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.ModelWrapperBase.post_evaluation">
+<span class="sig-name descname"><span class="pre">post_evaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_wrapper</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#ModelWrapperBase.post_evaluation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase.post_evaluation" title="Lien vers cette définition">¶</a></dt>
+<dd><p>Hook run when leaving the <code class="docutils literal notranslate"><span class="pre">eval()</span></code> block, receiving the wrapper returned
+by <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase.pre_evaluation" title="paname.signal_extraction.model_wrappers.base.ModelWrapperBase.pre_evaluation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pre_evaluation()</span></code></a>. The default is a no-op.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.ModelWrapperBase.pre_evaluation">
+<span class="sig-name descname"><span class="pre">pre_evaluation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#ModelWrapperBase.pre_evaluation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase.pre_evaluation" title="Lien vers cette définition">¶</a></dt>
+<dd><p>Hook run before entering the <code class="docutils literal notranslate"><span class="pre">eval()</span></code> block.</p>
+<p>Returns the model wrapper extraction code should use inside the block.
+The default returns <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.ParameterModelWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">ParameterModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#ParameterModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.ParameterModelWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></p>
 <p>Protocol for model wrappers that can access model parameters.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.ParameterModelWrapper._abc_impl">
@@ -1081,7 +1229,7 @@ under the model.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.PredictedLabelModelWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">PredictedLabelModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#PredictedLabelModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.PredictedLabelModelWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
 <p>Protocol for model wrappers that can return the predicted labels of a batch.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.PredictedLabelModelWrapper._abc_impl">
@@ -1116,7 +1264,7 @@ under the model.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.TextGenerationWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">TextGenerationWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#TextGenerationWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.TextGenerationWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></p>
 <p>Protocol for model wrappers that can generate text, conditionally or unconditionally.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.TextGenerationWrapper._abc_impl">
@@ -1213,7 +1361,7 @@ ran out of <code class="docutils literal notranslate"><span class="pre">max_new_
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.TopKCausalLogProbsWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">TopKCausalLogProbsWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#TopKCausalLogProbsWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.TopKCausalLogProbsWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
 <p>Protocol for per-position top-k log probabilities model wrappers.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.TopKCausalLogProbsWrapper._abc_impl">
@@ -1282,7 +1430,7 @@ actually observed token.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.TrueLabelModelWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">paname.signal_extraction.model_wrappers.base.</span></span><span class="sig-name descname"><span class="pre">TrueLabelModelWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/signal_extraction/model_wrappers/base.html#TrueLabelModelWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.signal_extraction.model_wrappers.base.TrueLabelModelWrapper" title="Lien vers cette définition">¶</a></dt>
-<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
+<dd><p>Bases : <a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper" title="paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">BatchT_contra</span></code>]</p>
 <p>Protocol for model wrappers that can return the ground-truth labels of a batch.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="paname.signal_extraction.model_wrappers.base.TrueLabelModelWrapper._abc_impl">
@@ -1424,6 +1572,12 @@ actually observed token.</p>
 <li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EmbeddingsModelWrapper.get_embeddings"><code class="docutils literal notranslate"><span class="pre">EmbeddingsModelWrapper.get_embeddings()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper"><code class="docutils literal notranslate"><span class="pre">EvaluableModelWrapper</span></code></a><ul>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper._abc_impl"><code class="docutils literal notranslate"><span class="pre">EvaluableModelWrapper._abc_impl</span></code></a></li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper._is_protocol"><code class="docutils literal notranslate"><span class="pre">EvaluableModelWrapper._is_protocol</span></code></a></li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper.eval"><code class="docutils literal notranslate"><span class="pre">EvaluableModelWrapper.eval()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.FinishReasons"><code class="docutils literal notranslate"><span class="pre">FinishReasons</span></code></a><ul>
 <li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.FinishReasons.finishes_because_of_eos"><code class="docutils literal notranslate"><span class="pre">FinishReasons.finishes_because_of_eos</span></code></a></li>
 <li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.FinishReasons.finishes_because_of_max_tokens"><code class="docutils literal notranslate"><span class="pre">FinishReasons.finishes_because_of_max_tokens</span></code></a></li>
@@ -1444,6 +1598,16 @@ actually observed token.</p>
 <li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.InputShapeModelWrapper._abc_impl"><code class="docutils literal notranslate"><span class="pre">InputShapeModelWrapper._abc_impl</span></code></a></li>
 <li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.InputShapeModelWrapper._is_protocol"><code class="docutils literal notranslate"><span class="pre">InputShapeModelWrapper._is_protocol</span></code></a></li>
 <li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.InputShapeModelWrapper.get_input_shape"><code class="docutils literal notranslate"><span class="pre">InputShapeModelWrapper.get_input_shape()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper"><code class="docutils literal notranslate"><span class="pre">LazyLoadModelWrapper</span></code></a><ul>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper._abc_impl"><code class="docutils literal notranslate"><span class="pre">LazyLoadModelWrapper._abc_impl</span></code></a></li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper._is_protocol"><code class="docutils literal notranslate"><span class="pre">LazyLoadModelWrapper._is_protocol</span></code></a></li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper._model"><code class="docutils literal notranslate"><span class="pre">LazyLoadModelWrapper._model</span></code></a></li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper._refcount"><code class="docutils literal notranslate"><span class="pre">LazyLoadModelWrapper._refcount</span></code></a></li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.eval"><code class="docutils literal notranslate"><span class="pre">LazyLoadModelWrapper.eval()</span></code></a></li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.post_evaluation"><code class="docutils literal notranslate"><span class="pre">LazyLoadModelWrapper.post_evaluation()</span></code></a></li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.pre_evaluation"><code class="docutils literal notranslate"><span class="pre">LazyLoadModelWrapper.pre_evaluation()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.LogitsAndTrueLabelModelWrapper"><code class="docutils literal notranslate"><span class="pre">LogitsAndTrueLabelModelWrapper</span></code></a><ul>
@@ -1473,6 +1637,14 @@ actually observed token.</p>
 <li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.MaskedLMEnergyModelWrapper._abc_impl"><code class="docutils literal notranslate"><span class="pre">MaskedLMEnergyModelWrapper._abc_impl</span></code></a></li>
 <li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.MaskedLMEnergyModelWrapper._is_protocol"><code class="docutils literal notranslate"><span class="pre">MaskedLMEnergyModelWrapper._is_protocol</span></code></a></li>
 <li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.MaskedLMEnergyModelWrapper.get_masked_lm_energy"><code class="docutils literal notranslate"><span class="pre">MaskedLMEnergyModelWrapper.get_masked_lm_energy()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase"><code class="docutils literal notranslate"><span class="pre">ModelWrapperBase</span></code></a><ul>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase._abc_impl"><code class="docutils literal notranslate"><span class="pre">ModelWrapperBase._abc_impl</span></code></a></li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase._is_protocol"><code class="docutils literal notranslate"><span class="pre">ModelWrapperBase._is_protocol</span></code></a></li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase.eval"><code class="docutils literal notranslate"><span class="pre">ModelWrapperBase.eval()</span></code></a></li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase.post_evaluation"><code class="docutils literal notranslate"><span class="pre">ModelWrapperBase.post_evaluation()</span></code></a></li>
+<li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ModelWrapperBase.pre_evaluation"><code class="docutils literal notranslate"><span class="pre">ModelWrapperBase.pre_evaluation()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#paname.signal_extraction.model_wrappers.base.ParameterModelWrapper"><code class="docutils literal notranslate"><span class="pre">ParameterModelWrapper</span></code></a><ul>

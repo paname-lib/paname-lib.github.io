@@ -642,13 +642,12 @@
 <span class="sd">            - `reference_model_signal`: same signal for the reference model on the same samples.</span>
 <span class="sd">              Shape: `(n_samples,)`.</span>
 <span class="sd">        """</span>
-        <span class="n">target_signal</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_signal_extractor</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_model_wrapper</span><span class="p">,</span> <span class="n">batch</span><span class="p">)</span> <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">dataloader_builder</span><span class="p">(</span><span class="n">mia_dataset</span><span class="p">)</span>
-        <span class="p">]</span>
-        <span class="n">reference_signal</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_signal_extractor</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_reference_model_wrapper</span><span class="p">,</span> <span class="n">batch</span><span class="p">)</span>
-            <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">dataloader_builder</span><span class="p">(</span><span class="n">mia_dataset</span><span class="p">)</span>
-        <span class="p">]</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_wrapper</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
+            <span class="n">target_signal</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_signal_extractor</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">batch</span><span class="p">)</span> <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">dataloader_builder</span><span class="p">(</span><span class="n">mia_dataset</span><span class="p">)]</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_reference_model_wrapper</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span> <span class="k">as</span> <span class="n">reference_model</span><span class="p">:</span>
+            <span class="n">reference_signal</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_signal_extractor</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">reference_model</span><span class="p">,</span> <span class="n">batch</span><span class="p">)</span> <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">dataloader_builder</span><span class="p">(</span><span class="n">mia_dataset</span><span class="p">)</span>
+            <span class="p">]</span>
 
         <span class="k">return</span> <span class="n">ReferenceBasedSignals</span><span class="p">(</span>
             <span class="n">target_model_signal</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">target_signal</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>

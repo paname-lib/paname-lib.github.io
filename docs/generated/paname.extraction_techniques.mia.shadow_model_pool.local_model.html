@@ -490,6 +490,12 @@
 models the user has already trained on their own infrastructure (provided as
 file paths plus a loader and a wrapper) for use by shadow-model-based attacks
 such as LiRA, RMIA and the shadow attack-model MIA.</p>
+<p>Shadow models are loaded through the same <code class="docutils literal notranslate"><span class="pre">eval()</span></code> lifecycle as the target
+model: a <a class="reference internal" href="paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper" title="paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">LazyLoadModelWrapper</span></code></a>
+is materialized per shadow model at pool initialization, and
+<a class="reference internal" href="#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool.get_model_signals" title="paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool.get_model_signals"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_model_signals()</span></code></a> queries each model inside its
+<code class="docutils literal notranslate"><span class="pre">eval()</span></code> block, deferring the disk read and wrapping to inside the lifecycle
+block and releasing the model when the block exits.</p>
 <p class="rubric">Classes</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
@@ -514,8 +520,9 @@ paths and loaders to Paname.</p>
 <li><p><strong>model_paths</strong> (<em>list</em><em> of </em><em>Path</em>) – List of file paths to the saved shadow models.</p></li>
 <li><p><strong>model_loader</strong> (<em>Callable</em><em>[</em><em>[</em><em>Path</em><em>]</em><em>, </em><em>LocalModelT</em><em>]</em>) – A function that loads a model from a given path.</p></li>
 <li><p><strong>model_wrapper</strong> (<em>Callable</em><em>[</em><em>[</em><em>LocalModelT</em><em>]</em><em>, </em><em>WrappedModelT</em><em>]</em>) – A function that wraps the loaded model into a Paname-compatible format
-(e.g., a Huggingface wrapper, a Sklearn wrapper, etc.) that may inherit
-from ModelWrapperT (e.g., LossModelWrapper, LogitsModelWrapper).</p></li>
+(e.g., a Huggingface wrapper, a Sklearn wrapper, etc.). Must produce a
+<code class="xref py py-class docutils literal notranslate"><span class="pre">ModelWrapperBase</span></code> subclass so that the lazy loader can expose it
+through its <code class="docutils literal notranslate"><span class="pre">eval()</span></code> lifecycle.</p></li>
 <li><p><strong>resampling_details</strong> (<a class="reference internal" href="paname.extraction_techniques.mia.shadow_model_pool.base.html#paname.extraction_techniques.mia.shadow_model_pool.base.ResamplingDetails" title="paname.extraction_techniques.mia.shadow_model_pool.base.ResamplingDetails"><em>ResamplingDetails</em></a>) – Inherited from AbstractShadowModelPool. Contains the masks and
 resampling strategy used during the training of these models.</p></li>
 </ul>
@@ -536,12 +543,22 @@ the resampling masks), MIAs will silently fail.</p>
 <span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool._abc_impl" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool._shadow_wrappers">
+<span class="sig-name descname"><span class="pre">_shadow_wrappers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper" title="paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper"><span class="pre">LazyLoadModelWrapper</span></a><span class="p"><span class="pre">[</span></span><span class="pre">LocalModelT</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">WrappedModelT</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool._shadow_wrappers" title="Link to this definition">¶</a></dt>
+<dd><p>One lazy wrapper per shadow model, materialized once at init and reused by
+<a class="reference internal" href="#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool.get_model_signals" title="paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool.get_model_signals"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_model_signals()</span></code></a>. Each <code class="docutils literal notranslate"><span class="pre">eval()</span></code> load releases the model on exit.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool.get_model_signals">
 <span class="sig-name descname"><span class="pre">get_model_signals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataloader</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">signal_extractor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/paname/extraction_techniques/mia/shadow_model_pool/local_model.html#LocalModelShadowModelPool.get_model_signals"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool.get_model_signals" title="Link to this definition">¶</a></dt>
 <dd><p>Extract signals for a specific local model.</p>
-<p>This method loads the model from disk, wraps it, and computes signals
-over the provided dataloader.</p>
+<p>This method computes signals over the provided dataloader using the
+per-model <code class="xref py py-class docutils literal notranslate"><span class="pre">LazyLoadModelWrapper</span></code> materialized at pool init. The
+wrapped model is exposed inside an <code class="docutils literal notranslate"><span class="pre">eval()</span></code> lifecycle block (mirroring
+how the target model is queried), so it is a <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelWrapperBase</span></code>
+and is released once the block exits.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -638,6 +655,7 @@ Shape is <cite>(n_samples,)</cite> for scalar signals (e.g. Loss) or
 <li><a class="reference internal" href="#">paname.extraction_techniques.mia.shadow_model_pool.local_model</a><ul>
 <li><a class="reference internal" href="#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool"><code class="docutils literal notranslate"><span class="pre">LocalModelShadowModelPool</span></code></a><ul>
 <li><a class="reference internal" href="#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool._abc_impl"><code class="docutils literal notranslate"><span class="pre">LocalModelShadowModelPool._abc_impl</span></code></a></li>
+<li><a class="reference internal" href="#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool._shadow_wrappers"><code class="docutils literal notranslate"><span class="pre">LocalModelShadowModelPool._shadow_wrappers</span></code></a></li>
 <li><a class="reference internal" href="#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool.get_model_signals"><code class="docutils literal notranslate"><span class="pre">LocalModelShadowModelPool.get_model_signals()</span></code></a></li>
 <li><a class="reference internal" href="#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool.model_loader"><code class="docutils literal notranslate"><span class="pre">LocalModelShadowModelPool.model_loader</span></code></a></li>
 <li><a class="reference internal" href="#paname.extraction_techniques.mia.shadow_model_pool.local_model.LocalModelShadowModelPool.model_paths"><code class="docutils literal notranslate"><span class="pre">LocalModelShadowModelPool.model_paths</span></code></a></li>

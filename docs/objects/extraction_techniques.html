@@ -1687,8 +1687,9 @@ paths and loaders to Paname.</p>
 <li><p><strong>model_paths</strong> (<em>list</em><em> of </em><em>Path</em>) – List of file paths to the saved shadow models.</p></li>
 <li><p><strong>model_loader</strong> (<em>Callable</em><em>[</em><em>[</em><em>Path</em><em>]</em><em>, </em><em>LocalModelT</em><em>]</em>) – A function that loads a model from a given path.</p></li>
 <li><p><strong>model_wrapper</strong> (<em>Callable</em><em>[</em><em>[</em><em>LocalModelT</em><em>]</em><em>, </em><em>WrappedModelT</em><em>]</em>) – A function that wraps the loaded model into a Paname-compatible format
-(e.g., a Huggingface wrapper, a Sklearn wrapper, etc.) that may inherit
-from ModelWrapperT (e.g., LossModelWrapper, LogitsModelWrapper).</p></li>
+(e.g., a Huggingface wrapper, a Sklearn wrapper, etc.). Must produce a
+<code class="xref py py-class docutils literal notranslate"><span class="pre">ModelWrapperBase</span></code> subclass so that the lazy loader can expose it
+through its <code class="docutils literal notranslate"><span class="pre">eval()</span></code> lifecycle.</p></li>
 <li><p><strong>resampling_details</strong> (<a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.base.html#paname.extraction_techniques.mia.shadow_model_pool.base.ResamplingDetails" title="paname.extraction_techniques.mia.shadow_model_pool.base.ResamplingDetails"><em>ResamplingDetails</em></a>) – Inherited from AbstractShadowModelPool. Contains the masks and
 resampling strategy used during the training of these models.</p></li>
 </ul>

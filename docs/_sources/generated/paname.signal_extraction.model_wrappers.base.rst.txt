@@ -19,15 +19,18 @@ paname.signal\_extraction.model\_wrappers.base
       AllParametersGradientReconstructionErrorModelWrapper
       CausalLogitsModelWrapper
       EmbeddingsModelWrapper
+      EvaluableModelWrapper
       FinishReasons
       ImageGenerationWrapper
       InformedAdversaryModelWrapper
       InputShapeModelWrapper
+      LazyLoadModelWrapper
       LogitsAndTrueLabelModelWrapper
       LogitsModelWrapper
       LossGradientModelWrapper
       LossModelWrapper
       MaskedLMEnergyModelWrapper
+      ModelWrapperBase
       ParameterModelWrapper
       PredictedLabelModelWrapper
       TextGenerationWrapper

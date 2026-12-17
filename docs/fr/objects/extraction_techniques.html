@@ -1440,7 +1440,10 @@ Choquette-Choo, C. A., Tramer, F., Carlini, N., &amp; Papernot, N. (2021).
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>model_paths</strong> (<em>list</em><em> of </em><em>Path</em>) – Liste des chemins de fichiers des shadow models sauvegardés.</p></li>
 <li><p><strong>model_loader</strong> (<em>Callable</em><em>[</em><em>[</em><em>Path</em><em>]</em><em>, </em><em>LocalModelT</em><em>]</em>) – Une fonction qui charge un modèle depuis un chemin donné.</p></li>
-<li><p><strong>model_wrapper</strong> (<em>Callable</em><em>[</em><em>[</em><em>LocalModelT</em><em>]</em><em>, </em><em>WrappedModelT</em><em>]</em>) – Une fonction qui encapsule le modèle chargé dans un format compatible Paname (p. ex. un wrapper Huggingface, un wrapper Sklearn, etc.) qui peut hériter de ModelWrapperT (p. ex. LossModelWrapper, LogitsModelWrapper).</p></li>
+<li><p><strong>model_wrapper</strong> (<em>Callable</em><em>[</em><em>[</em><em>LocalModelT</em><em>]</em><em>, </em><em>WrappedModelT</em><em>]</em>) – A function that wraps the loaded model into a Paname-compatible format
+(e.g., a Huggingface wrapper, a Sklearn wrapper, etc.). Must produce a
+<code class="xref py py-class docutils literal notranslate"><span class="pre">ModelWrapperBase</span></code> subclass so that the lazy loader can expose it
+through its <code class="docutils literal notranslate"><span class="pre">eval()</span></code> lifecycle.</p></li>
 <li><p><strong>resampling_details</strong> (<a class="reference internal" href="../generated/paname.extraction_techniques.mia.shadow_model_pool.base.html#paname.extraction_techniques.mia.shadow_model_pool.base.ResamplingDetails" title="paname.extraction_techniques.mia.shadow_model_pool.base.ResamplingDetails"><em>ResamplingDetails</em></a>) – Hérité de AbstractShadowModelPool. Contient les masques et la stratégie de ré-échantillonnage utilisés pendant l’entraînement de ces modèles.</p></li>
 </ul>
 </dd>

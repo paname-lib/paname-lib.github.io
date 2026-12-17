@@ -499,7 +499,12 @@
     <span class="n">PreTrainedTokenizer</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.model_wrappers.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogitsModelWrapper</span><span class="p">,</span> <span class="n">LossGradientModelWrapper</span><span class="p">,</span> <span class="n">LossModelWrapper</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.model_wrappers.base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">LogitsModelWrapper</span><span class="p">,</span>
+    <span class="n">LossGradientModelWrapper</span><span class="p">,</span>
+    <span class="n">LossModelWrapper</span><span class="p">,</span>
+    <span class="n">ModelWrapperBase</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">paname.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArraySignalBatch</span><span class="p">,</span> <span class="n">ScalarSignalBatch</span><span class="p">,</span> <span class="n">TextBatch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">paname.utils.device</span><span class="w"> </span><span class="kn">import</span> <span class="n">map_model_to_user_specified_device</span>
 
@@ -507,6 +512,7 @@
 <div class="viewcode-block" id="AbstractHuggingfaceWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.huggingface_base.html#paname.signal_extraction.model_wrappers.huggingface_base.AbstractHuggingfaceWrapper">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">AbstractHuggingfaceWrapper</span><span class="p">(</span>
+    <span class="n">ModelWrapperBase</span><span class="p">,</span>
     <span class="n">LossModelWrapper</span><span class="p">[</span><span class="n">TextBatch</span><span class="p">],</span>
     <span class="n">LogitsModelWrapper</span><span class="p">[</span><span class="n">TextBatch</span><span class="p">],</span>
     <span class="n">LossGradientModelWrapper</span><span class="p">[</span><span class="n">TextBatch</span><span class="p">],</span>

@@ -497,7 +497,7 @@
         <span class="s2">"`diffusers` is not available, install project with right extras including `--extra diffusion`"</span>
     <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.model_wrappers.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageGenerationWrapper</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.model_wrappers.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageGenerationWrapper</span><span class="p">,</span> <span class="n">ModelWrapperBase</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">paname.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TextBatch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">paname.utils.device</span><span class="w"> </span><span class="kn">import</span> <span class="n">map_model_to_user_specified_device</span>
 
@@ -508,6 +508,7 @@
 <div class="viewcode-block" id="DiffusersTextToImageWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.huggingface_diffusers.html#paname.signal_extraction.model_wrappers.huggingface_diffusers.DiffusersTextToImageWrapper">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DiffusersTextToImageWrapper</span><span class="p">(</span>
+    <span class="n">ModelWrapperBase</span><span class="p">,</span>
     <span class="n">ImageGenerationWrapper</span><span class="p">[</span><span class="n">TextBatch</span><span class="p">,</span> <span class="n">HuggingfaceDiffusionGenerations</span><span class="p">],</span>
 <span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Wrapper to abstract text-to-image generation for HuggingFace diffusion pipelines.</span>

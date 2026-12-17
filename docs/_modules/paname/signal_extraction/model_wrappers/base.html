@@ -485,9 +485,10 @@
 <span class="c1"># pylint: disable=redundant-returns-doc</span>
 <span class="c1"># pylint doesn't handle well protocols so mandatory to disable ellipsis checks and redudants docs</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">Self</span><span class="p">,</span> <span class="n">TypeVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">paname.signal_extraction.model_wrappers.text_sampling</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">DEFAULT_TEXT_SAMPLING</span> <span class="k">as</span> <span class="n">DEFAULT_TEXT_SAMPLING</span><span class="p">,</span>
@@ -510,6 +511,130 @@
 <span class="p">)</span>
 
 
+<span class="n">LocalModelT</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"LocalModelT"</span><span class="p">)</span>
+<span class="n">WrappedModelT</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"WrappedModelT"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">"ModelWrapperBase"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="EvaluableModelWrapper">
+<a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EvaluableModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Protocol for model wrappers that expose an ``eval()`` lifecycle context.</span>
+
+<span class="sd">    ``eval()`` yields the wrapped model (typed as ``Self``) so callers keep full</span>
+<span class="sd">    static knowledge of the wrapped model's capabilities inside a</span>
+<span class="sd">    ``with ... eval() as model:`` block. Every capability Protocol and</span>
+<span class="sd">    :class:`~.ModelWrapperBase` implement it.</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="EvaluableModelWrapper.eval">
+<a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.EvaluableModelWrapper.eval">[docs]</a>
+    <span class="nd">@contextmanager</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Self</span><span class="p">]:</span> <span class="o">...</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ModelWrapperBase">
+<a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ModelWrapperBase">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ModelWrapperBase</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Base class for concrete model wrappers exposing an ``eval()`` lifecycle.</span>
+
+<span class="sd">    ``eval()`` yields the wrapper itself by default (so extraction code can run</span>
+<span class="sd">    its ``get_*`` methods off the returned wrapper). Wrappers that defer</span>
+<span class="sd">    materializing the underlying model (e.g. :class:`LazyLoadModelWrapper`)</span>
+<span class="sd">    override the pre/post hooks to load and release it around the ``eval()``</span>
+<span class="sd">    block.</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="ModelWrapperBase.pre_evaluation">
+<a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ModelWrapperBase.pre_evaluation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pre_evaluation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Self"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Hook run before entering the ``eval()`` block.</span>
+
+<span class="sd">        Returns the model wrapper extraction code should use inside the block.</span>
+<span class="sd">        The default returns ``self``.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+<div class="viewcode-block" id="ModelWrapperBase.post_evaluation">
+<a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ModelWrapperBase.post_evaluation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">post_evaluation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model_wrapper</span><span class="p">:</span> <span class="s2">"ModelWrapperBase"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Hook run when leaving the ``eval()`` block, receiving the wrapper returned</span>
+<span class="sd">        by :meth:`pre_evaluation`. The default is a no-op.</span>
+<span class="sd">        """</span></div>
+
+
+<div class="viewcode-block" id="ModelWrapperBase.eval">
+<a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ModelWrapperBase.eval">[docs]</a>
+    <span class="nd">@contextmanager</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Self</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Enter the evaluation lifecycle of the wrapped model.</span>
+
+<span class="sd">        Extraction code should call the model's signal-extraction methods inside a</span>
+<span class="sd">        ``with wrapper.eval() as model:`` block so lazily-loaded wrappers</span>
+<span class="sd">        materialize their underlying model exactly when it is needed.</span>
+<span class="sd">        """</span>
+        <span class="n">model_wrapper</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pre_evaluation</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">model_wrapper</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">post_evaluation</span><span class="p">(</span><span class="n">model_wrapper</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="LazyLoadModelWrapper">
+<a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LazyLoadModelWrapper</span><span class="p">(</span><span class="n">ModelWrapperBase</span><span class="p">,</span> <span class="n">Generic</span><span class="p">[</span><span class="n">LocalModelT</span><span class="p">,</span> <span class="n">WrappedModelT</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">"""A model wrapper that materializes its underlying model on demand.</span>
+
+<span class="sd">    The raw model is loaded (via ``model_loader``) and wrapped (via</span>
+<span class="sd">    ``model_wrapper``) the first time it is needed inside an ``eval()`` block, and</span>
+<span class="sd">    released once the reference count returns to zero.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">model_loader</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">LocalModelT</span><span class="p">],</span>
+        <span class="n">model_wrapper</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">LocalModelT</span><span class="p">],</span> <span class="n">WrappedModelT</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_loader</span> <span class="o">=</span> <span class="n">model_loader</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model_wrapper_factory</span> <span class="o">=</span> <span class="n">model_wrapper</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_model</span><span class="p">:</span> <span class="n">WrappedModelT</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_refcount</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+
+<div class="viewcode-block" id="LazyLoadModelWrapper.pre_evaluation">
+<a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.pre_evaluation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pre_evaluation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">WrappedModelT</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_refcount</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_wrapper_factory</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_model_loader</span><span class="p">())</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model</span></div>
+
+
+<div class="viewcode-block" id="LazyLoadModelWrapper.eval">
+<a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.eval">[docs]</a>
+    <span class="nd">@contextmanager</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">WrappedModelT</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Enter the evaluation lifecycle, yielding the materialized underlying model."""</span>
+        <span class="n">model_wrapper</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pre_evaluation</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">model_wrapper</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">post_evaluation</span><span class="p">(</span><span class="n">model_wrapper</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="LazyLoadModelWrapper.post_evaluation">
+<a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LazyLoadModelWrapper.post_evaluation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">post_evaluation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model_wrapper</span><span class="p">:</span> <span class="s2">"ModelWrapperBase"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_refcount</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refcount</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_model</span> <span class="o">=</span> <span class="kc">None</span></div>
+</div>
+
+
+
 <span class="c1">## ---------------------------------------------------------</span>
 <span class="c1">## Single method ModelWrapper Protocols</span>
 <span class="c1">## ---------------------------------------------------------</span>
@@ -517,7 +642,7 @@
 
 <div class="viewcode-block" id="TrueLabelModelWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.TrueLabelModelWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">TrueLabelModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TrueLabelModelWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for model wrappers that can return the ground-truth labels of a batch."""</span>
 
 <div class="viewcode-block" id="TrueLabelModelWrapper.get_true_labels">
@@ -546,7 +671,7 @@
 
 <div class="viewcode-block" id="PredictedLabelModelWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.PredictedLabelModelWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">PredictedLabelModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PredictedLabelModelWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for model wrappers that can return the predicted labels of a batch."""</span>
 
 <div class="viewcode-block" id="PredictedLabelModelWrapper.get_predicted_labels">
@@ -575,7 +700,7 @@
 
 <div class="viewcode-block" id="LossModelWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LossModelWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">LossModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LossModelWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for loss model wrappers."""</span>
 
 <div class="viewcode-block" id="LossModelWrapper.get_loss">
@@ -605,7 +730,7 @@
 
 <div class="viewcode-block" id="LogitsModelWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LogitsModelWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">LogitsModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LogitsModelWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for logits model wrappers."""</span>
 
 <div class="viewcode-block" id="LogitsModelWrapper.get_logits">
@@ -632,7 +757,7 @@
 
 <div class="viewcode-block" id="LossGradientModelWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.LossGradientModelWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">LossGradientModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LossGradientModelWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for loss gradient model wrappers."""</span>
 
 <div class="viewcode-block" id="LossGradientModelWrapper.get_loss_gradient_wrt_last_layer">
@@ -659,7 +784,7 @@
 
 <div class="viewcode-block" id="AllParametersGradientModelWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.AllParametersGradientModelWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">AllParametersGradientModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AllParametersGradientModelWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for model wrappers that compute the loss gradient w.r.t. all parameters."""</span>
 
 <div class="viewcode-block" id="AllParametersGradientModelWrapper.get_loss_gradient_wrt_all_params">
@@ -687,7 +812,7 @@
 
 <div class="viewcode-block" id="AllParametersGradientReconstructionErrorModelWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.AllParametersGradientReconstructionErrorModelWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">AllParametersGradientReconstructionErrorModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AllParametersGradientReconstructionErrorModelWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for wrappers exposing the gradient-reconstruction error w.r.t. all parameters."""</span>
 
 <div class="viewcode-block" id="AllParametersGradientReconstructionErrorModelWrapper.get_loss_gradient_reconstruction_error">
@@ -732,7 +857,7 @@
 
 <div class="viewcode-block" id="EmbeddingsModelWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.EmbeddingsModelWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">EmbeddingsModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">EmbeddingsModelWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for embeddings model wrappers."""</span>
 
 <div class="viewcode-block" id="EmbeddingsModelWrapper.get_embeddings">
@@ -759,7 +884,7 @@
 
 <div class="viewcode-block" id="ParameterModelWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ParameterModelWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ParameterModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ParameterModelWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Protocol for model wrappers that can access model parameters."""</span>
 
 <div class="viewcode-block" id="ParameterModelWrapper.get_parameters">
@@ -780,7 +905,7 @@
 
 <div class="viewcode-block" id="InputShapeModelWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.InputShapeModelWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">InputShapeModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InputShapeModelWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for model wrappers that can report the shape of their input samples."""</span>
 
 <div class="viewcode-block" id="InputShapeModelWrapper.get_input_shape">
@@ -811,7 +936,7 @@
 
 <div class="viewcode-block" id="ActualCausalLogProbsWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ActualCausalLogProbsWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ActualCausalLogProbsWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ActualCausalLogProbsWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for actual token log probabilities model wrappers."""</span>
 
 <div class="viewcode-block" id="ActualCausalLogProbsWrapper.get_causal_logprobs">
@@ -839,7 +964,7 @@
 
 <div class="viewcode-block" id="TopKCausalLogProbsWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.TopKCausalLogProbsWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">TopKCausalLogProbsWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TopKCausalLogProbsWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for per-position top-k log probabilities model wrappers."""</span>
 
 <div class="viewcode-block" id="TopKCausalLogProbsWrapper.get_causal_logprobs_topk">
@@ -889,7 +1014,7 @@
 
 <div class="viewcode-block" id="CausalLogitsModelWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.CausalLogitsModelWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">CausalLogitsModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CausalLogitsModelWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for causal logits model wrappers."""</span>
 
 <div class="viewcode-block" id="CausalLogitsModelWrapper.get_causal_logits">
@@ -917,7 +1042,7 @@
 
 <div class="viewcode-block" id="MaskedLMEnergyModelWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.MaskedLMEnergyModelWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">MaskedLMEnergyModelWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MaskedLMEnergyModelWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for masked language model energy wrappers."""</span>
 
 <div class="viewcode-block" id="MaskedLMEnergyModelWrapper.get_masked_lm_energy">
@@ -1048,7 +1173,7 @@
 
 <div class="viewcode-block" id="TextGenerationWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.TextGenerationWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">TextGenerationWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TextGenerationWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Protocol for model wrappers that can generate text, conditionally or unconditionally."""</span>
 
 <div class="viewcode-block" id="TextGenerationWrapper.check_sampling_parameters">
@@ -1125,7 +1250,7 @@
 
 <div class="viewcode-block" id="ImageGenerationWrapper">
 <a class="viewcode-back" href="../../../../generated/paname.signal_extraction.model_wrappers.base.html#paname.signal_extraction.model_wrappers.base.ImageGenerationWrapper">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ImageGenerationWrapper</span><span class="p">(</span><span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">,</span> <span class="n">ImageBatchT</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ImageGenerationWrapper</span><span class="p">(</span><span class="n">EvaluableModelWrapper</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">[</span><span class="n">BatchT_contra</span><span class="p">,</span> <span class="n">ImageBatchT</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Protocol for model wrappers that can generate images, from text or unconditionally."""</span>
 
 <div class="viewcode-block" id="ImageGenerationWrapper.generate_images">

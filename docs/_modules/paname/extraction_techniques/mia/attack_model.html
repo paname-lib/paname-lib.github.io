@@ -730,9 +730,8 @@
 <span class="sd">            A NamedTuple holding the per-sample target-model signals, as produced by</span>
 <span class="sd">            ``self._signal_extractor``. Shape of ``target_signals``: ``(n_samples, *signal_shape)``.</span>
 <span class="sd">        """</span>
-        <span class="n">target_signals</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_signal_extractor</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_model_wrapper</span><span class="p">,</span> <span class="n">batch</span><span class="p">)</span> <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">dataloader_builder</span><span class="p">(</span><span class="n">mia_dataset</span><span class="p">)</span>
-        <span class="p">]</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model_wrapper</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span> <span class="k">as</span> <span class="n">model</span><span class="p">:</span>
+            <span class="n">target_signals</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_signal_extractor</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">batch</span><span class="p">)</span> <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">dataloader_builder</span><span class="p">(</span><span class="n">mia_dataset</span><span class="p">)]</span>
         <span class="c1"># np.concatenate may yield an integer dtype when the extractor returns integer signals</span>
         <span class="c1"># (e.g. predicted labels), but AttackModelSignals.target_signals is typed as floating</span>
         <span class="c1"># (ArraySignal | ScalarSignal). Cast to float to satisfy the type contract.</span>
